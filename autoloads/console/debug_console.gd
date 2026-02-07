@@ -4,11 +4,12 @@ class_name Console
 signal cmd_entered(command, data)
 
 @export var text_feed: TextFeed
+@export var line_edit: LineEdit
 
 #print will print something to the console
 #tags allow for quick access to BBCode without having to manually set it up each time.
 #ie. "warning" tag will color the text yellow
-func _print(text: String, tags: Array = []):
+func _print(text: String, tags: Array = []) -> void:
 	text = add_tags(text, tags)
 	text_feed._print_text(text)
 
@@ -23,10 +24,38 @@ func add_tags(text: String, tags: Array) -> String:
 				_print("Console text had tag with no formatting",["warn"])
 	return text
 
+func parse_cmd(cmd_text: String) -> bool:
+	if cmd_text.length() <= 0: return false
+	if cmd_text[0] != "/": return false
+	
+	var cmd_name: String = cmd_text.get_slice(" ",0)
+	var cmd_data: Array[String] = []
+	var formatted_cmd: String = "[color=slate_blue]%s[/color]" % cmd_text.get_slice(" ",0)
+	
+	for slice in range(1,cmd_text.get_slice_count(" ")):
+		var slice_text: String = cmd_text.get_slice(" ",slice)
+		cmd_data.append(slice_text)
+		if slice_text.is_valid_int():
+			formatted_cmd += "[color=gold] %s[/color]" % slice_text
+		elif slice_text.is_valid_float():
+			formatted_cmd += "[color=sea_green] %s[/color]" % slice_text
+		elif slice_text.is_valid_html_color():
+			formatted_cmd += "[color=%s] %s[/color]" % [slice_text,slice_text]
+		else:
+			formatted_cmd += " %s" % slice_text
+	
+	cmd_entered.emit(cmd_name,cmd_data)
+	_print(formatted_cmd)
+	return true
+
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel"):
 		visible = false
 		release_focus()
 	elif event.is_action_pressed("ui_text_completion_replace"):
 		visible = true
-		$Panel/VBoxContainer/LineEdit.grab_focus()
+		line_edit.grab_focus()
+
+func _on_line_edit_text_submitted(new_text: String) -> void:
+	if !parse_cmd(new_text): _print(new_text)
+	line_edit.clear()

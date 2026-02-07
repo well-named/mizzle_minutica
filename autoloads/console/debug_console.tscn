@@ -4,7 +4,7 @@
 [ext_resource type="Script" uid="uid://b7awwprwqy7u8" path="res://autoloads/console/text_feed.gd" id="2_uhrnk"]
 [ext_resource type="Script" uid="uid://bc102n0r5kfgp" path="res://autoloads/console/on_start.gd" id="3_ck7po"]
 
-[node name="DebugConsole" type="Control" unique_id=734779720 node_paths=PackedStringArray("text_feed")]
+[node name="DebugConsole" type="Control" unique_id=734779720 node_paths=PackedStringArray("text_feed", "line_edit")]
 visible = false
 layout_mode = 3
 anchors_preset = 15
@@ -16,6 +16,7 @@ size_flags_horizontal = 3
 size_flags_vertical = 3
 script = ExtResource("1_s65xs")
 text_feed = NodePath("Panel/VBoxContainer/RichTextLabel")
+line_edit = NodePath("Panel/VBoxContainer/LineEdit")
 
 [node name="Panel" type="Panel" parent="." unique_id=180336825]
 layout_mode = 1
@@ -54,3 +55,5 @@ select_all_on_focus = true
 script = ExtResource("3_ck7po")
 project_color = Color(0.41568628, 0.3529412, 0.8039216, 1)
 version_color = Color(0.8666667, 0.627451, 0.8666667, 1)
+
+[connection signal="text_submitted" from="Panel/VBoxContainer/LineEdit" to="." method="_on_line_edit_text_submitted"]
