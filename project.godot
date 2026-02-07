@@ -25,6 +25,7 @@ buses/default_bus_layout="uid://bgu2ejqq5lmbi"
 
 OptionsManager="*uid://7r7dd5evq7ol"
 AudioManager="*uid://bs53kjstb5n5f"
+DebugConsole="*uid://csy51wvdkxr28"
 
 [debug_draw_3d]
 
@@ -37,6 +38,10 @@ folder_colors={
 "res://autoloads/": "purple",
 "res://scenes/docs/": "yellow"
 }
+
+[gui]
+
+common/show_focus_state_on_pointer_event=0
 
 [physics]
 

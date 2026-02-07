@@ -22,3 +22,11 @@ func add_tags(text: String, tags: Array) -> String:
 			_:
 				_print("Console text had tag with no formatting",["warn"])
 	return text
+
+func _input(event: InputEvent) -> void:
+	if event.is_action_pressed("ui_cancel"):
+		visible = false
+		release_focus()
+	elif event.is_action_pressed("ui_text_completion_replace"):
+		visible = true
+		$Panel/VBoxContainer/LineEdit.grab_focus()
