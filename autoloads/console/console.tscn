@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://csy51wvdkxr28"]
+
+[ext_resource type="Script" uid="uid://bv582vqdx7ccw" path="res://autoloads/console/console.gd" id="1_06yp8"]
+[ext_resource type="Script" uid="uid://b7awwprwqy7u8" path="res://autoloads/console/text_feed.gd" id="1_d4cis"]
+[ext_resource type="Script" uid="uid://bc102n0r5kfgp" path="res://autoloads/console/on_start.gd" id="3_xgof7"]
+
+[node name="Console" type="Control" unique_id=734779720 node_paths=PackedStringArray("text_feed")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("1_06yp8")
+text_feed = NodePath("Panel/VBoxContainer/RichTextLabel")
+
+[node name="Panel" type="Panel" parent="." unique_id=180336825]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.32200003
+anchor_bottom = 1.0
+offset_right = 0.05596924
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel" unique_id=1511812309]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Panel/VBoxContainer" unique_id=286483511]
+layout_mode = 2
+size_flags_vertical = 3
+focus_mode = 2
+bbcode_enabled = true
+scroll_following = true
+selection_enabled = true
+script = ExtResource("1_d4cis")
+
+[node name="LineEdit" type="LineEdit" parent="Panel/VBoxContainer" unique_id=745378226]
+layout_mode = 2
+keep_editing_on_text_submit = true
+backspace_deletes_composite_character_enabled = true
+draw_control_chars = true
+select_all_on_focus = true
+
+[node name="OnStart" type="Node" parent="." unique_id=950328093]
+script = ExtResource("3_xgof7")
