@@ -11,6 +11,8 @@ config_version=5
 [application]
 
 config/name="Mizzle Minutica"
+config/description="A game about exploring small worlds!"
+config/version="0.0.0"
 run/main_scene="uid://dhl264dfrce64"
 config/features=PackedStringArray("4.6", "Forward Plus")
 config/icon="res://icon.svg"

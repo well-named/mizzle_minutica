@@ -50,3 +50,5 @@ select_all_on_focus = true
 
 [node name="OnStart" type="Node" parent="." unique_id=950328093]
 script = ExtResource("3_xgof7")
+project_color = Color(0.41568628, 0.3529412, 0.8039216, 1)
+version_color = Color(0.8666667, 0.627451, 0.8666667, 1)
