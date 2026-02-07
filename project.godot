@@ -18,6 +18,11 @@ config/icon="res://icon.svg"
 
 buses/default_bus_layout="uid://bgu2ejqq5lmbi"
 
+[autoload]
+
+OptionsManager="*uid://7r7dd5evq7ol"
+AudioManager="*uid://bs53kjstb5n5f"
+
 [debug_draw_3d]
 
 settings/addon_root_folder="res://addons/debug_draw_3d"
