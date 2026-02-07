@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://sxtw8fme7g63"]
 
-[ext_resource type="PackedScene" uid="uid://c3sccy6x0ht5j" path="res://scenes/examples_dd3d/DD3DDemo.tscn" id="2"]
+[ext_resource type="PackedScene" uid="uid://c3sccy6x0ht5j" path="res://scenes/docs/zoo/examples_dd3d/DD3DDemo.tscn" id="2"]
 [ext_resource type="Script" path="res://examples_dd3d/DD3DDemoCS.cs" id="2_ipqea"]
 
 [node name="DD3DDemoCS" instance=ExtResource("2")]
