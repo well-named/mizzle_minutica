@@ -6,6 +6,10 @@ signal cmd_entered(command, data)
 @export var text_feed: TextFeed
 @export var line_edit: LineEdit
 
+@export var command_color: Color
+@export var int_color: Color
+@export var float_color: Color
+
 var command_register: Dictionary = {}
 var prev_text: Array[String] = []
 var cur_prev_txt: int
@@ -47,15 +51,15 @@ func parse_cmd(cmd_text: String) -> bool:
 	
 	var cmd_name: String = cmd_text.get_slice(" ",0)
 	var cmd_data: Array[String] = []
-	var formatted_cmd: String = "[color=slate_blue]%s[/color]" % cmd_text.get_slice(" ",0)
+	var formatted_cmd: String = "[color=#%s]%s[/color]" % [command_color.to_html(),cmd_text.get_slice(" ",0)]
 	
 	for slice in range(1,cmd_text.get_slice_count(" ")):
 		var slice_text: String = cmd_text.get_slice(" ",slice)
 		cmd_data.append(slice_text)
 		if slice_text.is_valid_int():
-			formatted_cmd += "[color=gold] %s[/color]" % slice_text
+			formatted_cmd += "[color=#%s] %s[/color]" % [int_color.to_html(),slice_text]
 		elif slice_text.is_valid_float():
-			formatted_cmd += "[color=sea_green] %s[/color]" % slice_text
+			formatted_cmd += "[color=#%s] %s[/color]" % [float_color.to_html(),slice_text]
 		elif slice_text.is_valid_html_color():
 			formatted_cmd += "[color=%s] %s[/color]" % [slice_text,slice_text]
 		else:
