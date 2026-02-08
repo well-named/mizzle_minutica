@@ -7,6 +7,7 @@
 
 [node name="DebugConsole" type="Control" unique_id=734779720 node_paths=PackedStringArray("text_feed", "line_edit")]
 visible = false
+z_index = 100
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
