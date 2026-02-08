@@ -6,6 +6,21 @@ signal cmd_entered(command, data)
 @export var text_feed: TextFeed
 @export var line_edit: LineEdit
 
+var command_register: Dictionary = {}
+var prev_text: Array[String] = []
+var cur_prev_txt: int
+
+#returns false if it couldn't register the command, possibly from the same command being used already
+func register_cmd(cmd_name: String, description: String) -> bool:
+	if command_register.has(cmd_name): 
+		_print("command with name \"%s\" already exsists." % cmd_name, ["err"])
+		return false
+	if cmd_name.contains(" "):
+		_print("command with name \"%s\" has a space and is invalid." % cmd_name, ["err"])
+		return false
+	command_register[cmd_name] = description
+	return true
+
 #print will print something to the console
 #tags allow for quick access to BBCode without having to manually set it up each time.
 #ie. "warning" tag will color the text yellow
@@ -17,7 +32,7 @@ func add_tags(text: String, tags: Array) -> String:
 	for tag in tags:
 		match tag:
 			"err":
-				text = "[pulse freq=3.0 color=#ffffff40 ease=-1.0][color=red]%s[/color][/pulse]" % text
+				text = "[pulse freq=1.0 color=#ffffff40 ease=-1.0][color=red]%s[/color][/pulse]" % text
 			"warn":
 				text = "[color=yellow]%s[/color]" % text
 			_:
@@ -44,8 +59,8 @@ func parse_cmd(cmd_text: String) -> bool:
 		else:
 			formatted_cmd += " %s" % slice_text
 	
-	cmd_entered.emit(cmd_name,cmd_data)
 	_print(formatted_cmd)
+	cmd_entered.emit(cmd_name,cmd_data)
 	return true
 
 func _input(event: InputEvent) -> void:
@@ -55,7 +70,20 @@ func _input(event: InputEvent) -> void:
 	elif event.is_action_pressed("ui_text_completion_replace"):
 		visible = true
 		line_edit.grab_focus()
+	
+	if event.is_action_pressed("ui_up") and visible and prev_text.size() > 0:
+		cur_prev_txt -= 1
+		if cur_prev_txt < 0: cur_prev_txt = prev_text.size() - 1
+		line_edit.text = prev_text[cur_prev_txt]
+		line_edit.caret_column = 9999999999
+	elif event.is_action_pressed("ui_down") and visible and prev_text.size() > 0:
+		cur_prev_txt += 1
+		if cur_prev_txt > prev_text.size() - 1: cur_prev_txt = 0
+		line_edit.text = prev_text[cur_prev_txt]
+		line_edit.caret_column = 9999999999
 
 func _on_line_edit_text_submitted(new_text: String) -> void:
 	if !parse_cmd(new_text): _print(new_text)
+	prev_text.append(new_text)
+	cur_prev_txt = 0
 	line_edit.clear()

@@ -9,3 +9,14 @@ extends Node
 func _ready() -> void:
 	$".."._print("Starting Console!")
 	$".."._print("Playing [color=#%s]%s[/color], version: [color=#%s]%s[/color]" % [project_color.to_html(),proj_name,version_color.to_html(),proj_version])
+	
+	DebugConsole.register_cmd("/help", "list available commands")
+	DebugConsole.register_cmd("/h", "list available commands")
+	DebugConsole.register_cmd("/?", "list available commands")
+	
+	DebugConsole.cmd_entered.connect(_help_cmd)
+
+func _help_cmd(cmd_name: String, _cmd_data:Array[String]):
+	if cmd_name == "/help" or cmd_name == "/h" or cmd_name == "/?":
+		for cmd in DebugConsole.command_register.keys():
+			DebugConsole._print("%s - %s" % [cmd, DebugConsole.command_register[cmd]])
