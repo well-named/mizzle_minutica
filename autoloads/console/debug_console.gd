@@ -35,6 +35,8 @@ func add_tags(text: String, tags: Array) -> String:
 				text = "[pulse freq=1.0 color=#ffffff40 ease=-1.0][color=red]%s[/color][/pulse]" % text
 			"warn":
 				text = "[color=yellow]%s[/color]" % text
+			"ignore":
+				text = "[color=dim_gray]%s[/color]" % text
 			_:
 				_print("Console text had tag with no formatting",["warn"])
 	return text

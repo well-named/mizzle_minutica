@@ -38,7 +38,7 @@ grow_vertical = 2
 [node name="RichTextLabel" type="RichTextLabel" parent="Panel/VBoxContainer" unique_id=286483511]
 layout_mode = 2
 size_flags_vertical = 3
-focus_mode = 0
+focus_mode = 2
 focus_behavior_recursive = 1
 bbcode_enabled = true
 scroll_following = true
