@@ -5,17 +5,9 @@
 [ext_resource type="Script" uid="uid://bc102n0r5kfgp" path="res://autoloads/console/on_start.gd" id="3_ck7po"]
 [ext_resource type="Script" uid="uid://tupyedcwie4p" path="res://autoloads/console/console_line_edit.gd" id="3_uhrnk"]
 
-[node name="DebugConsole" type="Control" unique_id=734779720 node_paths=PackedStringArray("text_feed", "line_edit")]
+[node name="DebugConsole" type="CanvasLayer" unique_id=849755842 node_paths=PackedStringArray("text_feed", "line_edit")]
+layer = 100
 visible = false
-z_index = 100
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
 script = ExtResource("1_s65xs")
 text_feed = NodePath("Panel/VBoxContainer/RichTextLabel")
 line_edit = NodePath("Panel/VBoxContainer/LineEdit")
@@ -24,7 +16,6 @@ int_color = Color(0.69803923, 0.13333334, 0.13333334, 1)
 float_color = Color(0.23529412, 0.7019608, 0.44313726, 1)
 
 [node name="Panel" type="Panel" parent="." unique_id=180336825]
-layout_mode = 1
 anchors_preset = -1
 anchor_right = 0.32200003
 anchor_bottom = 1.0

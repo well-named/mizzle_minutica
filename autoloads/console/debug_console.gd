@@ -1,4 +1,4 @@
-extends Control
+extends CanvasLayer
 class_name Console
 
 signal cmd_entered(command, data)
@@ -72,7 +72,7 @@ func parse_cmd(cmd_text: String) -> bool:
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel"):
 		visible = false
-		release_focus()
+		$Panel.release_focus()
 	elif event.is_action_pressed("ui_text_completion_replace"):
 		visible = true
 		line_edit.grab_focus()
