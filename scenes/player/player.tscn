@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://bljltb2yrs6f8"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_x7p2l"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_x7p2l"]
+size = Vector3(0.75, 2, 0.75)
+
+[node name="Player" type="CharacterBody3D" unique_id=1973180575]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1641776709]
+shape = SubResource("CapsuleShape3D_x7p2l")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=2059974281]
+mesh = SubResource("BoxMesh_x7p2l")

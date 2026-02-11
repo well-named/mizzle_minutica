@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://0m0pcrksdp2t"]
+
+[ext_resource type="PackedScene" uid="uid://bljltb2yrs6f8" path="res://scenes/player/player.tscn" id="1_psu67"]
+
+[node name="WizardRoom" type="Node3D" unique_id=1502548075]
+
+[node name="Room" type="Node3D" parent="." unique_id=2009917397]
+
+[node name="Ocularium" type="Node3D" parent="." unique_id=870944134]
+
+[node name="ResearchDesk" type="Node3D" parent="." unique_id=2117231348]
+
+[node name="Player" parent="." unique_id=1973180575 instance=ExtResource("1_psu67")]
