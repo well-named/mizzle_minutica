@@ -9,10 +9,11 @@ size = Vector3(15, 1, 15)
 background_mode = 1
 background_color = Color(0.15572596, 0.00016369269, 0.452556, 1)
 background_energy_multiplier = 0.9
+ambient_light_source = 2
 ambient_light_color = Color(0.6174645, 0.3775518, 0.8842105, 1)
 
 [sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_ed6pt"]
-auto_exposure_enabled = true
+exposure_multiplier = 2.0
 dof_blur_far_enabled = true
 dof_blur_far_distance = 22.0
 dof_blur_near_enabled = true
@@ -43,12 +44,12 @@ fov = 50.0
 environment = SubResource("Environment_psu67")
 camera_attributes = SubResource("CameraAttributesPractical_ed6pt")
 
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="WorldEnvironment" unique_id=433504368]
+[node name="MainLight" type="DirectionalLight3D" parent="WorldEnvironment" unique_id=433504368]
 transform = Transform3D(0.89312816, -0.10543933, 0.43726957, 0, 0.9721372, 0.2344126, -0.4498023, -0.2093605, 0.8682431, 0, 0, 0)
 light_energy = 0.5
 light_indirect_energy = 2.0
 
-[node name="DirectionalLight3D2" type="DirectionalLight3D" parent="WorldEnvironment" unique_id=1578053368]
+[node name="DropShadow" type="DirectionalLight3D" parent="WorldEnvironment" unique_id=1578053368]
 transform = Transform3D(1.0000001, 0, 0, 0, -4.371139e-08, 1.0000001, 0, -1, -4.3711392e-08, 0, 0, 0)
 light_energy = 0.1
 light_indirect_energy = 5.0
