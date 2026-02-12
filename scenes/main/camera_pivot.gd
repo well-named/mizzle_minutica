@@ -1,0 +1,10 @@
+extends Node3D
+
+@export var rotation_speed: float
+
+func _process(delta: float) -> void:
+	if Input.is_action_pressed("rotate_left"):
+		rotate_y(delta * -rotation_speed)
+
+	if Input.is_action_pressed("rotate_right"):
+		rotate_y(delta * rotation_speed)

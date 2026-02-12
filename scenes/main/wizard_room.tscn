@@ -1,8 +1,12 @@
 [gd_scene format=3 uid="uid://0m0pcrksdp2t"]
 
 [ext_resource type="PackedScene" uid="uid://bljltb2yrs6f8" path="res://scenes/player/player.tscn" id="1_psu67"]
+[ext_resource type="Script" uid="uid://dooy860mbr0iv" path="res://scenes/main/camera_pivot.gd" id="2_ed6pt"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_psu67"]
+size = Vector3(15, 1, 15)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_psu67"]
 size = Vector3(15, 1, 15)
 
 [sub_resource type="Environment" id="Environment_psu67"]
@@ -23,8 +27,13 @@ dof_blur_near_distance = 15.0
 
 [node name="Room" type="Node3D" parent="." unique_id=2009917397]
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Room" unique_id=1079620529]
+[node name="Floor" type="MeshInstance3D" parent="Room" unique_id=1079620529]
 mesh = SubResource("BoxMesh_psu67")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Room/Floor" unique_id=75546092]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Room/Floor/StaticBody3D" unique_id=965405153]
+shape = SubResource("BoxShape3D_psu67")
 
 [node name="Ocularium" type="Node3D" parent="." unique_id=870944134]
 
@@ -35,6 +44,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.4874222, 0)
 
 [node name="CameraPivot" type="Node3D" parent="." unique_id=317860194]
 transform = Transform3D(-0.43837085, 0, 0.8987942, 0, 1, 0, -0.8987942, 0, -0.43837085, 0, 0, 0)
+script = ExtResource("2_ed6pt")
+rotation_speed = 1.0
 
 [node name="Camera3D" type="Camera3D" parent="CameraPivot" unique_id=1072604342]
 transform = Transform3D(0.7071068, -0.5, 0.5, 0, 0.7071068, 0.7071068, -0.7071068, -0.5, 0.5, 12, 12, 12)
