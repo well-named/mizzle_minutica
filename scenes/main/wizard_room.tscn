@@ -2,12 +2,56 @@
 
 [ext_resource type="PackedScene" uid="uid://bljltb2yrs6f8" path="res://scenes/player/player.tscn" id="1_psu67"]
 
+[sub_resource type="BoxMesh" id="BoxMesh_psu67"]
+size = Vector3(15, 1, 15)
+
+[sub_resource type="Environment" id="Environment_psu67"]
+background_mode = 1
+background_color = Color(0.15572596, 0.00016369269, 0.452556, 1)
+background_energy_multiplier = 0.9
+ambient_light_color = Color(0.6174645, 0.3775518, 0.8842105, 1)
+
+[sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_ed6pt"]
+auto_exposure_enabled = true
+dof_blur_far_enabled = true
+dof_blur_far_distance = 22.0
+dof_blur_near_enabled = true
+dof_blur_near_distance = 15.0
+
 [node name="WizardRoom" type="Node3D" unique_id=1502548075]
 
 [node name="Room" type="Node3D" parent="." unique_id=2009917397]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Room" unique_id=1079620529]
+mesh = SubResource("BoxMesh_psu67")
 
 [node name="Ocularium" type="Node3D" parent="." unique_id=870944134]
 
 [node name="ResearchDesk" type="Node3D" parent="." unique_id=2117231348]
 
 [node name="Player" parent="." unique_id=1973180575 instance=ExtResource("1_psu67")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.4874222, 0)
+
+[node name="CameraPivot" type="Node3D" parent="." unique_id=317860194]
+transform = Transform3D(-0.43837085, 0, 0.8987942, 0, 1, 0, -0.8987942, 0, -0.43837085, 0, 0, 0)
+
+[node name="Camera3D" type="Camera3D" parent="CameraPivot" unique_id=1072604342]
+transform = Transform3D(0.7071068, -0.5, 0.5, 0, 0.7071068, 0.7071068, -0.7071068, -0.5, 0.5, 12, 12, 12)
+fov = 50.0
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1898631717]
+environment = SubResource("Environment_psu67")
+camera_attributes = SubResource("CameraAttributesPractical_ed6pt")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="WorldEnvironment" unique_id=433504368]
+transform = Transform3D(0.89312816, -0.10543933, 0.43726957, 0, 0.9721372, 0.2344126, -0.4498023, -0.2093605, 0.8682431, 0, 0, 0)
+light_energy = 0.5
+light_indirect_energy = 2.0
+
+[node name="DirectionalLight3D2" type="DirectionalLight3D" parent="WorldEnvironment" unique_id=1578053368]
+transform = Transform3D(1.0000001, 0, 0, 0, -4.371139e-08, 1.0000001, 0, -1, -4.3711392e-08, 0, 0, 0)
+light_energy = 0.1
+light_indirect_energy = 5.0
+shadow_enabled = true
+shadow_bias = 0.01
+shadow_blur = 4.25

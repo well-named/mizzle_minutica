@@ -2,6 +2,9 @@
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_x7p2l"]
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_x7p2l"]
+albedo_color = Color(0.5388962, 0.3476605, 1, 1)
+
 [sub_resource type="BoxMesh" id="BoxMesh_x7p2l"]
 size = Vector3(0.75, 2, 0.75)
 
@@ -11,4 +14,11 @@ size = Vector3(0.75, 2, 0.75)
 shape = SubResource("CapsuleShape3D_x7p2l")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=2059974281]
+material_override = SubResource("StandardMaterial3D_x7p2l")
 mesh = SubResource("BoxMesh_x7p2l")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=941106287]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.82249045, 0)
+light_color = Color(0.54264814, 0.3036381, 1, 1)
+light_energy = 0.5
+light_indirect_energy = 0.5
