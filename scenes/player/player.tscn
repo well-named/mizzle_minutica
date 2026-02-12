@@ -1,5 +1,10 @@
 [gd_scene format=3 uid="uid://bljltb2yrs6f8"]
 
+[ext_resource type="Script" uid="uid://cssq07u48gcja" path="res://scenes/state_machine/state_machine.gd" id="1_dovo2"]
+[ext_resource type="PackedScene" uid="uid://ccvklbs3cbd42" path="res://scenes/state_machine/generic_states/idle.tscn" id="2_gmlin"]
+[ext_resource type="PackedScene" uid="uid://2wbvyfbttnws" path="res://scenes/state_machine/generic_components/friction.tscn" id="3_lvxji"]
+[ext_resource type="PackedScene" uid="uid://6b5jfjkmffeh" path="res://scenes/state_machine/generic_components/gravity.tscn" id="4_p47bc"]
+
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_x7p2l"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_x7p2l"]
@@ -22,3 +27,15 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.82249045, 0)
 light_color = Color(0.54264814, 0.3036381, 1, 1)
 light_energy = 0.5
 light_indirect_energy = 0.5
+
+[node name="StateMachine" type="Node" parent="." unique_id=1174425338]
+script = ExtResource("1_dovo2")
+
+[node name="Idle" parent="StateMachine" unique_id=329895313 node_paths=PackedStringArray("state_machine") instance=ExtResource("2_gmlin")]
+state_machine = NodePath("..")
+
+[node name="Friction" parent="StateMachine/Idle" unique_id=1270921293 node_paths=PackedStringArray("character_body") instance=ExtResource("3_lvxji")]
+character_body = NodePath("../../..")
+
+[node name="Gravity" parent="StateMachine/Idle" unique_id=968008707 node_paths=PackedStringArray("player") instance=ExtResource("4_p47bc")]
+player = NodePath("../../..")
