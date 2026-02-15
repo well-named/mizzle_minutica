@@ -35,4 +35,5 @@ func _change_state(new_state: State):
 	current_state = new_state
 	if debug_states:
 		print("New State: %s" % current_state.name)
-		$StateLabel.text = "State: %s" % current_state.name
+		DebugConsole._print("New State: [color=SlateBlue]%s[/color]." % current_state.name)
+		#$StateLabel.text = "State: %s" % current_state.name

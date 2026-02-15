@@ -1,8 +1,7 @@
 extends StateComponent
 
-@export var player: CharacterBody3D
+@export var character_body: CharacterBody3D
 
 func _physics_update(delta):
-	#print("gravity: ",get_parent().name)
-	if not player.is_on_floor():
-		player.velocity += player.get_gravity() * delta
+	if not character_body.is_on_floor():
+		character_body.velocity += character_body.get_gravity() * delta
