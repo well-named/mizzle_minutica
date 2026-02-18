@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://bljltb2yrs6f8"]
 
+[ext_resource type="Script" uid="uid://blvw5p6dfvodw" path="res://scenes/player/interactor.gd" id="1_75vfm"]
 [ext_resource type="Script" uid="uid://cssq07u48gcja" path="res://scenes/state_machine/state_machine.gd" id="1_dovo2"]
 [ext_resource type="PackedScene" uid="uid://ccvklbs3cbd42" path="res://scenes/state_machine/generic_states/idle.tscn" id="2_gmlin"]
 [ext_resource type="PackedScene" uid="uid://2wbvyfbttnws" path="res://scenes/state_machine/generic_components/friction.tscn" id="3_lvxji"]
@@ -19,6 +20,10 @@ height = 0.5
 
 [node name="Player" type="CharacterBody3D" unique_id=1973180575]
 
+[node name="Interactor" type="Node3D" parent="." unique_id=209451291]
+script = ExtResource("1_75vfm")
+interact_dist = 5.0
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1641776709]
 shape = SubResource("CapsuleShape3D_x7p2l")
 
@@ -35,7 +40,6 @@ light_indirect_energy = 0.5
 [node name="StateMachine" type="Node" parent="." unique_id=1174425338 node_paths=PackedStringArray("current_state")]
 script = ExtResource("1_dovo2")
 current_state = NodePath("Idle")
-debug_states = true
 
 [node name="Idle" parent="StateMachine" unique_id=329895313 node_paths=PackedStringArray("state_machine") instance=ExtResource("2_gmlin")]
 state_machine = NodePath("..")

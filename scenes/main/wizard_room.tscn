@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://bljltb2yrs6f8" path="res://scenes/player/player.tscn" id="1_psu67"]
 [ext_resource type="Script" uid="uid://dooy860mbr0iv" path="res://scenes/main/camera_pivot.gd" id="2_ed6pt"]
+[ext_resource type="PackedScene" uid="uid://dpnnywui7p3dy" path="res://scenes/interaction/interact_point.tscn" id="3_435e4"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_psu67"]
 size = Vector3(15, 1, 15)
@@ -48,7 +49,7 @@ script = ExtResource("2_ed6pt")
 rotation_speed = 1.0
 
 [node name="Camera3D" type="Camera3D" parent="CameraPivot" unique_id=1072604342]
-transform = Transform3D(0.7071068, -0.5, 0.5, 0, 0.7071068, 0.7071068, -0.7071068, -0.5, 0.5, 12, 12, 12)
+transform = Transform3D(0.7071068, -0.5, 0.5, 0, 0.7071068, 0.7071068, -0.7071068, -0.5, 0.5, 11, 12, 11)
 fov = 50.0
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1898631717]
@@ -67,3 +68,9 @@ light_indirect_energy = 5.0
 shadow_enabled = true
 shadow_bias = 0.01
 shadow_blur = 4.25
+
+[node name="InteractPoint" parent="." unique_id=748978659 instance=ExtResource("3_435e4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.3941946, 1.1685455, -4.883753)
+
+[node name="InteractPoint2" parent="." unique_id=37669940 instance=ExtResource("3_435e4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.543645, 1.348939, 4.4751434)
