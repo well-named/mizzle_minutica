@@ -72,5 +72,8 @@ shadow_blur = 4.25
 [node name="InteractPoint" parent="." unique_id=748978659 instance=ExtResource("3_435e4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.3941946, 1.1685455, -4.883753)
 
+[node name="InteractPoint3" parent="." unique_id=1689355527 instance=ExtResource("3_435e4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.1400642, 1.168545, -5.1838655)
+
 [node name="InteractPoint2" parent="." unique_id=37669940 instance=ExtResource("3_435e4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.543645, 1.348939, 4.4751434)

@@ -1,15 +1,11 @@
 [gd_scene format=3 uid="uid://dpnnywui7p3dy"]
 
 [ext_resource type="Script" uid="uid://bbrblm2q0yloa" path="res://scenes/interaction/interact_point.gd" id="1_g8cei"]
+[ext_resource type="Script" uid="uid://bf5gs1d44hvui" path="res://scenes/interaction/follow_3d_control.gd" id="2_tugvk"]
 
 [node name="InteractPoint" type="Node3D" unique_id=748978659 groups=["Interactions"]]
 script = ExtResource("1_g8cei")
 
-[node name="Label3D" type="Label3D" parent="." unique_id=82406414]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.29929268, 0)
-billboard = 1
-no_depth_test = true
-render_priority = 1
+[node name="Label" type="Label" parent="." unique_id=1308167395]
 text = "E"
-font_size = 64
-outline_size = 24
+script = ExtResource("2_tugvk")
