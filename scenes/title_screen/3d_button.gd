@@ -1,0 +1,13 @@
+extends Node3D
+
+signal btn_pressed()
+
+@export var btn_sound: AudioStream
+@export var btn_text: String
+
+func _ready() -> void:
+	$TextPos/Label.text = btn_text
+
+func _on_interact_point_interracted() -> void:
+	btn_pressed.emit()
+	AudioManager._play_clip(btn_sound, "SFX")

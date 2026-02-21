@@ -1,0 +1,67 @@
+[gd_scene format=3 uid="uid://pw56trqog2d0"]
+
+[ext_resource type="Script" uid="uid://bf5gs1d44hvui" path="res://scenes/follow_3d_control.gd" id="1_6vquf"]
+[ext_resource type="Script" uid="uid://brwaw0l4nqbkd" path="res://scenes/title_screen/3d_button.gd" id="1_axbh0"]
+[ext_resource type="PackedScene" uid="uid://dpnnywui7p3dy" path="res://scenes/interaction/interact_point.tscn" id="2_mmntw"]
+[ext_resource type="AudioStream" uid="uid://btc4sstbli11x" path="res://assets/audio/sfx/btn_press.ogg" id="2_ux3af"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7lsuu"]
+albedo_color = Color(0.31105074, 0.6356109, 0.4183018, 1)
+emission_enabled = true
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_l47v0"]
+material = SubResource("StandardMaterial3D_7lsuu")
+top_radius = 0.4
+bottom_radius = 0.49
+height = 0.125
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_avdap"]
+albedo_color = Color(0.18000486, 0.1800049, 0.1800048, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_t0jb4"]
+material = SubResource("StandardMaterial3D_avdap")
+size = Vector3(1, 0.125, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_jsifl"]
+
+[node name="Button" type="Node3D" unique_id=1634196747]
+script = ExtResource("1_axbh0")
+btn_sound = ExtResource("2_ux3af")
+btn_text = "Begin"
+
+[node name="ButtonMesh" type="MeshInstance3D" parent="." unique_id=807473506]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.09369746, 0)
+mesh = SubResource("CylinderMesh_l47v0")
+
+[node name="BoxMesh" type="MeshInstance3D" parent="." unique_id=460649435]
+mesh = SubResource("BoxMesh_t0jb4")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=493595688]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1539299736]
+shape = SubResource("BoxShape3D_jsifl")
+
+[node name="TextPos" type="Node3D" parent="." unique_id=1398362184]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.61524844, 0)
+
+[node name="Label" type="Label" parent="TextPos" unique_id=1168181966]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -87.0
+offset_top = -22.5
+offset_right = 87.0
+offset_bottom = 22.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 32
+text = "Start Game"
+horizontal_alignment = 1
+script = ExtResource("1_6vquf")
+
+[node name="InteractPoint" parent="." unique_id=748978659 instance=ExtResource("2_mmntw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15675072, 0)
+
+[connection signal="interracted" from="InteractPoint" to="." method="_on_interact_point_interracted"]

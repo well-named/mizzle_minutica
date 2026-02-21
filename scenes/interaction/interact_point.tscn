@@ -1,12 +1,23 @@
 [gd_scene format=3 uid="uid://dpnnywui7p3dy"]
 
 [ext_resource type="Script" uid="uid://bbrblm2q0yloa" path="res://scenes/interaction/interact_point.gd" id="1_g8cei"]
-[ext_resource type="Script" uid="uid://bf5gs1d44hvui" path="res://scenes/interaction/follow_3d_control.gd" id="2_tugvk"]
+[ext_resource type="Script" uid="uid://bf5gs1d44hvui" path="res://scenes/follow_3d_control.gd" id="2_tugvk"]
 
 [node name="InteractPoint" type="Node3D" unique_id=748978659 groups=["Interactions"]]
 script = ExtResource("1_g8cei")
 prompt_word = "Use"
 
 [node name="Label" type="Label" parent="." unique_id=1308167395]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -4.5
+offset_top = -11.5
+offset_right = 4.5
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
 text = "E"
 script = ExtResource("2_tugvk")
