@@ -24,7 +24,23 @@ dof_blur_far_distance = 22.0
 dof_blur_near_enabled = true
 dof_blur_near_distance = 15.0
 
-[node name="WizardRoom" type="Node3D" unique_id=1502548075]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_l47v0"]
+albedo_color = Color(0.62727857, 0.27346522, 0.9979722, 1)
+
+[sub_resource type="TextMesh" id="TextMesh_bir4o"]
+material = SubResource("StandardMaterial3D_l47v0")
+text = "Mizzle"
+font_size = 127
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_avdap"]
+albedo_color = Color(0.99993163, 0.88569975, 0.7239297, 1)
+
+[sub_resource type="TextMesh" id="TextMesh_t0jb4"]
+material = SubResource("StandardMaterial3D_avdap")
+text = "Minutica"
+font_size = 90
+
+[node name="Title3D" type="Node3D" unique_id=1502548075]
 
 [node name="Room" type="Node3D" parent="." unique_id=2009917397]
 
@@ -36,15 +52,11 @@ mesh = SubResource("BoxMesh_psu67")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Room/Floor/StaticBody3D" unique_id=965405153]
 shape = SubResource("BoxShape3D_psu67")
 
-[node name="Ocularium" type="Node3D" parent="." unique_id=870944134]
-
-[node name="ResearchDesk" type="Node3D" parent="." unique_id=2117231348]
-
 [node name="Player" parent="." unique_id=1973180575 instance=ExtResource("1_vvwf4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
 
 [node name="CameraPivot" type="Node3D" parent="." unique_id=317860194]
-transform = Transform3D(-0.43837085, 0, 0.8987942, 0, 1, 0, -0.8987942, 0, -0.43837085, 0, 0, 0)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0, 0)
 script = ExtResource("2_6b4ia")
 rotation_speed = 1.0
 
@@ -71,3 +83,11 @@ shadow_blur = 4.25
 
 [node name="StartButton" parent="." unique_id=1634196747 instance=ExtResource("3_l47v0")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.1652317, 0.5596567, 0)
+
+[node name="Mizzle" type="MeshInstance3D" parent="." unique_id=542028955]
+transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, 0, 2.492, -8)
+mesh = SubResource("TextMesh_bir4o")
+
+[node name="Minutica" type="MeshInstance3D" parent="." unique_id=607771978]
+transform = Transform3D(-1.7484555e-07, 0, -4, 0, 2, 0, 4, 0, -1.7484555e-07, 8, 1.259551, 0)
+mesh = SubResource("TextMesh_t0jb4")
