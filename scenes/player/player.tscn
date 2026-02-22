@@ -61,3 +61,5 @@ character_body = NodePath("../../..")
 
 [node name="Friction" parent="StateMachine/Walk" unique_id=813088447 node_paths=PackedStringArray("character_body") instance=ExtResource("3_lvxji")]
 character_body = NodePath("../../..")
+
+[node name="c" type="Node" parent="." unique_id=1532426541]

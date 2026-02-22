@@ -7,6 +7,7 @@ var looping_audio_clips: Dictionary = {}
 var current_music: AudioStreamPlayer = null
 
 func _ready():
+	DebugConsole.register_cmd("/set_vol", "set the volume of an audio bus")
 	OptionsManager.options_updated.connect(_update_volumes)
 	_update_volumes()
 	#create an audio player and give it our clip
@@ -22,6 +23,20 @@ func _process(_delta):
 
 func _continue_audio(player: AudioStreamPlayer):
 	player.stream_paused = false
+
+func _set_volume_cmd(cmd_data: Array):
+	if cmd_data.size() != 2:
+		DebugConsole._print("incorrect number of args", ["err"])
+		return
+	if cmd_data[1].is_valid_float():
+		DebugConsole._print("/set_vol needs a float from 0.0 - 1.0 for the volume", ["err"])
+		return
+	match cmd_data[0]:
+		"master":
+			pass
+		_:
+			DebugConsole._print("no bus named: %s was found" % cmd_data[0], ["err"])
+			return
 
 func _play_clip(audio_clip: AudioStream, bus: String):
 	#create an audio player and give it our clip

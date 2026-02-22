@@ -4,13 +4,12 @@
 [ext_resource type="Script" uid="uid://brwaw0l4nqbkd" path="res://scenes/title_screen/3d_button.gd" id="1_axbh0"]
 [ext_resource type="PackedScene" uid="uid://dpnnywui7p3dy" path="res://scenes/interaction/interact_point.tscn" id="2_mmntw"]
 [ext_resource type="AudioStream" uid="uid://btc4sstbli11x" path="res://assets/audio/sfx/btn_press.ogg" id="2_ux3af"]
+[ext_resource type="Script" uid="uid://bcdk6687xcmbn" path="res://scenes/title_screen/button_mesh_anim.gd" id="3_s2gqt"]
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7lsuu"]
-albedo_color = Color(0.31105074, 0.6356109, 0.4183018, 1)
-emission_enabled = true
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_s2gqt"]
+albedo_color = Color(1, 0.4418712, 0.297138, 1)
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_l47v0"]
-material = SubResource("StandardMaterial3D_7lsuu")
 top_radius = 0.4
 bottom_radius = 0.49
 height = 0.125
@@ -28,10 +27,16 @@ size = Vector3(1, 0.125, 1)
 script = ExtResource("1_axbh0")
 btn_sound = ExtResource("2_ux3af")
 btn_text = "Begin"
+btn_mat = SubResource("StandardMaterial3D_s2gqt")
 
 [node name="ButtonMesh" type="MeshInstance3D" parent="." unique_id=807473506]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.09369746, 0)
 mesh = SubResource("CylinderMesh_l47v0")
+script = ExtResource("3_s2gqt")
+
+[node name="PressAnimTimer" type="Timer" parent="ButtonMesh" unique_id=1961522334]
+wait_time = 0.2
+one_shot = true
 
 [node name="BoxMesh" type="MeshInstance3D" parent="." unique_id=460649435]
 mesh = SubResource("BoxMesh_t0jb4")

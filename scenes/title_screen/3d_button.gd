@@ -4,10 +4,13 @@ signal btn_pressed()
 
 @export var btn_sound: AudioStream
 @export var btn_text: String
+@export var btn_mat: Material
 
 func _ready() -> void:
 	$TextPos/Label.text = btn_text
+	$ButtonMesh.material_override = btn_mat
 
 func _on_interact_point_interracted() -> void:
 	btn_pressed.emit()
 	AudioManager._play_clip(btn_sound, "SFX")
+	$ButtonMesh/PressAnimTimer.start()

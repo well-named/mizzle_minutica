@@ -10,10 +10,16 @@ size = Vector3(15, 1, 15)
 [sub_resource type="BoxShape3D" id="BoxShape3D_psu67"]
 size = Vector3(15, 1, 15)
 
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_l47v0"]
+
+[sub_resource type="Sky" id="Sky_bir4o"]
+sky_material = SubResource("ProceduralSkyMaterial_l47v0")
+
 [sub_resource type="Environment" id="Environment_psu67"]
 background_mode = 1
 background_color = Color(0.15572596, 0.00016369269, 0.452556, 1)
 background_energy_multiplier = 0.9
+sky = SubResource("Sky_bir4o")
 ambient_light_source = 2
 ambient_light_color = Color(0.6174645, 0.3775518, 0.8842105, 1)
 
@@ -23,6 +29,12 @@ dof_blur_far_enabled = true
 dof_blur_far_distance = 22.0
 dof_blur_near_enabled = true
 dof_blur_near_distance = 15.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bir4o"]
+albedo_color = Color(0, 0.8002241, 0.43379125, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_t0jb4"]
+albedo_color = Color(0.24115378, 0.5289187, 1, 1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_l47v0"]
 albedo_color = Color(0.62727857, 0.27346522, 0.9979722, 1)
@@ -82,7 +94,18 @@ shadow_bias = 0.01
 shadow_blur = 4.25
 
 [node name="StartButton" parent="." unique_id=1634196747 instance=ExtResource("3_l47v0")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.1652317, 0.5596567, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.9914379, 0.5596567, -2.0462077)
+btn_text = "Start Game!"
+btn_mat = SubResource("StandardMaterial3D_bir4o")
+
+[node name="QuitButton" parent="." unique_id=629338094 instance=ExtResource("3_l47v0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.3401628, 0.5596567, 1.8994377)
+btn_text = "Quit"
+
+[node name="SettingsButton" parent="." unique_id=1367594643 instance=ExtResource("3_l47v0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5654135, 0.5596567, 0.021250963)
+btn_text = "Settings"
+btn_mat = SubResource("StandardMaterial3D_t0jb4")
 
 [node name="Mizzle" type="MeshInstance3D" parent="." unique_id=542028955]
 transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, 0, 2.492, -8)
