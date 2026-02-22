@@ -7,6 +7,12 @@
 [ext_resource type="PackedScene" uid="uid://6b5jfjkmffeh" path="res://scenes/state_machine/generic_components/gravity.tscn" id="4_p47bc"]
 [ext_resource type="Script" uid="uid://coer73gsirqjg" path="res://scenes/player/walk.gd" id="5_p47bc"]
 [ext_resource type="Script" uid="uid://c7p3feq5628dp" path="res://scenes/player/cmd_manager.gd" id="7_0owmy"]
+[ext_resource type="Script" uid="uid://ho410orbcctw" path="res://scenes/state_machine/generic_components/repeat_sfx_timer.gd" id="7_qek5x"]
+[ext_resource type="AudioStream" uid="uid://mdurvoo0l1qj" path="res://assets/audio/sfx/footsteps/footstep-01.ogg" id="8_gx1jg"]
+[ext_resource type="AudioStream" uid="uid://th60k2o7g4ni" path="res://assets/audio/sfx/footsteps/footstep-02.ogg" id="9_ugbui"]
+[ext_resource type="AudioStream" uid="uid://cb5bposw8aul5" path="res://assets/audio/sfx/footsteps/footstep-03.ogg" id="10_fcs02"]
+[ext_resource type="AudioStream" uid="uid://cjf1rlvj165y1" path="res://assets/audio/sfx/footsteps/footstep-04.ogg" id="11_myrg7"]
+[ext_resource type="AudioStream" uid="uid://ch264klsglkth" path="res://assets/audio/sfx/footsteps/footstep-05.ogg" id="12_kvlxm"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_x7p2l"]
 radius = 0.2
@@ -63,5 +69,16 @@ character_body = NodePath("../../..")
 [node name="Friction" parent="StateMachine/Walk" unique_id=813088447 node_paths=PackedStringArray("character_body") instance=ExtResource("3_lvxji")]
 character_body = NodePath("../../..")
 
+[node name="FootstepTimer" type="Node" parent="StateMachine/Walk" unique_id=1431154483 node_paths=PackedStringArray("actor")]
+script = ExtResource("7_qek5x")
+actor = NodePath("../../..")
+sounds = Array[AudioStream]([ExtResource("8_gx1jg"), ExtResource("9_ugbui"), ExtResource("10_fcs02"), ExtResource("11_myrg7"), ExtResource("12_kvlxm")])
+wait_time = 0.4
+
+[node name="SoundTimer" type="Timer" parent="StateMachine/Walk/FootstepTimer" unique_id=1085038856]
+wait_time = 0.1
+
 [node name="CmdManager" type="Node" parent="." unique_id=1443034107]
 script = ExtResource("7_0owmy")
+
+[connection signal="timeout" from="StateMachine/Walk/FootstepTimer/SoundTimer" to="StateMachine/Walk/FootstepTimer" method="_on_sound_timer_timeout"]

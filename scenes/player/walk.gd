@@ -25,6 +25,7 @@ func _enter() -> void:
 func _physics_process(delta: float) -> void:
 	move_input_dir.y = Input.get_axis("move_forward","move_back")
 	move_input_dir.x = Input.get_axis("move_left","move_right")
+	move_input_dir = move_input_dir.normalized()
 	camera = get_viewport().get_camera_3d()
 	move_input_dir = move_input_dir.rotated(-camera.global_rotation.y)
 	actor.velocity.x = move_input_dir.x * delta * move_speed
