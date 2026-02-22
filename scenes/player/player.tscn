@@ -7,7 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://6b5jfjkmffeh" path="res://scenes/state_machine/generic_components/gravity.tscn" id="4_p47bc"]
 [ext_resource type="Script" uid="uid://coer73gsirqjg" path="res://scenes/player/walk.gd" id="5_p47bc"]
 [ext_resource type="Script" uid="uid://c7p3feq5628dp" path="res://scenes/player/cmd_manager.gd" id="7_0owmy"]
-[ext_resource type="Script" uid="uid://ho410orbcctw" path="res://scenes/state_machine/generic_components/repeat_sfx_timer.gd" id="7_qek5x"]
+[ext_resource type="Script" uid="uid://ho410orbcctw" path="res://scenes/player/repeat_sfx_timer.gd" id="7_qek5x"]
 [ext_resource type="AudioStream" uid="uid://mdurvoo0l1qj" path="res://assets/audio/sfx/footsteps/footstep-01.ogg" id="8_gx1jg"]
 [ext_resource type="AudioStream" uid="uid://th60k2o7g4ni" path="res://assets/audio/sfx/footsteps/footstep-02.ogg" id="9_ugbui"]
 [ext_resource type="AudioStream" uid="uid://cb5bposw8aul5" path="res://assets/audio/sfx/footsteps/footstep-03.ogg" id="10_fcs02"]

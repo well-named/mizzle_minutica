@@ -16,7 +16,3 @@ func _process(_delta: float) -> void:
 			closest_point_dist = point.global_position.distance_squared_to(global_position)
 			
 	if closest_point != null: closest_point.is_targeted = true
-
-#func _input(event: InputEvent) -> void:
-	#if event.is_action("interact"):
-		#pass

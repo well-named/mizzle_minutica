@@ -2,7 +2,9 @@
 
 [ext_resource type="PackedScene" uid="uid://bljltb2yrs6f8" path="res://scenes/player/player.tscn" id="1_vvwf4"]
 [ext_resource type="Script" uid="uid://dooy860mbr0iv" path="res://scenes/main/camera_pivot.gd" id="2_6b4ia"]
+[ext_resource type="Script" uid="uid://b4ftt32s6cx6e" path="res://scenes/title_screen/btn_manager.gd" id="3_bir4o"]
 [ext_resource type="PackedScene" uid="uid://pw56trqog2d0" path="res://scenes/title_screen/button.tscn" id="3_l47v0"]
+[ext_resource type="PackedScene" uid="uid://0m0pcrksdp2t" path="res://scenes/main/wizard_room.tscn" id="4_avdap"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_psu67"]
 size = Vector3(15, 1, 15)
@@ -30,12 +32,6 @@ dof_blur_far_distance = 22.0
 dof_blur_near_enabled = true
 dof_blur_near_distance = 15.0
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bir4o"]
-albedo_color = Color(0, 0.8002241, 0.43379125, 1)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_t0jb4"]
-albedo_color = Color(0.24115378, 0.5289187, 1, 1)
-
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_l47v0"]
 albedo_color = Color(0.62727857, 0.27346522, 0.9979722, 1)
 
@@ -51,6 +47,12 @@ albedo_color = Color(0.99993163, 0.88569975, 0.7239297, 1)
 material = SubResource("StandardMaterial3D_avdap")
 text = "Minutica"
 font_size = 90
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bir4o"]
+albedo_color = Color(0, 0.8002241, 0.43379125, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_t0jb4"]
+albedo_color = Color(0.24115378, 0.5289187, 1, 1)
 
 [node name="Title3D" type="Node3D" unique_id=1502548075]
 
@@ -93,20 +95,6 @@ shadow_enabled = true
 shadow_bias = 0.01
 shadow_blur = 4.25
 
-[node name="StartButton" parent="." unique_id=1634196747 instance=ExtResource("3_l47v0")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.9914379, 0.5596567, -2.0462077)
-btn_text = "Start Game!"
-btn_mat = SubResource("StandardMaterial3D_bir4o")
-
-[node name="QuitButton" parent="." unique_id=629338094 instance=ExtResource("3_l47v0")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.3401628, 0.5596567, 1.8994377)
-btn_text = "Quit"
-
-[node name="SettingsButton" parent="." unique_id=1367594643 instance=ExtResource("3_l47v0")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5654135, 0.5596567, 0.021250963)
-btn_text = "Settings"
-btn_mat = SubResource("StandardMaterial3D_t0jb4")
-
 [node name="Mizzle" type="MeshInstance3D" parent="." unique_id=542028955]
 transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, 0, 2.492, -8)
 mesh = SubResource("TextMesh_bir4o")
@@ -114,3 +102,25 @@ mesh = SubResource("TextMesh_bir4o")
 [node name="Minutica" type="MeshInstance3D" parent="." unique_id=607771978]
 transform = Transform3D(-1.7484555e-07, 0, -4, 0, 2, 0, 4, 0, -1.7484555e-07, 8, 1.259551, 0)
 mesh = SubResource("TextMesh_t0jb4")
+
+[node name="BtnManager" type="Node3D" parent="." unique_id=1265978021]
+script = ExtResource("3_bir4o")
+main_scene = ExtResource("4_avdap")
+
+[node name="StartButton" parent="BtnManager" unique_id=1634196747 instance=ExtResource("3_l47v0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.9914379, 0.5596567, -2.0462077)
+btn_text = "Start Game!"
+btn_mat = SubResource("StandardMaterial3D_bir4o")
+
+[node name="QuitButton" parent="BtnManager" unique_id=629338094 instance=ExtResource("3_l47v0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.3401628, 0.5596567, 1.8994377)
+btn_text = "Quit"
+
+[node name="SettingsButton" parent="BtnManager" unique_id=1367594643 instance=ExtResource("3_l47v0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5654135, 0.5596567, 0.021250963)
+btn_text = "Settings"
+btn_mat = SubResource("StandardMaterial3D_t0jb4")
+
+[connection signal="btn_pressed" from="BtnManager/StartButton" to="BtnManager" method="_on_start_button_btn_pressed"]
+[connection signal="btn_pressed" from="BtnManager/QuitButton" to="BtnManager" method="_on_quit_button_btn_pressed"]
+[connection signal="btn_pressed" from="BtnManager/SettingsButton" to="BtnManager" method="_on_settings_button_btn_pressed"]
