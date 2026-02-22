@@ -19,5 +19,6 @@ offset_right = 4.5
 offset_bottom = 11.5
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_constants/outline_size = 5
 text = "Use"
 script = ExtResource("2_tugvk")
