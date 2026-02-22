@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://tupyedcwie4p" path="res://autoloads/console/console_line_edit.gd" id="3_uhrnk"]
 
 [node name="DebugConsole" type="CanvasLayer" unique_id=849755842 node_paths=PackedStringArray("text_feed", "line_edit")]
+process_mode = 3
 layer = 100
 visible = false
 script = ExtResource("1_s65xs")

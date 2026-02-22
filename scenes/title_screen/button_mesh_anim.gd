@@ -4,7 +4,7 @@ extends MeshInstance3D
 @onready var start_pos: Vector3 = position
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	if $PressAnimTimer.is_stopped():
 		scale.y = start_scale.y
 		position.y = start_pos.y

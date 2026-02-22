@@ -72,9 +72,11 @@ func parse_cmd(cmd_text: String) -> bool:
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel"):
 		visible = false
+		get_tree().paused = false
 		$Panel.release_focus()
 	elif event.is_action_pressed("ui_text_completion_replace"):
 		visible = true
+		get_tree().paused = true
 		line_edit.grab_focus()
 	
 	if event.is_action_pressed("ui_up") and visible and prev_text.size() > 0:

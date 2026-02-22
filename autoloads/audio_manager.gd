@@ -8,6 +8,7 @@ var current_music: AudioStreamPlayer = null
 
 func _ready():
 	DebugConsole.register_cmd("/set_vol", "set the volume of an audio bus")
+	DebugConsole.cmd_entered.connect(_set_volume_cmd)
 	OptionsManager.options_updated.connect(_update_volumes)
 	_update_volumes()
 	#create an audio player and give it our clip
@@ -24,19 +25,27 @@ func _process(_delta):
 func _continue_audio(player: AudioStreamPlayer):
 	player.stream_paused = false
 
-func _set_volume_cmd(cmd_data: Array):
+func _set_volume_cmd(cmd: String, cmd_data: Array):
+	if cmd != "/set_vol":  return
 	if cmd_data.size() != 2:
 		DebugConsole._print("incorrect number of args", ["err"])
 		return
-	if cmd_data[1].is_valid_float():
+	if !cmd_data[1].is_valid_float():
 		DebugConsole._print("/set_vol needs a float from 0.0 - 1.0 for the volume", ["err"])
 		return
 	match cmd_data[0]:
 		"master":
-			pass
+			OptionsManager.options["Audio"]["Master Volume"] = cmd_data[1] as float
+		"music":
+			OptionsManager.options["Audio"]["Music Volume"] = cmd_data[1] as float
+		"sfx":
+			OptionsManager.options["Audio"]["SFX Volume"] = cmd_data[1] as float
+		"ui":
+			OptionsManager.options["Audio"]["UI Volume"] = cmd_data[1] as float
 		_:
 			DebugConsole._print("no bus named: %s was found" % cmd_data[0], ["err"])
 			return
+	OptionsManager._options_updated()
 
 func _play_clip(audio_clip: AudioStream, bus: String):
 	#create an audio player and give it our clip
