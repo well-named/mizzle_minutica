@@ -5,8 +5,10 @@ extends Node
 func _ready() -> void:
 	DebugConsole.register_cmd("/tp", "teleports the player to the X Y Z")
 	DebugConsole.register_cmd("/tpwp", "teleports the player to a warp point")
+	DebugConsole.register_cmd("/set_spd", "sets the walk speed of the player")
 	DebugConsole.cmd_entered.connect(_tp_player)
 	DebugConsole.cmd_entered.connect(_warp_player)
+	DebugConsole.cmd_entered.connect(_set_speed)
 
 func _tp_player(cmd: String, cmd_data: Array):
 	if cmd != "/tp":  return
@@ -30,3 +32,13 @@ func _warp_player(cmd: String, _cmd_data: Array):
 		#DebugConsole._print("incorrect number of args", ["err"])
 		#return
 	DebugConsole._print("not implemented yet, please use /tp instead, to implement go to cmd_manager on player scene", ["warn"])
+
+func _set_speed(cmd: String, cmd_data: Array):
+	if cmd != "/set_spd":  return
+	if cmd_data.size() != 1:
+		DebugConsole._print("incorrect number of args", ["err"])
+		return
+	if !cmd_data[0].is_valid_float():
+		DebugConsole._print("speed must be a valid float", ["err"])
+		return
+	$"../StateMachine/Walk".move_speed = cmd_data[0] as float

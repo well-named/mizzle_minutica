@@ -11,6 +11,6 @@ func _ready() -> void:
 	$ButtonMesh.material_override = btn_mat
 
 func _on_interact_point_interracted() -> void:
+	$ButtonMesh/PressAnimTimer.start()
 	btn_pressed.emit()
 	AudioManager._play_clip(btn_sound, "SFX")
-	$ButtonMesh/PressAnimTimer.start()

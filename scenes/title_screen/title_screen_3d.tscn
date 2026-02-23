@@ -12,6 +12,30 @@ size = Vector3(15, 1, 15)
 [sub_resource type="BoxShape3D" id="BoxShape3D_psu67"]
 size = Vector3(15, 1, 15)
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nk517"]
+albedo_color = Color(0.38928655, 0.38928664, 0.38928658, 1)
+
+[sub_resource type="TextMesh" id="TextMesh_avdap"]
+material = SubResource("StandardMaterial3D_nk517")
+text = "Q &E to rotate"
+font_size = 64
+
+[sub_resource type="TextMesh" id="TextMesh_bgp2s"]
+material = SubResource("StandardMaterial3D_nk517")
+text = "Interact with Spacebar"
+font_size = 64
+
+[sub_resource type="BoxMesh" id="BoxMesh_avdap"]
+size = Vector3(7, 0.7, 0.7)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_t0jb4"]
+size = Vector3(7.000183, 0.8544922, 0.8522949)
+
+[sub_resource type="TextMesh" id="TextMesh_7cyoi"]
+material = SubResource("StandardMaterial3D_nk517")
+text = "WASD to Move"
+font_size = 64
+
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_l47v0"]
 
 [sub_resource type="Sky" id="Sky_bir4o"]
@@ -28,9 +52,11 @@ ambient_light_color = Color(0.6174645, 0.3775518, 0.8842105, 1)
 [sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_ed6pt"]
 exposure_multiplier = 2.0
 dof_blur_far_enabled = true
-dof_blur_far_distance = 22.0
+dof_blur_far_distance = 20.0
 dof_blur_near_enabled = true
-dof_blur_near_distance = 15.0
+dof_blur_near_distance = 15.5
+dof_blur_near_transition = 5.0
+dof_blur_amount = 0.15
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_l47v0"]
 albedo_color = Color(0.62727857, 0.27346522, 0.9979722, 1)
@@ -65,6 +91,28 @@ mesh = SubResource("BoxMesh_psu67")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Room/Floor/StaticBody3D" unique_id=965405153]
 shape = SubResource("BoxShape3D_psu67")
+
+[node name="CameraInstructions" type="MeshInstance3D" parent="Room/Floor" unique_id=631065441]
+transform = Transform3D(1, 0, 0, 0, 0.92600244, 0.37751755, 0, -0.37751755, 0.92600244, 1.2363687, 0.5591215, 7.4837065)
+mesh = SubResource("TextMesh_avdap")
+
+[node name="InteractInstructions" type="MeshInstance3D" parent="Room/Floor" unique_id=1794269395]
+transform = Transform3D(-0.79015505, -0.43339074, 0.43339068, 0, 0.7071068, 0.70710677, -0.612907, 0.55872405, -0.558724, 4.0758963, 0.7764056, -4.5107713)
+mesh = SubResource("TextMesh_bgp2s")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Room/Floor/InteractInstructions" unique_id=1477119036]
+transform = Transform3D(1.0000002, 0, 5.9604645e-08, 0, 1, -5.9604645e-08, 0, -2.9802322e-08, 1, 0.044755697, -0.06307602, -0.4113741)
+mesh = SubResource("BoxMesh_avdap")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Room/Floor/InteractInstructions/MeshInstance3D" unique_id=1653536165]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Room/Floor/InteractInstructions/MeshInstance3D/StaticBody3D" unique_id=1702537221]
+transform = Transform3D(1, -8.940697e-08, 1.4901161e-07, 0, 1, -5.9604645e-08, 0, -2.9802322e-08, 1, -0.00070130825, -0.07275534, -0.07385278)
+shape = SubResource("BoxShape3D_t0jb4")
+
+[node name="MoveInstructions" type="MeshInstance3D" parent="Room/Floor/InteractInstructions" unique_id=2033637215]
+transform = Transform3D(-1.0000002, 8.940697e-08, -2.9802322e-08, -2.9802322e-08, -8.940697e-08, 1.0000001, 8.940697e-08, 1, 5.9604645e-08, 0.24821436, 0.30135775, -0.39154005)
+mesh = SubResource("TextMesh_7cyoi")
 
 [node name="Player" parent="." unique_id=1973180575 instance=ExtResource("1_vvwf4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
@@ -108,16 +156,16 @@ script = ExtResource("3_bir4o")
 main_scene = ExtResource("4_avdap")
 
 [node name="StartButton" parent="BtnManager" unique_id=1634196747 instance=ExtResource("3_l47v0")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.9914379, 0.5596567, -2.0462077)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0.56, 3)
 btn_text = "Start Game!"
 btn_mat = SubResource("StandardMaterial3D_bir4o")
 
 [node name="QuitButton" parent="BtnManager" unique_id=629338094 instance=ExtResource("3_l47v0")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.3401628, 0.5596567, 1.8994377)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0.56, 0)
 btn_text = "Quit"
 
 [node name="SettingsButton" parent="BtnManager" unique_id=1367594643 instance=ExtResource("3_l47v0")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5654135, 0.5596567, 0.021250963)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.56, -5)
 btn_text = "Settings"
 btn_mat = SubResource("StandardMaterial3D_t0jb4")
 
