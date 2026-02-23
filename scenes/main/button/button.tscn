@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://pw56trqog2d0"]
 
 [ext_resource type="Script" uid="uid://bf5gs1d44hvui" path="res://scenes/follow_3d_control.gd" id="1_6vquf"]
-[ext_resource type="Script" uid="uid://brwaw0l4nqbkd" path="res://scenes/title_screen/3d_button.gd" id="1_axbh0"]
+[ext_resource type="Script" uid="uid://brwaw0l4nqbkd" path="res://scenes/main/button/3d_button.gd" id="1_axbh0"]
 [ext_resource type="PackedScene" uid="uid://dpnnywui7p3dy" path="res://scenes/interaction/interact_point.tscn" id="2_mmntw"]
 [ext_resource type="AudioStream" uid="uid://btc4sstbli11x" path="res://assets/audio/sfx/btn_press.ogg" id="2_ux3af"]
-[ext_resource type="Script" uid="uid://bcdk6687xcmbn" path="res://scenes/title_screen/button_mesh_anim.gd" id="3_s2gqt"]
+[ext_resource type="Script" uid="uid://bcdk6687xcmbn" path="res://scenes/main/button/button_mesh_anim.gd" id="3_s2gqt"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_s2gqt"]
 albedo_color = Color(1, 0.4418712, 0.297138, 1)

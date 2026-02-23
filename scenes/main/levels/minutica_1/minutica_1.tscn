@@ -1,0 +1,110 @@
+[gd_scene format=3 uid="uid://p384fv8uu1js"]
+
+[ext_resource type="PackedScene" uid="uid://bljltb2yrs6f8" path="res://scenes/main/player/player.tscn" id="1_6r0gs"]
+[ext_resource type="Script" uid="uid://b52nv8jvnowqu" path="res://scenes/main/levels/minutica_1/elevator.gd" id="1_8imd4"]
+[ext_resource type="Script" uid="uid://dooy860mbr0iv" path="res://scenes/main/camera_pivot.gd" id="2_8imd4"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_psu67"]
+size = Vector3(15, 1, 15)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_psu67"]
+size = Vector3(15, 1, 15)
+
+[sub_resource type="BoxMesh" id="BoxMesh_6r0gs"]
+size = Vector3(5, 10, 5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8imd4"]
+size = Vector3(5, 10, 5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_8imd4"]
+size = Vector3(1, 0.2, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_olua7"]
+size = Vector3(1, 0.2, 1)
+
+[sub_resource type="Environment" id="Environment_psu67"]
+background_mode = 1
+background_color = Color(0.15572596, 0.00016369269, 0.452556, 1)
+background_energy_multiplier = 0.9
+ambient_light_source = 2
+ambient_light_color = Color(0.6174645, 0.3775518, 0.8842105, 1)
+
+[sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_ed6pt"]
+exposure_multiplier = 2.0
+dof_blur_far_enabled = true
+dof_blur_far_distance = 22.0
+dof_blur_near_enabled = true
+dof_blur_near_distance = 15.0
+
+[node name="WizardRoom" type="Node3D" unique_id=1502548075]
+
+[node name="Room" type="Node3D" parent="." unique_id=2009917397]
+
+[node name="Floor" type="MeshInstance3D" parent="Room" unique_id=1079620529]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+mesh = SubResource("BoxMesh_psu67")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Room/Floor" unique_id=75546092]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Room/Floor/StaticBody3D" unique_id=965405153]
+shape = SubResource("BoxShape3D_psu67")
+
+[node name="Tower" type="MeshInstance3D" parent="Room" unique_id=1899134265]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.407271, 0.48230457, -6.2216105)
+mesh = SubResource("BoxMesh_6r0gs")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Room/Tower" unique_id=1879782469]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Room/Tower/StaticBody3D" unique_id=492765319]
+shape = SubResource("BoxShape3D_8imd4")
+
+[node name="Elevator" type="Node3D" parent="Room" unique_id=1227369563]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.151418, -0.6194351, -3.411935)
+script = ExtResource("1_8imd4")
+
+[node name="Platform" type="MeshInstance3D" parent="Room/Elevator" unique_id=1576722394]
+mesh = SubResource("BoxMesh_8imd4")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Room/Elevator/Platform" unique_id=1491254177]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Room/Elevator/Platform/StaticBody3D" unique_id=534542928]
+shape = SubResource("BoxShape3D_olua7")
+
+[node name="Start" type="Node3D" parent="Room/Elevator" unique_id=945016410]
+
+[node name="End" type="Node3D" parent="Room/Elevator" unique_id=1627687309]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.290119, 0)
+
+[node name="MoveTimer" type="Timer" parent="Room/Elevator" unique_id=2033339299]
+wait_time = 5.0
+autostart = true
+
+[node name="Player" parent="." unique_id=1973180575 instance=ExtResource("1_6r0gs")]
+
+[node name="CameraPivot" type="Node3D" parent="." unique_id=317860194]
+transform = Transform3D(-0.43837085, 0, 0.8987942, 0, 1, 0, -0.8987942, 0, -0.43837085, 0, 0, 0)
+script = ExtResource("2_8imd4")
+rotation_speed = 1.0
+
+[node name="Camera3D" type="Camera3D" parent="CameraPivot" unique_id=1072604342]
+transform = Transform3D(0.7071068, -0.5, 0.5, 0, 0.7071068, 0.7071068, -0.7071068, -0.5, 0.5, 11, 12, 11)
+fov = 50.0
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1898631717]
+environment = SubResource("Environment_psu67")
+camera_attributes = SubResource("CameraAttributesPractical_ed6pt")
+
+[node name="MainLight" type="DirectionalLight3D" parent="WorldEnvironment" unique_id=433504368]
+transform = Transform3D(0.89312816, -0.10543933, 0.43726957, 0, 0.9721372, 0.2344126, -0.4498023, -0.2093605, 0.8682431, 0, 0, 0)
+light_energy = 0.5
+light_indirect_energy = 2.0
+
+[node name="DropShadow" type="DirectionalLight3D" parent="WorldEnvironment" unique_id=1578053368]
+transform = Transform3D(1.0000001, 0, 0, 0, -4.371139e-08, 1.0000001, 0, -1, -4.3711392e-08, 0, 0, 0)
+light_energy = 0.1
+light_indirect_energy = 5.0
+shadow_enabled = true
+shadow_bias = 0.01
+shadow_blur = 4.25
+
+[connection signal="timeout" from="Room/Elevator/MoveTimer" to="Room/Elevator" method="_on_move_timer_timeout"]

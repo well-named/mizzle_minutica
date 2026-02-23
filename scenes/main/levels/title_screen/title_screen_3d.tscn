@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://dffqur0wdieyb"]
 
-[ext_resource type="PackedScene" uid="uid://bljltb2yrs6f8" path="res://scenes/player/player.tscn" id="1_vvwf4"]
+[ext_resource type="PackedScene" uid="uid://bljltb2yrs6f8" path="res://scenes/main/player/player.tscn" id="1_vvwf4"]
 [ext_resource type="Script" uid="uid://dooy860mbr0iv" path="res://scenes/main/camera_pivot.gd" id="2_6b4ia"]
-[ext_resource type="Script" uid="uid://b4ftt32s6cx6e" path="res://scenes/title_screen/btn_manager.gd" id="3_bir4o"]
-[ext_resource type="PackedScene" uid="uid://pw56trqog2d0" path="res://scenes/title_screen/button.tscn" id="3_l47v0"]
-[ext_resource type="PackedScene" uid="uid://0m0pcrksdp2t" path="res://scenes/main/wizard_room.tscn" id="4_avdap"]
+[ext_resource type="Script" uid="uid://b4ftt32s6cx6e" path="res://scenes/main/levels/title_screen/btn_manager.gd" id="3_bir4o"]
+[ext_resource type="PackedScene" uid="uid://pw56trqog2d0" path="res://scenes/main/button/button.tscn" id="3_l47v0"]
+[ext_resource type="PackedScene" uid="uid://0m0pcrksdp2t" path="res://scenes/main/levels/wizards_room/wizard_room.tscn" id="4_avdap"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_psu67"]
 size = Vector3(15, 1, 15)

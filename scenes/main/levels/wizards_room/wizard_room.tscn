@@ -1,7 +1,9 @@
 [gd_scene format=3 uid="uid://0m0pcrksdp2t"]
 
-[ext_resource type="PackedScene" uid="uid://bljltb2yrs6f8" path="res://scenes/player/player.tscn" id="1_psu67"]
+[ext_resource type="Script" uid="uid://dmh1ywaf6yk7" path="res://scenes/main/levels/wizards_room/ocularium.gd" id="1_lpgu7"]
+[ext_resource type="PackedScene" uid="uid://bljltb2yrs6f8" path="res://scenes/main/player/player.tscn" id="1_psu67"]
 [ext_resource type="Script" uid="uid://dooy860mbr0iv" path="res://scenes/main/camera_pivot.gd" id="2_ed6pt"]
+[ext_resource type="PackedScene" uid="uid://pw56trqog2d0" path="res://scenes/main/button/button.tscn" id="3_cs60l"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_psu67"]
 size = Vector3(15, 1, 15)
@@ -23,7 +25,7 @@ dof_blur_far_distance = 22.0
 dof_blur_near_enabled = true
 dof_blur_near_distance = 15.0
 
-[node name="WizardRoom" type="Node3D" unique_id=1502548075]
+[node name="WizardRoom2" type="Node3D" unique_id=1502548075]
 
 [node name="Room" type="Node3D" parent="." unique_id=2009917397]
 
@@ -36,6 +38,11 @@ mesh = SubResource("BoxMesh_psu67")
 shape = SubResource("BoxShape3D_psu67")
 
 [node name="Ocularium" type="Node3D" parent="." unique_id=870944134]
+script = ExtResource("1_lpgu7")
+
+[node name="Button" parent="Ocularium" unique_id=1634196747 instance=ExtResource("3_cs60l")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.454505, 0.5625, 5.8431892)
+btn_text = "LVL 1"
 
 [node name="ResearchDesk" type="Node3D" parent="." unique_id=2117231348]
 
@@ -67,3 +74,5 @@ light_indirect_energy = 5.0
 shadow_enabled = true
 shadow_bias = 0.01
 shadow_blur = 4.25
+
+[connection signal="btn_pressed" from="Ocularium/Button" to="Ocularium" method="_on_button_btn_pressed"]

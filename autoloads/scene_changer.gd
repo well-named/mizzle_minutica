@@ -2,8 +2,9 @@ extends Node
 
 #I am manually setting the names and stuff in the script because Godot's editor kinda stinks for editing dictionaries
 var scenes: Dictionary = {
-	"title_screen": "res://scenes/title_screen/title_screen_3d.tscn",
-	"wizards_room": "res://scenes/main/wizard_room.tscn",
+	"title": "res://scenes/main/levels/title_screen/title_screen_3d.tscn",
+	"wizards_room": "res://scenes/main/levels/wizards_room/wizard_room.tscn",
+	"lvl1": "res://scenes/main/levels/minutica_1/minutica_1.tscn",
 }
 
 # Called when the node enters the scene tree for the first time.

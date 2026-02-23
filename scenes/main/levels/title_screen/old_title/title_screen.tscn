@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://dhl264dfrce64"]
 
 [ext_resource type="Texture2D" uid="uid://chuo55plntk63" path="res://assets/room.png" id="1_vuv2h"]
-[ext_resource type="Script" uid="uid://d2cwwpu3xi6m3" path="res://scenes/title_screen/start_button.gd" id="2_5uxxq"]
-[ext_resource type="Script" uid="uid://bwpnqjm8g1g3g" path="res://scenes/title_screen/setting_button.gd" id="2_d6x3v"]
-[ext_resource type="Script" uid="uid://c0nxylh33kmcy" path="res://scenes/title_screen/quit_button.gd" id="2_ri6bm"]
-[ext_resource type="PackedScene" uid="uid://0m0pcrksdp2t" path="res://scenes/main/wizard_room.tscn" id="3_5uxxq"]
+[ext_resource type="Script" uid="uid://d2cwwpu3xi6m3" path="res://scenes/main/levels/title_screen/old_title/start_button.gd" id="2_5uxxq"]
+[ext_resource type="Script" uid="uid://bwpnqjm8g1g3g" path="res://scenes/main/levels/title_screen/old_title/setting_button.gd" id="2_d6x3v"]
+[ext_resource type="Script" uid="uid://c0nxylh33kmcy" path="res://scenes/main/levels/title_screen/old_title/quit_button.gd" id="2_ri6bm"]
+[ext_resource type="PackedScene" uid="uid://0m0pcrksdp2t" path="res://scenes/main/levels/wizards_room/wizard_room.tscn" id="3_5uxxq"]
 
 [node name="Main" type="Node3D" unique_id=620526609]
 
