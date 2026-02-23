@@ -26,6 +26,7 @@ buses/default_bus_layout="uid://bgu2ejqq5lmbi"
 DebugConsole="*uid://csy51wvdkxr28"
 OptionsManager="*uid://7r7dd5evq7ol"
 AudioManager="*uid://bs53kjstb5n5f"
+SceneChanger="*uid://chgb7ckg6pf3m"
 
 [debug_draw_3d]
 

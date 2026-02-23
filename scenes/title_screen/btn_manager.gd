@@ -3,7 +3,7 @@ extends Node3D
 @export var main_scene: PackedScene
 
 func _on_start_button_btn_pressed() -> void:
-	get_tree().change_scene_to_packed(main_scene)
+	SceneChanger._change_to_scene("wizards_room")
 
 func _on_quit_button_btn_pressed() -> void:
 	get_tree().quit()

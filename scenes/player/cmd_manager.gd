@@ -3,9 +3,12 @@ extends Node
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	DebugConsole.register_cmd("/tp", "teleports the player to the X Y Z")
-	DebugConsole.register_cmd("/tpwp", "teleports the player to a warp point")
-	DebugConsole.register_cmd("/set_spd", "sets the walk speed of the player")
+	if !DebugConsole.command_register.keys().has("/tp"):
+		DebugConsole.register_cmd("/tp", "teleports the player to the X Y Z")
+	if !DebugConsole.command_register.keys().has("/tpwp"):
+		DebugConsole.register_cmd("/tpwp", "teleports the player to a warp point")
+	if !DebugConsole.command_register.keys().has("/set_spd"):
+		DebugConsole.register_cmd("/set_spd", "sets the walk speed of the player")
 	DebugConsole.cmd_entered.connect(_tp_player)
 	DebugConsole.cmd_entered.connect(_warp_player)
 	DebugConsole.cmd_entered.connect(_set_speed)
