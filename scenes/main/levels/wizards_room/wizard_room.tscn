@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://dmh1ywaf6yk7" path="res://scenes/main/levels/wizards_room/ocularium.gd" id="1_lpgu7"]
 [ext_resource type="PackedScene" uid="uid://bljltb2yrs6f8" path="res://scenes/main/player/player.tscn" id="1_psu67"]
 [ext_resource type="Script" uid="uid://dooy860mbr0iv" path="res://scenes/main/camera_pivot.gd" id="2_ed6pt"]
-[ext_resource type="PackedScene" uid="uid://pw56trqog2d0" path="res://scenes/main/button/button.tscn" id="3_cs60l"]
+[ext_resource type="PackedScene" uid="uid://pw56trqog2d0" path="res://scenes/objects/button/button.tscn" id="3_cs60l"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_psu67"]
 size = Vector3(15, 1, 15)

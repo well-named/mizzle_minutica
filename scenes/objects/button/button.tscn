@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://pw56trqog2d0"]
 
 [ext_resource type="Script" uid="uid://bf5gs1d44hvui" path="res://scenes/follow_3d_control.gd" id="1_6vquf"]
-[ext_resource type="Script" uid="uid://brwaw0l4nqbkd" path="res://scenes/main/button/3d_button.gd" id="1_axbh0"]
+[ext_resource type="Script" uid="uid://brwaw0l4nqbkd" path="res://scenes/objects/button/3d_button.gd" id="1_axbh0"]
 [ext_resource type="PackedScene" uid="uid://dpnnywui7p3dy" path="res://scenes/interaction/interact_point.tscn" id="2_mmntw"]
 [ext_resource type="AudioStream" uid="uid://btc4sstbli11x" path="res://assets/audio/sfx/btn_press.ogg" id="2_ux3af"]
-[ext_resource type="Script" uid="uid://bcdk6687xcmbn" path="res://scenes/main/button/button_mesh_anim.gd" id="3_s2gqt"]
+[ext_resource type="Script" uid="uid://bcdk6687xcmbn" path="res://scenes/objects/button/button_mesh_anim.gd" id="3_s2gqt"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_s2gqt"]
 albedo_color = Color(1, 0.4418712, 0.297138, 1)
@@ -22,6 +22,7 @@ material = SubResource("StandardMaterial3D_avdap")
 size = Vector3(1, 0.125, 1)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_jsifl"]
+size = Vector3(1, 0.22113037, 1)
 
 [node name="Button" type="Node3D" unique_id=1634196747]
 script = ExtResource("1_axbh0")
@@ -44,6 +45,7 @@ mesh = SubResource("BoxMesh_t0jb4")
 [node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=493595688]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1539299736]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.047576904, 0)
 shape = SubResource("BoxShape3D_jsifl")
 
 [node name="TextPos" type="Node3D" parent="." unique_id=1398362184]

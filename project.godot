@@ -41,7 +41,8 @@ folder_colors={
 "res://scenes/docs/": "yellow",
 "res://scenes/main/levels/title_screen/": "purple",
 "res://scenes/main/levels/wizards_room/": "orange",
-"res://scenes/main/player/": "red"
+"res://scenes/main/player/": "red",
+"res://scenes/objects/": "orange"
 }
 
 [global_group]

@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://bljltb2yrs6f8" path="res://scenes/main/player/player.tscn" id="1_6r0gs"]
 [ext_resource type="Script" uid="uid://b52nv8jvnowqu" path="res://scenes/main/levels/minutica_1/elevator.gd" id="1_8imd4"]
 [ext_resource type="Script" uid="uid://dooy860mbr0iv" path="res://scenes/main/camera_pivot.gd" id="2_8imd4"]
+[ext_resource type="PackedScene" uid="uid://pw56trqog2d0" path="res://scenes/objects/button/button.tscn" id="2_olua7"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_psu67"]
 size = Vector3(15, 1, 15)
@@ -77,13 +78,17 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.290119, 0)
 
 [node name="MoveTimer" type="Timer" parent="Room/Elevator" unique_id=2033339299]
 wait_time = 5.0
-autostart = true
+one_shot = true
+
+[node name="Button" parent="Room/Elevator" unique_id=1634196747 instance=ExtResource("2_olua7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.7390642, 0.12415755, 0)
 
 [node name="Player" parent="." unique_id=1973180575 instance=ExtResource("1_6r0gs")]
 
-[node name="CameraPivot" type="Node3D" parent="." unique_id=317860194]
+[node name="CameraPivot" type="Node3D" parent="." unique_id=317860194 node_paths=PackedStringArray("target")]
 transform = Transform3D(-0.43837085, 0, 0.8987942, 0, 1, 0, -0.8987942, 0, -0.43837085, 0, 0, 0)
 script = ExtResource("2_8imd4")
+target = NodePath("../Player")
 rotation_speed = 1.0
 
 [node name="Camera3D" type="Camera3D" parent="CameraPivot" unique_id=1072604342]
@@ -108,3 +113,4 @@ shadow_bias = 0.01
 shadow_blur = 4.25
 
 [connection signal="timeout" from="Room/Elevator/MoveTimer" to="Room/Elevator" method="_on_move_timer_timeout"]
+[connection signal="btn_pressed" from="Room/Elevator/Button" to="Room/Elevator" method="_on_button_btn_pressed"]

@@ -4,11 +4,18 @@ var moving_back: bool = false
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
-	if moving_back:
-		$Platform.global_position = lerp($Start.global_position, $End.global_position, 1 - ($MoveTimer.time_left / $MoveTimer.wait_time))
+	if $MoveTimer.is_stopped():
+		$Platform.global_position = $Start.global_position
+	elif !moving_back:
+		$Platform.global_position = lerp($End.global_position, $Start.global_position, $MoveTimer.time_left / $MoveTimer.wait_time)
 	else:
 		$Platform.global_position = lerp($Start.global_position, $End.global_position, $MoveTimer.time_left / $MoveTimer.wait_time)
 
 
 func _on_move_timer_timeout() -> void:
 	moving_back = !moving_back
+	if moving_back: $MoveTimer.start()
+
+func _on_button_btn_pressed() -> void:
+	if !moving_back and $MoveTimer.is_stopped():
+		$MoveTimer.start()
