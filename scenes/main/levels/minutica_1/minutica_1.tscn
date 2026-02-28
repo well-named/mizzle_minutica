@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://b52nv8jvnowqu" path="res://scenes/main/levels/minutica_1/elevator.gd" id="1_8imd4"]
 [ext_resource type="Script" uid="uid://dooy860mbr0iv" path="res://scenes/main/camera_pivot.gd" id="2_8imd4"]
 [ext_resource type="PackedScene" uid="uid://pw56trqog2d0" path="res://scenes/objects/button/button.tscn" id="2_olua7"]
+[ext_resource type="PackedScene" uid="uid://c2rxwdj7qi2b4" path="res://scenes/objects/death_box/death_box.tscn" id="5_pixx7"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_psu67"]
 size = Vector3(15, 1, 15)
@@ -75,6 +76,7 @@ script = ExtResource("1_8imd4")
 mesh = SubResource("BoxMesh_8imd4")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Room/Elevator/Platform" unique_id=1491254177]
+collision_mask = 3
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Room/Elevator/Platform/StaticBody3D" unique_id=534542928]
 shape = SubResource("BoxShape3D_olua7")
@@ -96,8 +98,7 @@ btn_text = ""
 
 [node name="Box" type="RigidBody3D" parent="Room/Pushables" unique_id=1703424253]
 transform = Transform3D(0.83509755, 0.5501019, 0, -0.5501019, 0.83509755, 0, 0, 0, 1, -0.87867093, 0.21341693, -4.0037775)
-collision_layer = 2
-collision_mask = 3
+continuous_cd = true
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Room/Pushables/Box" unique_id=764763708]
 shape = SubResource("BoxShape3D_pixx7")
@@ -107,9 +108,6 @@ mesh = SubResource("BoxMesh_0mhgw")
 
 [node name="Box2" type="RigidBody3D" parent="Room/Pushables" unique_id=15718787]
 transform = Transform3D(0.8002502, 0, 0.59966624, -0.33942178, 0.82439303, 0.45295584, -0.4943607, -0.5660178, 0.65972066, -0.87867093, 2.3141036, -4.0037775)
-collision_layer = 2
-collision_mask = 3
-mass = 0.1
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Room/Pushables/Box2" unique_id=1885783119]
 shape = SubResource("BoxShape3D_pixx7")
@@ -119,9 +117,6 @@ mesh = SubResource("BoxMesh_0mhgw")
 
 [node name="Box3" type="RigidBody3D" parent="Room/Pushables" unique_id=1225977795]
 transform = Transform3D(0.9300974, 0.36731303, 0, -0.36731303, 0.9300974, 0, 0, 0, 1, -0.030149102, 3.6775076, -4.0037775)
-collision_layer = 2
-collision_mask = 3
-mass = 0.1
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Room/Pushables/Box3" unique_id=1409231703]
 shape = SubResource("BoxShape3D_pixx7")
@@ -157,6 +152,9 @@ light_indirect_energy = 5.0
 shadow_enabled = true
 shadow_bias = 0.01
 shadow_blur = 4.25
+
+[node name="DeathBox" parent="." unique_id=1323649205 instance=ExtResource("5_pixx7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5.12866, 0)
 
 [connection signal="timeout" from="Room/Elevator/MoveTimer" to="Room/Elevator" method="_on_move_timer_timeout"]
 [connection signal="btn_pressed" from="Room/Elevator/Button" to="Room/Elevator" method="_on_button_btn_pressed"]

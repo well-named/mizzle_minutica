@@ -48,6 +48,7 @@ folder_colors={
 [global_group]
 
 Interactions="points to consider when interacting"
+Player="Is the player"
 
 [gui]
 

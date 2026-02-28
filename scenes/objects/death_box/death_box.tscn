@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://c2rxwdj7qi2b4"]
+
+[ext_resource type="Script" uid="uid://xoayroluo6fk" path="res://scenes/objects/death_box/death_box.gd" id="1_pkb7h"]
+
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_ex3cy"]
+
+[node name="DeathBox" type="Area3D" unique_id=1323649205]
+script = ExtResource("1_pkb7h")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=850414102]
+shape = SubResource("WorldBoundaryShape3D_ex3cy")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
