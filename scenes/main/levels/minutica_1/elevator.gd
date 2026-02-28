@@ -11,7 +11,6 @@ func _process(_delta: float) -> void:
 	else:
 		$Platform.global_position = lerp($Start.global_position, $End.global_position, $MoveTimer.time_left / $MoveTimer.wait_time)
 
-
 func _on_move_timer_timeout() -> void:
 	moving_back = !moving_back
 	if moving_back: $MoveTimer.start()

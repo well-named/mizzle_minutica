@@ -23,6 +23,14 @@ size = Vector3(1, 0.2, 1)
 [sub_resource type="BoxShape3D" id="BoxShape3D_olua7"]
 size = Vector3(1, 0.2, 1)
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_pixx7"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_53xxl"]
+albedo_color = Color(0.42185152, 0.29832548, 0.13742423, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_0mhgw"]
+material = SubResource("StandardMaterial3D_53xxl")
+
 [sub_resource type="Environment" id="Environment_psu67"]
 background_mode = 1
 background_color = Color(0.15572596, 0.00016369269, 0.452556, 1)
@@ -81,7 +89,45 @@ wait_time = 5.0
 one_shot = true
 
 [node name="Button" parent="Room/Elevator" unique_id=1634196747 instance=ExtResource("2_olua7")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.7390642, 0.12415755, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2677093, 0.12415755, 0.24674702)
+btn_text = ""
+
+[node name="Pushables" type="Node3D" parent="Room" unique_id=795646105]
+
+[node name="Box" type="RigidBody3D" parent="Room/Pushables" unique_id=1703424253]
+transform = Transform3D(0.83509755, 0.5501019, 0, -0.5501019, 0.83509755, 0, 0, 0, 1, -0.87867093, 0.21341693, -4.0037775)
+collision_layer = 2
+collision_mask = 3
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Room/Pushables/Box" unique_id=764763708]
+shape = SubResource("BoxShape3D_pixx7")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Room/Pushables/Box" unique_id=800267533]
+mesh = SubResource("BoxMesh_0mhgw")
+
+[node name="Box2" type="RigidBody3D" parent="Room/Pushables" unique_id=15718787]
+transform = Transform3D(0.8002502, 0, 0.59966624, -0.33942178, 0.82439303, 0.45295584, -0.4943607, -0.5660178, 0.65972066, -0.87867093, 2.3141036, -4.0037775)
+collision_layer = 2
+collision_mask = 3
+mass = 0.1
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Room/Pushables/Box2" unique_id=1885783119]
+shape = SubResource("BoxShape3D_pixx7")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Room/Pushables/Box2" unique_id=1112367789]
+mesh = SubResource("BoxMesh_0mhgw")
+
+[node name="Box3" type="RigidBody3D" parent="Room/Pushables" unique_id=1225977795]
+transform = Transform3D(0.9300974, 0.36731303, 0, -0.36731303, 0.9300974, 0, 0, 0, 1, -0.030149102, 3.6775076, -4.0037775)
+collision_layer = 2
+collision_mask = 3
+mass = 0.1
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Room/Pushables/Box3" unique_id=1409231703]
+shape = SubResource("BoxShape3D_pixx7")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Room/Pushables/Box3" unique_id=1486602548]
+mesh = SubResource("BoxMesh_0mhgw")
 
 [node name="Player" parent="." unique_id=1973180575 instance=ExtResource("1_6r0gs")]
 
