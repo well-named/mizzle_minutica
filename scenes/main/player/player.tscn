@@ -15,6 +15,7 @@
 [ext_resource type="AudioStream" uid="uid://ch264klsglkth" path="res://assets/audio/sfx/footsteps/footstep-05.ogg" id="12_kvlxm"]
 [ext_resource type="Script" uid="uid://e44g115h4rfr" path="res://scenes/main/player/push_manager.gd" id="14_hrtjl"]
 [ext_resource type="Script" uid="uid://cnj6qe3fofcow" path="res://scenes/main/player/hold_point.gd" id="15_dr4p2"]
+[ext_resource type="Script" uid="uid://cw86kpx2783iw" path="res://scenes/main/player/rotate_to_velocity.gd" id="16_lik7m"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_x7p2l"]
 radius = 0.2
@@ -26,6 +27,10 @@ albedo_color = Color(0.5388962, 0.3476605, 1, 1)
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_p47bc"]
 radius = 0.2
 height = 0.5
+
+[sub_resource type="SphereMesh" id="SphereMesh_lik7m"]
+radius = 0.15
+height = 0.15
 
 [node name="Player" type="CharacterBody3D" unique_id=1973180575 groups=["Player"]]
 
@@ -39,6 +44,14 @@ shape = SubResource("CapsuleShape3D_x7p2l")
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=2059974281]
 material_override = SubResource("StandardMaterial3D_x7p2l")
 mesh = SubResource("CapsuleMesh_p47bc")
+
+[node name="Node" type="Node" parent="MeshInstance3D" unique_id=1448916958 node_paths=PackedStringArray("node_to_follow")]
+script = ExtResource("16_lik7m")
+node_to_follow = NodePath("../..")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="MeshInstance3D" unique_id=1041049901]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08515589, -0.093561575)
+mesh = SubResource("SphereMesh_lik7m")
 
 [node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=941106287]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.13005996, 0)
@@ -92,5 +105,9 @@ push_force = 1.0
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5592811, 0)
 script = ExtResource("15_dr4p2")
 interactor = NodePath("../Interactor")
+
+[node name="RotateToVelocity" type="Node" parent="HoldPoint" unique_id=980209266 node_paths=PackedStringArray("node_to_follow")]
+script = ExtResource("16_lik7m")
+node_to_follow = NodePath("../..")
 
 [connection signal="timeout" from="StateMachine/Walk/FootstepTimer/SoundTimer" to="StateMachine/Walk/FootstepTimer" method="_on_sound_timer_timeout"]

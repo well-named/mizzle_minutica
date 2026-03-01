@@ -163,6 +163,9 @@ shape = SubResource("SphereShape3D_pixx7")
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Room/Pushables/Crystals/Crystal2" unique_id=919955206]
 mesh = SubResource("SphereMesh_53xxl")
 
+[node name="Throwable" parent="Room/Pushables/Crystals/Crystal2" unique_id=869088631 node_paths=PackedStringArray("rigidbody") instance=ExtResource("3_53xxl")]
+rigidbody = NodePath("..")
+
 [node name="Crystal3" type="RigidBody3D" parent="Room/Pushables/Crystals" unique_id=1530882621]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.456684, -0.3395567, 1.275548)
 continuous_cd = true
@@ -172,6 +175,9 @@ shape = SubResource("SphereShape3D_pixx7")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Room/Pushables/Crystals/Crystal3" unique_id=824519762]
 mesh = SubResource("SphereMesh_53xxl")
+
+[node name="Throwable" parent="Room/Pushables/Crystals/Crystal3" unique_id=1576654953 node_paths=PackedStringArray("rigidbody") instance=ExtResource("3_53xxl")]
+rigidbody = NodePath("..")
 
 [node name="Crystal4" type="RigidBody3D" parent="Room/Pushables/Crystals" unique_id=1464223639]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.774914, -0.3395567, 1.275548)
