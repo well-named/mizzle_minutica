@@ -36,6 +36,18 @@ material = SubResource("StandardMaterial3D_nk517")
 text = "WASD to Move"
 font_size = 64
 
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_v7hdb"]
+plane = Plane(1, 0, 0, 0)
+
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_2g3nb"]
+plane = Plane(-1, 0, 0, 0)
+
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_pd6kl"]
+plane = Plane(0, 0, 1, 0)
+
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_1igm1"]
+plane = Plane(0, 0, -1, 0)
+
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_l47v0"]
 
 [sub_resource type="Sky" id="Sky_bir4o"]
@@ -113,6 +125,32 @@ shape = SubResource("BoxShape3D_t0jb4")
 [node name="MoveInstructions" type="MeshInstance3D" parent="Room/Floor/InteractInstructions" unique_id=2033637215]
 transform = Transform3D(-1.0000002, 8.940697e-08, -2.9802322e-08, -2.9802322e-08, -8.940697e-08, 1.0000001, 8.940697e-08, 1, 5.9604645e-08, 0.24821436, 0.30135775, -0.39154005)
 mesh = SubResource("TextMesh_7cyoi")
+
+[node name="Walls" type="Node3D" parent="Room" unique_id=1568429147]
+
+[node name="WallNorth" type="StaticBody3D" parent="Room/Walls" unique_id=1692872196]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Room/Walls/WallNorth" unique_id=1861698435]
+shape = SubResource("WorldBoundaryShape3D_v7hdb")
+
+[node name="WallEast" type="StaticBody3D" parent="Room/Walls" unique_id=2111825280]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Room/Walls/WallEast" unique_id=619302858]
+shape = SubResource("WorldBoundaryShape3D_2g3nb")
+
+[node name="WallSouth" type="StaticBody3D" parent="Room/Walls" unique_id=1514033913]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -7.5)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Room/Walls/WallSouth" unique_id=124088938]
+shape = SubResource("WorldBoundaryShape3D_pd6kl")
+
+[node name="WallWest" type="StaticBody3D" parent="Room/Walls" unique_id=661583510]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 7.5)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Room/Walls/WallWest" unique_id=614775634]
+shape = SubResource("WorldBoundaryShape3D_1igm1")
 
 [node name="Player" parent="." unique_id=1973180575 instance=ExtResource("1_vvwf4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)

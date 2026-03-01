@@ -11,6 +11,18 @@ size = Vector3(15, 1, 15)
 [sub_resource type="BoxShape3D" id="BoxShape3D_psu67"]
 size = Vector3(15, 1, 15)
 
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_lpgu7"]
+plane = Plane(1, 0, 0, 0)
+
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_ll4jc"]
+plane = Plane(-1, 0, 0, 0)
+
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_aaw51"]
+plane = Plane(0, 0, 1, 0)
+
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_givg3"]
+plane = Plane(0, 0, -1, 0)
+
 [sub_resource type="Environment" id="Environment_psu67"]
 background_mode = 1
 background_color = Color(0.15572596, 0.00016369269, 0.452556, 1)
@@ -36,6 +48,32 @@ mesh = SubResource("BoxMesh_psu67")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Room/Floor/StaticBody3D" unique_id=965405153]
 shape = SubResource("BoxShape3D_psu67")
+
+[node name="Walls" type="Node3D" parent="Room" unique_id=1779304399]
+
+[node name="WallNorth" type="StaticBody3D" parent="Room/Walls" unique_id=764520682]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Room/Walls/WallNorth" unique_id=421530666]
+shape = SubResource("WorldBoundaryShape3D_lpgu7")
+
+[node name="WallEast" type="StaticBody3D" parent="Room/Walls" unique_id=1641911381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Room/Walls/WallEast" unique_id=1193462084]
+shape = SubResource("WorldBoundaryShape3D_ll4jc")
+
+[node name="WallSouth" type="StaticBody3D" parent="Room/Walls" unique_id=1322699501]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -7.5)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Room/Walls/WallSouth" unique_id=395564936]
+shape = SubResource("WorldBoundaryShape3D_aaw51")
+
+[node name="WallWest" type="StaticBody3D" parent="Room/Walls" unique_id=1454296804]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 7.5)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Room/Walls/WallWest" unique_id=631092521]
+shape = SubResource("WorldBoundaryShape3D_givg3")
 
 [node name="Ocularium" type="Node3D" parent="." unique_id=870944134]
 script = ExtResource("1_lpgu7")

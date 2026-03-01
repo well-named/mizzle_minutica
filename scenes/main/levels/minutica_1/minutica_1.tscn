@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://b52nv8jvnowqu" path="res://scenes/main/levels/minutica_1/elevator.gd" id="1_8imd4"]
 [ext_resource type="Script" uid="uid://dooy860mbr0iv" path="res://scenes/main/camera_pivot.gd" id="2_8imd4"]
 [ext_resource type="PackedScene" uid="uid://pw56trqog2d0" path="res://scenes/objects/button/button.tscn" id="2_olua7"]
+[ext_resource type="PackedScene" uid="uid://p3bacda0mxu8" path="res://scenes/objects/throwable/throwable.tscn" id="3_53xxl"]
 [ext_resource type="PackedScene" uid="uid://c2rxwdj7qi2b4" path="res://scenes/objects/death_box/death_box.tscn" id="5_pixx7"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_psu67"]
@@ -27,10 +28,21 @@ size = Vector3(1, 0.2, 1)
 [sub_resource type="BoxShape3D" id="BoxShape3D_pixx7"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_53xxl"]
-albedo_color = Color(0.42185152, 0.29832548, 0.13742423, 1)
+albedo_color = Color(0.35568413, 0.25040293, 0.12555617, 1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_0mhgw"]
 material = SubResource("StandardMaterial3D_53xxl")
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_pixx7"]
+radius = 0.15
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pixx7"]
+albedo_color = Color(0.8909359, 0.77169997, 0.46933347, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_53xxl"]
+material = SubResource("StandardMaterial3D_pixx7")
+radius = 0.15
+height = 0.3
 
 [sub_resource type="Environment" id="Environment_psu67"]
 background_mode = 1
@@ -96,33 +108,100 @@ btn_text = ""
 
 [node name="Pushables" type="Node3D" parent="Room" unique_id=795646105]
 
-[node name="Box" type="RigidBody3D" parent="Room/Pushables" unique_id=1703424253]
+[node name="Boxes" type="Node3D" parent="Room/Pushables" unique_id=1459649599]
+
+[node name="Box" type="RigidBody3D" parent="Room/Pushables/Boxes" unique_id=1703424253]
 transform = Transform3D(0.83509755, 0.5501019, 0, -0.5501019, 0.83509755, 0, 0, 0, 1, -0.87867093, 0.21341693, -4.0037775)
 continuous_cd = true
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Room/Pushables/Box" unique_id=764763708]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Room/Pushables/Boxes/Box" unique_id=764763708]
 shape = SubResource("BoxShape3D_pixx7")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Room/Pushables/Box" unique_id=800267533]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Room/Pushables/Boxes/Box" unique_id=800267533]
 mesh = SubResource("BoxMesh_0mhgw")
 
-[node name="Box2" type="RigidBody3D" parent="Room/Pushables" unique_id=15718787]
+[node name="Box2" type="RigidBody3D" parent="Room/Pushables/Boxes" unique_id=15718787]
 transform = Transform3D(0.8002502, 0, 0.59966624, -0.33942178, 0.82439303, 0.45295584, -0.4943607, -0.5660178, 0.65972066, -0.87867093, 2.3141036, -4.0037775)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Room/Pushables/Box2" unique_id=1885783119]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Room/Pushables/Boxes/Box2" unique_id=1885783119]
 shape = SubResource("BoxShape3D_pixx7")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Room/Pushables/Box2" unique_id=1112367789]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Room/Pushables/Boxes/Box2" unique_id=1112367789]
 mesh = SubResource("BoxMesh_0mhgw")
 
-[node name="Box3" type="RigidBody3D" parent="Room/Pushables" unique_id=1225977795]
+[node name="Box3" type="RigidBody3D" parent="Room/Pushables/Boxes" unique_id=1225977795]
 transform = Transform3D(0.9300974, 0.36731303, 0, -0.36731303, 0.9300974, 0, 0, 0, 1, -0.030149102, 3.6775076, -4.0037775)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Room/Pushables/Box3" unique_id=1409231703]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Room/Pushables/Boxes/Box3" unique_id=1409231703]
 shape = SubResource("BoxShape3D_pixx7")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Room/Pushables/Box3" unique_id=1486602548]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Room/Pushables/Boxes/Box3" unique_id=1486602548]
 mesh = SubResource("BoxMesh_0mhgw")
+
+[node name="Crystals" type="Node3D" parent="Room/Pushables" unique_id=1065982340]
+
+[node name="Crystal" type="RigidBody3D" parent="Room/Pushables/Crystals" unique_id=90855454]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.1731844, -0.34944797, 0)
+continuous_cd = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Room/Pushables/Crystals/Crystal" unique_id=787978245]
+shape = SubResource("SphereShape3D_pixx7")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Room/Pushables/Crystals/Crystal" unique_id=1853256193]
+mesh = SubResource("SphereMesh_53xxl")
+
+[node name="Throwable" parent="Room/Pushables/Crystals/Crystal" unique_id=1977768523 node_paths=PackedStringArray("rigidbody") instance=ExtResource("3_53xxl")]
+rigidbody = NodePath("..")
+
+[node name="Crystal2" type="RigidBody3D" parent="Room/Pushables/Crystals" unique_id=1501748824]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.456684, -0.3395567, 0)
+continuous_cd = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Room/Pushables/Crystals/Crystal2" unique_id=1564688406]
+shape = SubResource("SphereShape3D_pixx7")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Room/Pushables/Crystals/Crystal2" unique_id=919955206]
+mesh = SubResource("SphereMesh_53xxl")
+
+[node name="Crystal3" type="RigidBody3D" parent="Room/Pushables/Crystals" unique_id=1530882621]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.456684, -0.3395567, 1.275548)
+continuous_cd = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Room/Pushables/Crystals/Crystal3" unique_id=144819191]
+shape = SubResource("SphereShape3D_pixx7")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Room/Pushables/Crystals/Crystal3" unique_id=824519762]
+mesh = SubResource("SphereMesh_53xxl")
+
+[node name="Crystal4" type="RigidBody3D" parent="Room/Pushables/Crystals" unique_id=1464223639]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.774914, -0.3395567, 1.275548)
+continuous_cd = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Room/Pushables/Crystals/Crystal4" unique_id=581201146]
+shape = SubResource("SphereShape3D_pixx7")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Room/Pushables/Crystals/Crystal4" unique_id=1524267167]
+mesh = SubResource("SphereMesh_53xxl")
+
+[node name="Crystal5" type="RigidBody3D" parent="Room/Pushables/Crystals" unique_id=546034510]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.953908, -0.3395567, 2.786069)
+continuous_cd = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Room/Pushables/Crystals/Crystal5" unique_id=485080641]
+shape = SubResource("SphereShape3D_pixx7")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Room/Pushables/Crystals/Crystal5" unique_id=703270423]
+mesh = SubResource("SphereMesh_53xxl")
+
+[node name="Crystal6" type="RigidBody3D" parent="Room/Pushables/Crystals" unique_id=1083222011]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.826622, -0.3395567, 2.786069)
+continuous_cd = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Room/Pushables/Crystals/Crystal6" unique_id=405476415]
+shape = SubResource("SphereShape3D_pixx7")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Room/Pushables/Crystals/Crystal6" unique_id=1197837901]
+mesh = SubResource("SphereMesh_53xxl")
 
 [node name="Player" parent="." unique_id=1973180575 instance=ExtResource("1_6r0gs")]
 

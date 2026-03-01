@@ -49,6 +49,7 @@ folder_colors={
 
 Interactions="points to consider when interacting"
 Player="Is the player"
+HoldPoint="throwable objects"
 
 [gui]
 

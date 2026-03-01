@@ -1,6 +1,8 @@
 extends Node3D
+class_name Interactor
 
 @export var interact_dist: float
+var can_interact: bool = true
 
 func _process(_delta: float) -> void:
 	var interact_points: Array[Node] = get_tree().get_nodes_in_group("Interactions")
@@ -15,4 +17,4 @@ func _process(_delta: float) -> void:
 			closest_point = point
 			closest_point_dist = point.global_position.distance_squared_to(global_position)
 			
-	if closest_point != null: closest_point.is_targeted = true
+	if closest_point != null and can_interact: closest_point.is_targeted = true

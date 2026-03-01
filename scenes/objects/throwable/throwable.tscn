@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://p3bacda0mxu8"]
+
+[ext_resource type="Script" uid="uid://c0cidect3lrdh" path="res://scenes/objects/throwable/throwable.gd" id="1_w8ct4"]
+[ext_resource type="PackedScene" uid="uid://dpnnywui7p3dy" path="res://scenes/interaction/interact_point.tscn" id="2_fulve"]
+
+[node name="Throwable" type="Node3D" unique_id=1977768523]
+script = ExtResource("1_w8ct4")
+throw_speed = 5.0
+
+[node name="InteractPoint" parent="." unique_id=748978659 instance=ExtResource("2_fulve")]
+prompt_word = "Pick Up"
+
+[connection signal="interracted" from="InteractPoint" to="." method="_on_interact_point_interracted"]

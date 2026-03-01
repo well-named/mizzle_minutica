@@ -14,6 +14,7 @@
 [ext_resource type="AudioStream" uid="uid://cjf1rlvj165y1" path="res://assets/audio/sfx/footsteps/footstep-04.ogg" id="11_myrg7"]
 [ext_resource type="AudioStream" uid="uid://ch264klsglkth" path="res://assets/audio/sfx/footsteps/footstep-05.ogg" id="12_kvlxm"]
 [ext_resource type="Script" uid="uid://e44g115h4rfr" path="res://scenes/main/player/push_manager.gd" id="14_hrtjl"]
+[ext_resource type="Script" uid="uid://cnj6qe3fofcow" path="res://scenes/main/player/hold_point.gd" id="15_dr4p2"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_x7p2l"]
 radius = 0.2
@@ -86,5 +87,10 @@ script = ExtResource("7_0owmy")
 script = ExtResource("14_hrtjl")
 player = NodePath("..")
 push_force = 1.0
+
+[node name="HoldPoint" type="Node3D" parent="." unique_id=1753403098 node_paths=PackedStringArray("interactor") groups=["HoldPoint"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5592811, 0)
+script = ExtResource("15_dr4p2")
+interactor = NodePath("../Interactor")
 
 [connection signal="timeout" from="StateMachine/Walk/FootstepTimer/SoundTimer" to="StateMachine/Walk/FootstepTimer" method="_on_sound_timer_timeout"]
