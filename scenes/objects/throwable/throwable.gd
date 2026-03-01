@@ -12,7 +12,6 @@ func _physics_process(_delta: float) -> void:
 		rigidbody.global_position = hold_point.global_position
 
 func pick_up() -> void:
-	print("pick_up")
 	hold_point = get_tree().get_first_node_in_group("HoldPoint")
 	if hold_point.held_item:
 		return
