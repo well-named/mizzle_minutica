@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://bljltb2yrs6f8" path="res://scenes/main/player/player.tscn" id="1_psu67"]
 [ext_resource type="Script" uid="uid://dooy860mbr0iv" path="res://scenes/main/camera_pivot.gd" id="2_ed6pt"]
 [ext_resource type="PackedScene" uid="uid://pw56trqog2d0" path="res://scenes/objects/button/button.tscn" id="3_cs60l"]
+[ext_resource type="PackedScene" uid="uid://cxit0ch5yapxd" path="res://scenes/objects/spawnable_objects/spawn_parent.tscn" id="5_ll4jc"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_psu67"]
 size = Vector3(15, 1, 15)
@@ -112,5 +113,7 @@ light_indirect_energy = 5.0
 shadow_enabled = true
 shadow_bias = 0.01
 shadow_blur = 4.25
+
+[node name="SpawnParent" parent="." unique_id=1259096296 instance=ExtResource("5_ll4jc")]
 
 [connection signal="btn_pressed" from="Ocularium/Button" to="Ocularium" method="_on_button_btn_pressed"]

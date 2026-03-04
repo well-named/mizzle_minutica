@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://b4ftt32s6cx6e" path="res://scenes/main/levels/title_screen/btn_manager.gd" id="3_bir4o"]
 [ext_resource type="PackedScene" uid="uid://pw56trqog2d0" path="res://scenes/objects/button/button.tscn" id="3_l47v0"]
 [ext_resource type="PackedScene" uid="uid://0m0pcrksdp2t" path="res://scenes/main/levels/wizards_room/wizard_room.tscn" id="4_avdap"]
+[ext_resource type="PackedScene" uid="uid://cxit0ch5yapxd" path="res://scenes/objects/spawnable_objects/spawn_parent.tscn" id="6_2g3nb"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_psu67"]
 size = Vector3(15, 1, 15)
@@ -206,6 +207,8 @@ btn_text = "Quit"
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.56, -5)
 btn_text = "Settings"
 btn_mat = SubResource("StandardMaterial3D_t0jb4")
+
+[node name="SpawnParent" parent="." unique_id=1259096296 instance=ExtResource("6_2g3nb")]
 
 [connection signal="btn_pressed" from="BtnManager/StartButton" to="BtnManager" method="_on_start_button_btn_pressed"]
 [connection signal="btn_pressed" from="BtnManager/QuitButton" to="BtnManager" method="_on_quit_button_btn_pressed"]

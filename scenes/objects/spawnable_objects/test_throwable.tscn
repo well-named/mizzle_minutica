@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://pjvnldoramdn"]
+
+[ext_resource type="PackedScene" uid="uid://p3bacda0mxu8" path="res://scenes/objects/throwable/throwable.tscn" id="1_sisw1"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_pixx7"]
+radius = 0.15
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pixx7"]
+albedo_color = Color(0.8909359, 0.77169997, 0.46933347, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_53xxl"]
+material = SubResource("StandardMaterial3D_pixx7")
+radius = 0.15
+height = 0.3
+
+[node name="Crystal" type="RigidBody3D" unique_id=787438295]
+continuous_cd = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=505116575]
+shape = SubResource("SphereShape3D_pixx7")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=465513306]
+mesh = SubResource("SphereMesh_53xxl")
+
+[node name="Throwable" parent="." unique_id=1977768523 node_paths=PackedStringArray("rigidbody") instance=ExtResource("1_sisw1")]
+rigidbody = NodePath("..")

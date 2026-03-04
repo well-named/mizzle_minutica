@@ -5,7 +5,10 @@
 [ext_resource type="Script" uid="uid://dooy860mbr0iv" path="res://scenes/main/camera_pivot.gd" id="2_8imd4"]
 [ext_resource type="PackedScene" uid="uid://pw56trqog2d0" path="res://scenes/objects/button/button.tscn" id="2_olua7"]
 [ext_resource type="PackedScene" uid="uid://p3bacda0mxu8" path="res://scenes/objects/throwable/throwable.tscn" id="3_53xxl"]
+[ext_resource type="PackedScene" uid="uid://btr43681uyabu" path="res://scenes/objects/spawnable_objects/test_box.tscn" id="3_gpskh"]
+[ext_resource type="PackedScene" uid="uid://pjvnldoramdn" path="res://scenes/objects/spawnable_objects/test_throwable.tscn" id="4_qieby"]
 [ext_resource type="PackedScene" uid="uid://c2rxwdj7qi2b4" path="res://scenes/objects/death_box/death_box.tscn" id="5_pixx7"]
+[ext_resource type="PackedScene" uid="uid://cxit0ch5yapxd" path="res://scenes/objects/spawnable_objects/spawn_parent.tscn" id="9_qieby"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_psu67"]
 size = Vector3(15, 1, 15)
@@ -109,15 +112,8 @@ mesh = SubResource("BoxMesh_8imd4")
 
 [node name="Boxes" type="Node3D" parent="Room/Pushables" unique_id=1459649599]
 
-[node name="Box" type="RigidBody3D" parent="Room/Pushables/Boxes" unique_id=1703424253]
+[node name="Box" parent="Room/Pushables/Boxes" unique_id=510896116 instance=ExtResource("3_gpskh")]
 transform = Transform3D(0.83509755, 0.5501019, 0, -0.5501019, 0.83509755, 0, 0, 0, 1, -0.87867093, 0.21341693, -4.0037775)
-continuous_cd = true
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Room/Pushables/Boxes/Box" unique_id=764763708]
-shape = SubResource("BoxShape3D_pixx7")
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Room/Pushables/Boxes/Box" unique_id=800267533]
-mesh = SubResource("BoxMesh_0mhgw")
 
 [node name="Box2" type="RigidBody3D" parent="Room/Pushables/Boxes" unique_id=15718787]
 transform = Transform3D(0.8002502, 0, 0.59966624, -0.33942178, 0.82439303, 0.45295584, -0.4943607, -0.5660178, 0.65972066, -0.87867093, 2.3141036, -4.0037775)
@@ -139,18 +135,8 @@ mesh = SubResource("BoxMesh_0mhgw")
 
 [node name="Crystals" type="Node3D" parent="Room/Pushables" unique_id=1065982340]
 
-[node name="Crystal" type="RigidBody3D" parent="Room/Pushables/Crystals" unique_id=90855454]
+[node name="Crystal" parent="Room/Pushables/Crystals" unique_id=787438295 instance=ExtResource("4_qieby")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.1731844, -0.34944797, 0)
-continuous_cd = true
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Room/Pushables/Crystals/Crystal" unique_id=787978245]
-shape = SubResource("SphereShape3D_pixx7")
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Room/Pushables/Crystals/Crystal" unique_id=1853256193]
-mesh = SubResource("SphereMesh_53xxl")
-
-[node name="Throwable" parent="Room/Pushables/Crystals/Crystal" unique_id=1977768523 node_paths=PackedStringArray("rigidbody") instance=ExtResource("3_53xxl")]
-rigidbody = NodePath("..")
 
 [node name="Crystal2" type="RigidBody3D" parent="Room/Pushables/Crystals" unique_id=1501748824]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.456684, -0.3395567, 0)
@@ -248,6 +234,8 @@ shadow_blur = 4.25
 
 [node name="DeathBox" parent="." unique_id=1323649205 instance=ExtResource("5_pixx7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5.12866, 0)
+
+[node name="SpawnParent" parent="." unique_id=1259096296 instance=ExtResource("9_qieby")]
 
 [connection signal="timeout" from="Room/Elevator/MoveTimer" to="Room/Elevator" method="_on_move_timer_timeout"]
 [connection signal="btn_pressed" from="Room/Elevator/Button" to="Room/Elevator" method="_on_button_btn_pressed"]

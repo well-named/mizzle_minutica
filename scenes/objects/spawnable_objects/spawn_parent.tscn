@@ -1,0 +1,3 @@
+[gd_scene format=3 uid="uid://cxit0ch5yapxd"]
+
+[node name="SpawnParent" type="Node3D" unique_id=1259096296 groups=["SpawnParent"]]
