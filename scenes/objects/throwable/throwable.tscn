@@ -1,10 +1,14 @@
 [gd_scene format=3 uid="uid://p3bacda0mxu8"]
 
 [ext_resource type="Script" uid="uid://c0cidect3lrdh" path="res://scenes/objects/throwable/throwable.gd" id="1_w8ct4"]
+[ext_resource type="AudioStream" uid="uid://rlx30ig5802c" path="res://assets/audio/sfx/throw/pick_up.ogg" id="2_2tkwf"]
 [ext_resource type="PackedScene" uid="uid://dpnnywui7p3dy" path="res://scenes/interaction/interact_point.tscn" id="2_fulve"]
+[ext_resource type="AudioStream" uid="uid://ddfs2w6yw1rvm" path="res://assets/audio/sfx/throw/throw.ogg" id="3_v6i2s"]
 
 [node name="Throwable" type="Node3D" unique_id=1977768523]
 script = ExtResource("1_w8ct4")
+pick_up_sfx = ExtResource("2_2tkwf")
+throw_sfx = ExtResource("3_v6i2s")
 throw_speed = 5.0
 
 [node name="InteractPoint" parent="." unique_id=748978659 instance=ExtResource("2_fulve")]

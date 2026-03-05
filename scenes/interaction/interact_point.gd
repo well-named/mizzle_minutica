@@ -10,7 +10,7 @@ func _ready() -> void:
 	$Label.text = prompt_word
 	$Label.adjust_pivot()
 
-func  _process(_delta: float) -> void:
+func _process(_delta: float) -> void:
 	$Label.visible = is_targeted
 
 func _input(event: InputEvent) -> void:
