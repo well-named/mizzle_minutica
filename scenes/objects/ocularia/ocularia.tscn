@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://d2ms7equn2jgo"]
+
+[ext_resource type="Script" uid="uid://dhln0sv3wr4u" path="res://scenes/objects/ocularia/ocularia.gd" id="1_ojhah"]
+[ext_resource type="Shader" uid="uid://cchkktcslt4wl" path="res://scenes/objects/ocularia/glass_orb.gdshader" id="1_weoyn"]
+[ext_resource type="PackedScene" uid="uid://p3bacda0mxu8" path="res://scenes/objects/throwable/throwable.tscn" id="2_ojhah"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_qn21r"]
+radius = 0.25
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gywi2"]
+albedo_color = Color(0.63845485, 0.5810117, 1, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_qn21r"]
+material = SubResource("StandardMaterial3D_gywi2")
+size = Vector3(0.25, 0.25, 0.25)
+
+[sub_resource type="SphereMesh" id="SphereMesh_qhe1o"]
+radius = 0.25
+height = 0.5
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_v4ard"]
+render_priority = 0
+shader = ExtResource("1_weoyn")
+shader_parameter/chromatic_aberration = 0.01
+shader_parameter/warping = 0.1
+shader_parameter/greyness = 0.2
+shader_parameter/rim_lightness = 0.15
+
+[node name="Ocularia" type="RigidBody3D" unique_id=1333590499]
+script = ExtResource("1_ojhah")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1287909729]
+shape = SubResource("SphereShape3D_qn21r")
+
+[node name="InnerObject" type="MeshInstance3D" parent="." unique_id=1815863872]
+mesh = SubResource("BoxMesh_qn21r")
+
+[node name="Glass" type="MeshInstance3D" parent="." unique_id=212667781]
+transparency = 0.5
+mesh = SubResource("SphereMesh_qhe1o")
+surface_material_override/0 = SubResource("ShaderMaterial_v4ard")
+
+[node name="Throwable" parent="." unique_id=1977768523 node_paths=PackedStringArray("rigidbody") instance=ExtResource("2_ojhah")]
+rigidbody = NodePath("..")

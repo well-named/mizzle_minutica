@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://btr43681uyabu" path="res://scenes/objects/spawnable_objects/test_box.tscn" id="3_gpskh"]
 [ext_resource type="PackedScene" uid="uid://pjvnldoramdn" path="res://scenes/objects/spawnable_objects/test_throwable.tscn" id="4_qieby"]
 [ext_resource type="PackedScene" uid="uid://c2rxwdj7qi2b4" path="res://scenes/objects/death_box/death_box.tscn" id="5_pixx7"]
+[ext_resource type="PackedScene" uid="uid://d2ms7equn2jgo" path="res://scenes/objects/ocularia/ocularia.tscn" id="6_gywi2"]
 [ext_resource type="PackedScene" uid="uid://cxit0ch5yapxd" path="res://scenes/objects/spawnable_objects/spawn_parent.tscn" id="9_qieby"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_psu67"]
@@ -46,6 +47,9 @@ albedo_color = Color(0.8909359, 0.77169997, 0.46933347, 1)
 material = SubResource("StandardMaterial3D_pixx7")
 radius = 0.15
 height = 0.3
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qn21r"]
+albedo_color = Color(0.2580662, 0.85098743, 0, 1)
 
 [sub_resource type="Environment" id="Environment_psu67"]
 background_mode = 1
@@ -202,6 +206,10 @@ mesh = SubResource("SphereMesh_53xxl")
 
 [node name="Throwable" parent="Room/Pushables/Crystals/Crystal6" unique_id=1433906225 node_paths=PackedStringArray("rigidbody") instance=ExtResource("3_53xxl")]
 rigidbody = NodePath("..")
+
+[node name="Ocularia" parent="Room" unique_id=1333590499 instance=ExtResource("6_gywi2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.8807151, 0.36414862, 0)
+inner_mat = SubResource("StandardMaterial3D_qn21r")
 
 [node name="Player" parent="." unique_id=1973180575 instance=ExtResource("1_6r0gs")]
 
