@@ -78,6 +78,8 @@ shape = SubResource("WorldBoundaryShape3D_givg3")
 
 [node name="Ocularium" type="Node3D" parent="." unique_id=870944134]
 script = ExtResource("1_lpgu7")
+ocularia_spawn_pos = Vector3(0, 1, 0)
+ocularia_spawn_radius = 5.0
 
 [node name="Button" parent="Ocularium" unique_id=1634196747 instance=ExtResource("3_cs60l")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.454505, 0.5625, 5.8431892)

@@ -62,7 +62,7 @@ dof_blur_far_distance = 22.0
 dof_blur_near_enabled = true
 dof_blur_near_distance = 15.0
 
-[node name="WizardRoom" type="Node3D" unique_id=1502548075]
+[node name="Minutica1" type="Node3D" unique_id=1502548075]
 
 [node name="Room" type="Node3D" parent="." unique_id=2009917397]
 
@@ -207,6 +207,18 @@ rigidbody = NodePath("..")
 [node name="Ocularia" parent="Room" unique_id=1333590499 instance=ExtResource("6_gywi2")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.8807151, 0.36414862, 0)
 type = "plant"
+
+[node name="Ocularia2" parent="Room" unique_id=929804780 instance=ExtResource("6_gywi2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.4093637, 0.36414862, 0)
+type = "calm"
+
+[node name="Ocularia3" parent="Room" unique_id=1457854968 instance=ExtResource("6_gywi2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.8807151, 0.36414862, 1.715282)
+type = "water"
+
+[node name="Ocularia4" parent="Room" unique_id=1372364844 instance=ExtResource("6_gywi2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.3278685, 0.36414862, 1.497263)
+type = "fire"
 
 [node name="Player" parent="." unique_id=1973180575 instance=ExtResource("1_6r0gs")]
 

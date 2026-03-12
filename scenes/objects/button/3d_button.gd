@@ -5,6 +5,7 @@ signal btn_pressed()
 @export var btn_sound: AudioStream
 @export var btn_text: String
 @export var btn_mat: Material
+var disabled: bool = false
 
 func _ready() -> void:
 	$TextPos/Label.text = btn_text

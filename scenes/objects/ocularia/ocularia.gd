@@ -9,6 +9,7 @@ func _ready() -> void:
 		if GameProgress.ocularia.has(type):
 			core = load(GameProgress.ocularia[type]["core"])
 		else:
+			DebugConsole._print("An ocularia w/ a non exsisting type, %s, tried to grab it's core!" % type, ["err"])
 			return
 	var new_core = core.instantiate()
 	add_child(new_core)
