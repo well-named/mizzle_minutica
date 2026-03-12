@@ -1,13 +1,18 @@
 extends RigidBody3D
 
-@export var inner_mat: Material
-var type: String
+var core: PackedScene
+@export var type: String
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	$InnerObject.material_override = inner_mat
+	if core == null:
+		if GameProgress.ocularia.has(type):
+			core = load(GameProgress.ocularia[type]["core"])
+		else:
+			return
+	var new_core = core.instantiate()
+	add_child(new_core)
 
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(_delta: float) -> void:
-	pass
+func _collect():
+	GameProgress.ocularia[type]["collected"] = true
+	DebugConsole._print("collected ocularia of type %s" % type, ["ignore"])

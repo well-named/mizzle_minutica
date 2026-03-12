@@ -35,6 +35,13 @@ func _collect_observation(observation: String):
 	observations[observation]["collected"] = true
 	observation_points += observations[observation]["value"]
 
+var ocularia: Dictionary = {
+	"plant": {
+		"collected": false,
+		"core": "res://scenes/objects/ocularia/ocularia_cores/plant_core.tscn"
+	}
+}
+
 #The observations to be made.
 var observations: Dictionary = {
 	"example_observation": {

@@ -7,13 +7,6 @@
 [sub_resource type="SphereShape3D" id="SphereShape3D_qn21r"]
 radius = 0.25
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gywi2"]
-albedo_color = Color(0.63845485, 0.5810117, 1, 1)
-
-[sub_resource type="BoxMesh" id="BoxMesh_qn21r"]
-material = SubResource("StandardMaterial3D_gywi2")
-size = Vector3(0.25, 0.25, 0.25)
-
 [sub_resource type="SphereMesh" id="SphereMesh_qhe1o"]
 radius = 0.25
 height = 0.5
@@ -26,14 +19,11 @@ shader_parameter/warping = 0.1
 shader_parameter/greyness = 0.2
 shader_parameter/rim_lightness = 0.15
 
-[node name="Ocularia" type="RigidBody3D" unique_id=1333590499]
+[node name="Ocularia" type="RigidBody3D" unique_id=1333590499 groups=["Collectable"]]
 script = ExtResource("1_ojhah")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1287909729]
 shape = SubResource("SphereShape3D_qn21r")
-
-[node name="InnerObject" type="MeshInstance3D" parent="." unique_id=1815863872]
-mesh = SubResource("BoxMesh_qn21r")
 
 [node name="Glass" type="MeshInstance3D" parent="." unique_id=212667781]
 transparency = 0.5

@@ -48,9 +48,6 @@ material = SubResource("StandardMaterial3D_pixx7")
 radius = 0.15
 height = 0.3
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qn21r"]
-albedo_color = Color(0.2580662, 0.85098743, 0, 1)
-
 [sub_resource type="Environment" id="Environment_psu67"]
 background_mode = 1
 background_color = Color(0.15572596, 0.00016369269, 0.452556, 1)
@@ -209,7 +206,7 @@ rigidbody = NodePath("..")
 
 [node name="Ocularia" parent="Room" unique_id=1333590499 instance=ExtResource("6_gywi2")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.8807151, 0.36414862, 0)
-inner_mat = SubResource("StandardMaterial3D_qn21r")
+type = "plant"
 
 [node name="Player" parent="." unique_id=1973180575 instance=ExtResource("1_6r0gs")]
 

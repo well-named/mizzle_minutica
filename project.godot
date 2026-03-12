@@ -52,6 +52,7 @@ Interactions="points to consider when interacting"
 Player="Is the player"
 HoldPoint="throwable objects"
 SpawnParent="parent for all spawned objects"
+Collectable="Objects that can be collected and have a _collect() function"
 
 [gui]
 
