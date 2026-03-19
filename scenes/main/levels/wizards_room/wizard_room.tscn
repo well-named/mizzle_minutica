@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://dmh1ywaf6yk7" path="res://scenes/main/levels/wizards_room/ocularium.gd" id="1_lpgu7"]
 [ext_resource type="PackedScene" uid="uid://bljltb2yrs6f8" path="res://scenes/main/player/player.tscn" id="1_psu67"]
 [ext_resource type="Script" uid="uid://dooy860mbr0iv" path="res://scenes/main/camera_pivot.gd" id="2_ed6pt"]
+[ext_resource type="PackedScene" uid="uid://dtx2vc1ud0ere" path="res://scenes/main/levels/wizards_room/throwable_input.tscn" id="3_aaw51"]
 [ext_resource type="PackedScene" uid="uid://pw56trqog2d0" path="res://scenes/objects/button/button.tscn" id="3_cs60l"]
 [ext_resource type="PackedScene" uid="uid://cxit0ch5yapxd" path="res://scenes/objects/spawnable_objects/spawn_parent.tscn" id="5_ll4jc"]
 
@@ -79,11 +80,17 @@ shape = SubResource("WorldBoundaryShape3D_givg3")
 [node name="Ocularium" type="Node3D" parent="." unique_id=870944134]
 script = ExtResource("1_lpgu7")
 ocularia_spawn_pos = Vector3(0, 1, 0)
-ocularia_spawn_radius = 5.0
+ocularia_spawn_radius = 2.5
 
 [node name="Button" parent="Ocularium" unique_id=1634196747 instance=ExtResource("3_cs60l")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.454505, 0.5625, 5.8431892)
-btn_text = "LVL 1"
+btn_text = "Enter Minutica"
+
+[node name="ThrowableInput" parent="Ocularium" unique_id=418363981 instance=ExtResource("3_aaw51")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5131738, 6.509805)
+
+[node name="ThrowableInput2" parent="Ocularium" unique_id=1181506792 instance=ExtResource("3_aaw51")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5352173, 0.5131738, 6.509805)
 
 [node name="ResearchDesk" type="Node3D" parent="." unique_id=2117231348]
 

@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://dpnnywui7p3dy" path="res://scenes/interaction/interact_point.tscn" id="2_mmntw"]
 [ext_resource type="AudioStream" uid="uid://btc4sstbli11x" path="res://assets/audio/sfx/btn_press.ogg" id="2_ux3af"]
 [ext_resource type="Script" uid="uid://bcdk6687xcmbn" path="res://scenes/objects/button/button_mesh_anim.gd" id="3_s2gqt"]
+[ext_resource type="AudioStream" uid="uid://jn5o5nhvppee" path="res://assets/audio/sfx/disabled_btn.ogg" id="3_w071q"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_s2gqt"]
 albedo_color = Color(1, 0.4418712, 0.297138, 1)
@@ -27,6 +28,7 @@ size = Vector3(1, 0.22113037, 1)
 [node name="Button" type="Node3D" unique_id=1634196747]
 script = ExtResource("1_axbh0")
 btn_sound = ExtResource("2_ux3af")
+btn_disabled_sound = ExtResource("3_w071q")
 btn_text = "Begin"
 btn_mat = SubResource("StandardMaterial3D_s2gqt")
 

@@ -48,10 +48,10 @@ var ocularia: Dictionary = {
 		"collected": false,
 		"core": "res://scenes/objects/ocularia/ocularia_cores/water_core.tscn"
 	},
-	"fire": {
-		"collected": false,
-		"core": "res://scenes/objects/ocularia/ocularia_cores/plant_core.tscn"
-	},
+	#"fire": {
+		#"collected": false,
+		#"core": "res://scenes/objects/ocularia/ocularia_cores/plant_core.tscn"
+	#},
 }
 
 #The observations to be made.

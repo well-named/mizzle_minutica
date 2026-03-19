@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://p384fv8uu1js"]
 
 [ext_resource type="PackedScene" uid="uid://bljltb2yrs6f8" path="res://scenes/main/player/player.tscn" id="1_6r0gs"]
-[ext_resource type="Script" uid="uid://b52nv8jvnowqu" path="res://scenes/main/levels/minutica_1/elevator.gd" id="1_8imd4"]
+[ext_resource type="Script" uid="uid://b52nv8jvnowqu" path="res://scenes/main/levels/elevator.gd" id="1_8imd4"]
 [ext_resource type="Script" uid="uid://dooy860mbr0iv" path="res://scenes/main/camera_pivot.gd" id="2_8imd4"]
 [ext_resource type="PackedScene" uid="uid://pw56trqog2d0" path="res://scenes/objects/button/button.tscn" id="2_olua7"]
 [ext_resource type="PackedScene" uid="uid://p3bacda0mxu8" path="res://scenes/objects/throwable/throwable.tscn" id="3_53xxl"]
@@ -204,21 +204,9 @@ mesh = SubResource("SphereMesh_53xxl")
 [node name="Throwable" parent="Room/Pushables/Crystals/Crystal6" unique_id=1433906225 node_paths=PackedStringArray("rigidbody") instance=ExtResource("3_53xxl")]
 rigidbody = NodePath("..")
 
-[node name="Ocularia" parent="Room" unique_id=1333590499 instance=ExtResource("6_gywi2")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.8807151, 0.36414862, 0)
-type = "plant"
-
-[node name="Ocularia2" parent="Room" unique_id=929804780 instance=ExtResource("6_gywi2")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.4093637, 0.36414862, 0)
-type = "calm"
-
 [node name="Ocularia3" parent="Room" unique_id=1457854968 instance=ExtResource("6_gywi2")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.8807151, 0.36414862, 1.715282)
 type = "water"
-
-[node name="Ocularia4" parent="Room" unique_id=1372364844 instance=ExtResource("6_gywi2")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.3278685, 0.36414862, 1.497263)
-type = "fire"
 
 [node name="Player" parent="." unique_id=1973180575 instance=ExtResource("1_6r0gs")]
 
