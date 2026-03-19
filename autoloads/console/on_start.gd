@@ -9,7 +9,7 @@ extends Node
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	DebugConsole._print("[font_size=25][b]Playing [color=#%s]%s[/color], version: [color=#%s]%s[/color][/b][/font_size]" % [project_color.to_html(),proj_name,version_color.to_html(),proj_version])
-	DebugConsole._print(proj_description,["ignore"])
+	DebugConsole._print(proj_description,["ignore"])	
 	
 	DebugConsole.register_cmd("/help", "list available commands")
 	DebugConsole.register_cmd("/h", "list available commands")
