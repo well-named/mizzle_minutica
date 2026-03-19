@@ -37,16 +37,16 @@ func _collect_observation(observation: String):
 
 var ocularia: Dictionary = {
 	"plant": {
-		"collected": false,
+		"collected": true,
 		"core": "res://scenes/objects/ocularia/ocularia_cores/plant_core.tscn"
 	},
 	"calm": {
-		"collected": false,
-		"core": "res://scenes/objects/ocularia/ocularia_cores/plant_core.tscn"
+		"collected": true,
+		"core": "res://scenes/objects/ocularia/ocularia_cores/calm_core.tscn"
 	},
 	"water": {
 		"collected": false,
-		"core": "res://scenes/objects/ocularia/ocularia_cores/plant_core.tscn"
+		"core": "res://scenes/objects/ocularia/ocularia_cores/water_core.tscn"
 	},
 	"fire": {
 		"collected": false,

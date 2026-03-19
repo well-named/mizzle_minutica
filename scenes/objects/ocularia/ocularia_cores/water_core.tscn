@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://6tbyeqs5sg1d"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_uajk0"]
+albedo_color = Color(0.54509807, 0.89411765, 1, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_n66m3"]
+material = SubResource("StandardMaterial3D_uajk0")
+radius = 0.175
+height = 0.35
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_l84la"]
+albedo_color = Color(0.54509807, 0.89411765, 1, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_rwo8t"]
+material = SubResource("StandardMaterial3D_l84la")
+radius = 0.1
+height = 0.2
+
+[node name="WaterCore" type="MeshInstance3D" unique_id=1275333543]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.046578385, 0, 0)
+mesh = SubResource("SphereMesh_n66m3")
+
+[node name="SecondDrop" type="MeshInstance3D" parent="." unique_id=952094272]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.18426847, 0, 0)
+mesh = SubResource("SphereMesh_rwo8t")
+
+[node name="ThirdDrop" type="MeshInstance3D" parent="." unique_id=1775722170]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.09709814, -0.030926794, -0.073200226)
+mesh = SubResource("SphereMesh_rwo8t")
+
+[node name="FourthDrop" type="MeshInstance3D" parent="." unique_id=1462572830]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.08509585, 0.06279886, -0.047166824)
+mesh = SubResource("SphereMesh_rwo8t")

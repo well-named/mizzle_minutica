@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://ckoppgem8q6j0"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2tlbb"]
+albedo_color = Color(0.54901963, 0.54901963, 1, 1)
+
+[sub_resource type="TorusMesh" id="TorusMesh_6sn1f"]
+material = SubResource("StandardMaterial3D_2tlbb")
+inner_radius = 0.125
+outer_radius = 0.245
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dwg6b"]
+albedo_color = Color(0.54901963, 0.54901963, 1, 1)
+
+[sub_resource type="TorusMesh" id="TorusMesh_f0el3"]
+material = SubResource("StandardMaterial3D_dwg6b")
+inner_radius = 0.075
+outer_radius = 0.175
+
+[node name="CalmCore" type="MeshInstance3D" unique_id=1275333543]
+mesh = SubResource("TorusMesh_6sn1f")
+
+[node name="InnerRing" type="MeshInstance3D" parent="." unique_id=1745808669]
+transform = Transform3D(-4.3711385e-08, -0.99999994, 0, 0.99999994, -4.3711385e-08, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("TorusMesh_f0el3")
