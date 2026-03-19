@@ -15,8 +15,12 @@ config/description="A game about exploring small worlds!"
 config/version="0.0.0"
 run/main_scene="uid://dffqur0wdieyb"
 config/features=PackedStringArray("4.6", "Forward Plus")
+boot_splash/bg_color=Color(0.1254902, 0.1254902, 0.1254902, 1)
+boot_splash/stretch_mode=0
+boot_splash/image="uid://bir5a004k4d67"
 config/icon="uid://7jqct0wkqrfe"
 config/windows_native_icon="res://assets/icons/wizard_icon_upscaled.ico"
+boot_splash/minimum_display_time=1000
 
 [audio]
 
