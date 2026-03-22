@@ -1,4 +1,5 @@
 extends RigidBody3D
+class_name Ocularia
 
 var core: PackedScene
 @export var type: String

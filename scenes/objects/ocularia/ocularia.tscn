@@ -19,7 +19,7 @@ shader_parameter/warping = 0.1
 shader_parameter/greyness = 0.2
 shader_parameter/rim_lightness = 0.15
 
-[node name="Ocularia" type="RigidBody3D" unique_id=1333590499 groups=["Collectable"]]
+[node name="Ocularia" type="RigidBody3D" unique_id=1333590499 groups=["Collectable", "Ocularia"]]
 script = ExtResource("1_ojhah")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1287909729]

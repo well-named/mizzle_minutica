@@ -1,16 +1,20 @@
 extends Node3D
 
+@export var accept_type: String
 
-func _on_body_entered(body: Node3D) -> void:
-	if body.is_in_group("Player"):
-		SceneChanger.call_deferred("_change_to_scene","wizards_room")
-	
-	if body.is_in_group("Collectable"):
-		body._collect()
-	
-	if body is RigidBody3D:
-		body.queue_free()
+@export var hold_pos: Node3D
+@export var throw_dir: Vector3
+@export var throw_speed: float
 
-func _on_area_3d_body_entered(_body: Node3D) -> void:
-	#print("Hello")
-	pass # Replace with function body.
+var held_node: PhysicsBody3D = null
+
+func _process(delta: float) -> void:
+	if held_node != null: held_node.global_position = lerp(held_node.global_position, hold_pos.global_position, delta)
+
+func _on_area_3d_body_entered(body: Node3D) -> void:
+	if body.is_in_group(accept_type):
+		if held_node != null:
+			held_node.freeze = false
+			held_node.apply_central_impulse(throw_dir * throw_speed)
+		held_node = body
+		body.freeze = true

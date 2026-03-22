@@ -3,8 +3,23 @@ extends Node3D
 @export var ocularia_spawn_pos: Vector3
 @export var ocularia_spawn_radius: float
 
+var minutica_dict: Dictionary = {
+	["calm","plant"]: "lvl1",
+	["calm","water"]: "lvl2",
+	["plant","water"]: "lvl3",
+}
+
 func _on_button_btn_pressed() -> void:
-	SceneChanger._change_to_scene("lvl1")
+	if $ThrowableInput.held_node == null: return
+	if $ThrowableInput2.held_node == null: return
+	
+	var ocularia_types_in: Array[String] = [$ThrowableInput.held_node.type, $ThrowableInput2.held_node.type]
+	ocularia_types_in.sort()
+	
+	if !minutica_dict.has(ocularia_types_in):
+		DebugConsole._print("No Minutica w/ ocularia types: %s and %s" % [ocularia_types_in[0], ocularia_types_in[1]], ["err"])
+	
+	SceneChanger._change_to_scene(minutica_dict[ocularia_types_in])
 
 func _ready() -> void:
 	var num_to_spawn: int = 0
