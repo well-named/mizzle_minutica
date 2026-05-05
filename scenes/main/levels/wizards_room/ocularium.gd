@@ -4,7 +4,7 @@ extends Node3D
 @export var ocularia_spawn_radius: float
 
 var minutica_dict: Dictionary = {
-	["calm","plant"]: "lvl1",
+	["calm","plant"]: "meadow",
 	["calm","water"]: "lvl2",
 	["plant","water"]: "lvl3",
 }

@@ -4,7 +4,7 @@ extends Node
 var scenes: Dictionary = {
 	"title": "res://scenes/main/levels/title_screen/title_screen_3d.tscn",
 	"wizards_room": "res://scenes/main/levels/wizards_room/wizard_room.tscn",
-	"lvl1": "res://scenes/main/levels/minutica_1/minutica_1.tscn",
+	"meadow": "res://scenes/main/levels/minutica_1/meadow_minutica.tscn",
 	"lvl2": "res://scenes/main/levels/minutica_2/minutica_2.tscn",
 	"lvl3": "res://scenes/main/levels/minutica_3/minutica_3.tscn",
 }

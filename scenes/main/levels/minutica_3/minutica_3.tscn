@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://slr61rgoqms4"]
 
+[ext_resource type="Script" uid="uid://dklgk18w8n2pb" path="res://scenes/main/levels/minutica_3/room_timer.gd" id="5_u26ri"]
 [ext_resource type="PackedScene" uid="uid://bljltb2yrs6f8" path="res://scenes/main/player/player.tscn" id="7_swxry"]
 [ext_resource type="Script" uid="uid://dooy860mbr0iv" path="res://scenes/main/camera_pivot.gd" id="8_r5x8b"]
 [ext_resource type="PackedScene" uid="uid://c2rxwdj7qi2b4" path="res://scenes/objects/death_box/death_box.tscn" id="9_0k3kl"]
@@ -33,7 +34,7 @@ dof_blur_far_distance = 22.0
 dof_blur_near_enabled = true
 dof_blur_near_distance = 15.0
 
-[node name="Minutica1" type="Node3D" unique_id=1502548075]
+[node name="Minutica3" type="Node3D" unique_id=1502548075]
 
 [node name="Room" type="Node3D" parent="." unique_id=2009917397]
 
@@ -83,3 +84,21 @@ shadow_blur = 4.25
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5.12866, 0)
 
 [node name="SpawnParent" parent="." unique_id=1259096296 instance=ExtResource("10_5irhe")]
+
+[node name="Timer" type="Timer" parent="." unique_id=1774575816]
+wait_time = 30.0
+one_shot = true
+autostart = true
+script = ExtResource("5_u26ri")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="Timer" unique_id=1615713579]
+
+[node name="Label" type="Label" parent="Timer/CanvasLayer" unique_id=1237248625]
+offset_left = 23.0
+offset_top = 15.0
+offset_right = 179.0
+offset_bottom = 91.0
+theme_override_colors/font_color = Color(0.80744463, 0.20704353, 0.23301068, 1)
+theme_override_font_sizes/font_size = 64
+
+[connection signal="timeout" from="Timer" to="Timer" method="_on_timeout"]
