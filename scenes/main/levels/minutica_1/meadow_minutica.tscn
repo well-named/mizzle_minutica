@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://pjvnldoramdn" path="res://scenes/objects/spawnable_objects/test_throwable.tscn" id="4_qieby"]
 [ext_resource type="PackedScene" uid="uid://c2rxwdj7qi2b4" path="res://scenes/objects/death_box/death_box.tscn" id="5_pixx7"]
 [ext_resource type="PackedScene" uid="uid://d2ms7equn2jgo" path="res://scenes/objects/ocularia/ocularia.tscn" id="6_gywi2"]
+[ext_resource type="Shader" uid="uid://di1db5adlprog" path="res://scenes/objects/fence/border.gdshader" id="7_6m8wx"]
 [ext_resource type="PackedScene" uid="uid://cxit0ch5yapxd" path="res://scenes/objects/spawnable_objects/spawn_parent.tscn" id="9_qieby"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_psu67"]
@@ -47,6 +48,38 @@ albedo_color = Color(0.8909359, 0.77169997, 0.46933347, 1)
 material = SubResource("StandardMaterial3D_pixx7")
 radius = 0.15
 height = 0.3
+
+[sub_resource type="QuadMesh" id="QuadMesh_b1gmb"]
+size = Vector2(15, 2)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_6m8wx"]
+frequency = 0.9
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_b1gmb"]
+noise = SubResource("FastNoiseLite_6m8wx")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_n4lbt"]
+render_priority = 0
+shader = ExtResource("7_6m8wx")
+shader_parameter/color = Color(0.5796933, 0.34783953, 0.25801414, 1)
+shader_parameter/color_edge = Color(1, 1, 1, 1)
+shader_parameter/emission_strength = 5.0
+shader_parameter/rise_progress = 0.0
+shader_parameter/edge_width = 0.08
+shader_parameter/noise_scale = 1.6850000767776199
+shader_parameter/noise_strength = 0.15
+shader_parameter/time_speed = 1.5
+shader_parameter/fade_softness = 0.1
+shader_parameter/noise_texture = SubResource("NoiseTexture2D_b1gmb")
+shader_parameter/top_fade_start = 0.0
+shader_parameter/top_fade_power = 2.0
+shader_parameter/invert_top_fade = false
+shader_parameter/wave_transparency = 0.750000035625
+shader_parameter/wave_frequency = 8.0
+shader_parameter/wave_speed = 2.0
+
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_b1gmb"]
+plane = Plane(0, 0, 1, 0)
 
 [sub_resource type="Environment" id="Environment_psu67"]
 background_mode = 1
@@ -207,6 +240,18 @@ rigidbody = NodePath("..")
 [node name="Ocularia3" parent="Room" unique_id=1457854968 instance=ExtResource("6_gywi2")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.8807151, 0.36414862, 1.715282)
 type = "water"
+
+[node name="Fences" type="Node3D" parent="Room" unique_id=1813138758]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Room/Fences" unique_id=650670108]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7.5, 0.5, 0)
+mesh = SubResource("QuadMesh_b1gmb")
+surface_material_override/0 = SubResource("ShaderMaterial_n4lbt")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Room/Fences/MeshInstance3D" unique_id=1678180711]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Room/Fences/MeshInstance3D/StaticBody3D" unique_id=465157716]
+shape = SubResource("WorldBoundaryShape3D_b1gmb")
 
 [node name="Player" parent="." unique_id=1973180575 instance=ExtResource("1_6r0gs")]
 

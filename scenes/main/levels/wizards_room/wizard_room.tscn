@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://dtx2vc1ud0ere" path="res://scenes/main/levels/wizards_room/throwable_input.tscn" id="3_aaw51"]
 [ext_resource type="PackedScene" uid="uid://pw56trqog2d0" path="res://scenes/objects/button/button.tscn" id="3_cs60l"]
 [ext_resource type="PackedScene" uid="uid://cxit0ch5yapxd" path="res://scenes/objects/spawnable_objects/spawn_parent.tscn" id="5_ll4jc"]
+[ext_resource type="Texture2D" uid="uid://7jqct0wkqrfe" path="res://assets/icons/wizard_icon_upscaled.png" id="7_givg3"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_psu67"]
 size = Vector3(15, 1, 15)
@@ -124,5 +125,10 @@ shadow_bias = 0.01
 shadow_blur = 4.25
 
 [node name="SpawnParent" parent="." unique_id=1259096296 instance=ExtResource("5_ll4jc")]
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=1693779058]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2012523, 2.3671315)
+billboard = 2
+texture = ExtResource("7_givg3")
 
 [connection signal="btn_pressed" from="Ocularium/Button" to="Ocularium" method="_on_button_btn_pressed"]

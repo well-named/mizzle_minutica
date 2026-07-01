@@ -16,6 +16,7 @@
 [ext_resource type="Script" uid="uid://e44g115h4rfr" path="res://scenes/main/player/push_manager.gd" id="14_hrtjl"]
 [ext_resource type="Script" uid="uid://cnj6qe3fofcow" path="res://scenes/main/player/hold_point.gd" id="15_dr4p2"]
 [ext_resource type="Script" uid="uid://cw86kpx2783iw" path="res://scenes/main/player/rotate_to_velocity.gd" id="16_lik7m"]
+[ext_resource type="Texture2D" uid="uid://7jqct0wkqrfe" path="res://assets/icons/wizard_icon_upscaled.png" id="17_js2uq"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_x7p2l"]
 radius = 0.2
@@ -42,6 +43,7 @@ interact_dist = 1.2
 shape = SubResource("CapsuleShape3D_x7p2l")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=2059974281]
+visible = false
 material_override = SubResource("StandardMaterial3D_x7p2l")
 mesh = SubResource("CapsuleMesh_p47bc")
 
@@ -110,5 +112,12 @@ interactor = NodePath("../Interactor")
 [node name="RotateToVelocity" type="Node" parent="HoldPoint" unique_id=980209266 node_paths=PackedStringArray("node_to_follow")]
 script = ExtResource("16_lik7m")
 node_to_follow = NodePath("../..")
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=1173323505]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03916566, 0)
+pixel_size = 0.004
+billboard = 2
+shaded = true
+texture = ExtResource("17_js2uq")
 
 [connection signal="timeout" from="StateMachine/Walk/FootstepTimer/SoundTimer" to="StateMachine/Walk/FootstepTimer" method="_on_sound_timer_timeout"]
