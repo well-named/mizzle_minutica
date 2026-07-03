@@ -2,19 +2,31 @@ extends Node3D
 
 var moving_back: bool = false
 
+@export var anim_body: AnimatableBody3D
+@export var timer: Timer
+
+@export var start: Node3D
+@export var end: Node3D
+
+func _ready() -> void:
+	anim_body.global_position = start.global_position
+
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(_delta: float) -> void:
-	if $MoveTimer.is_stopped():
-		$AnimatableBody3D.global_position = $Start.global_position
-	elif !moving_back:
-		$AnimatableBody3D.global_position = lerp($End.global_position, $Start.global_position, $MoveTimer.time_left / $MoveTimer.wait_time)
+	if timer.is_stopped():
+		if moving_back:
+			anim_body.global_position = end.global_position
+		else:
+			anim_body.global_position = start.global_position
 	else:
-		$AnimatableBody3D.global_position = lerp($Start.global_position, $End.global_position, $MoveTimer.time_left / $MoveTimer.wait_time)
+		if !moving_back:
+			anim_body.global_position = lerp(end.global_position, start.global_position, timer.time_left / timer.wait_time)
+		else:
+			anim_body.global_position = lerp(start.global_position, end.global_position, timer.time_left / timer.wait_time)
 
 func _on_move_timer_timeout() -> void:
 	moving_back = !moving_back
-	if moving_back: $MoveTimer.start()
 
 func _on_button_btn_pressed() -> void:
-	if !moving_back and $MoveTimer.is_stopped():
-		$MoveTimer.start()
+	if timer.is_stopped():
+		timer.start()
