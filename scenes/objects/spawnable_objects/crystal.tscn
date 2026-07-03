@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://pjvnldoramdn"]
+
+[ext_resource type="Script" uid="uid://e3eqp2sii8sg" path="res://scenes/objects/spawnable_objects/crystal.gd" id="1_r31p1"]
+[ext_resource type="PackedScene" uid="uid://p3bacda0mxu8" path="res://scenes/objects/throwable/throwable.tscn" id="2_3a3xi"]
+[ext_resource type="Shader" uid="uid://cchkktcslt4wl" path="res://scenes/objects/ocularia/glass_orb.gdshader" id="2_ou2ks"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_pixx7"]
+radius = 0.15
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ereuv"]
+render_priority = 0
+shader = ExtResource("2_ou2ks")
+shader_parameter/chromatic_aberration = 0.01
+shader_parameter/warping = 0.1
+shader_parameter/greyness = 0.2
+shader_parameter/rim_lightness = 0.15
+
+[sub_resource type="SphereMesh" id="SphereMesh_53xxl"]
+material = SubResource("ShaderMaterial_ereuv")
+radius = 0.15
+height = 0.3
+
+[node name="Crystal" type="RigidBody3D" unique_id=787438295 groups=["Collectable"]]
+continuous_cd = true
+script = ExtResource("1_r31p1")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=505116575]
+shape = SubResource("SphereShape3D_pixx7")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=465513306]
+mesh = SubResource("SphereMesh_53xxl")
+
+[node name="Throwable" parent="." unique_id=1977768523 node_paths=PackedStringArray("rigidbody") instance=ExtResource("2_3a3xi")]
+rigidbody = NodePath("..")

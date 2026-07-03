@@ -2,7 +2,7 @@ extends Node
 
 var spawnable_objects: Dictionary ={
 	"test_box": preload("res://scenes/objects/spawnable_objects/test_box.tscn"),
-	"test_throwable": preload("res://scenes/objects/spawnable_objects/test_throwable.tscn"),
+	"crystal": preload("res://scenes/objects/spawnable_objects/crystal.tscn"),
 	"ocularia": preload("res://scenes/objects/ocularia/ocularia.tscn")
 }
 

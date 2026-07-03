@@ -1,6 +1,7 @@
 extends Node
 
 var observation_points: int = 0
+var crystals: int = 0
 
 func _ready() -> void:
 	DebugConsole.register_cmd("/observe", "collect the named observation")

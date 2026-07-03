@@ -4,24 +4,30 @@
 [ext_resource type="Script" uid="uid://b52nv8jvnowqu" path="res://scenes/main/levels/elevator.gd" id="1_8imd4"]
 [ext_resource type="Script" uid="uid://dooy860mbr0iv" path="res://scenes/main/camera_pivot.gd" id="2_8imd4"]
 [ext_resource type="PackedScene" uid="uid://pw56trqog2d0" path="res://scenes/objects/button/button.tscn" id="2_olua7"]
-[ext_resource type="PackedScene" uid="uid://p3bacda0mxu8" path="res://scenes/objects/throwable/throwable.tscn" id="3_53xxl"]
 [ext_resource type="PackedScene" uid="uid://btr43681uyabu" path="res://scenes/objects/spawnable_objects/test_box.tscn" id="3_gpskh"]
-[ext_resource type="PackedScene" uid="uid://pjvnldoramdn" path="res://scenes/objects/spawnable_objects/test_throwable.tscn" id="4_qieby"]
+[ext_resource type="PackedScene" uid="uid://pjvnldoramdn" path="res://scenes/objects/spawnable_objects/crystal.tscn" id="4_qieby"]
 [ext_resource type="PackedScene" uid="uid://c2rxwdj7qi2b4" path="res://scenes/objects/death_box/death_box.tscn" id="5_pixx7"]
 [ext_resource type="PackedScene" uid="uid://d2ms7equn2jgo" path="res://scenes/objects/ocularia/ocularia.tscn" id="6_gywi2"]
+[ext_resource type="Script" uid="uid://b7tm6uy5muxq0" path="res://scenes/objects/visibility/hide_on_enter.gd" id="7_6m8wx"]
 [ext_resource type="PackedScene" uid="uid://cxit0ch5yapxd" path="res://scenes/objects/spawnable_objects/spawn_parent.tscn" id="9_qieby"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_psu67"]
-size = Vector3(15, 1, 15)
+size = Vector3(15, 10, 15)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_psu67"]
-size = Vector3(15, 1, 15)
+size = Vector3(15, 9.990021, 15)
 
 [sub_resource type="BoxMesh" id="BoxMesh_6r0gs"]
 size = Vector3(5, 10, 5)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_8imd4"]
 size = Vector3(5, 10, 5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_6m8wx"]
+size = Vector3(1.5, 0.5, 1.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_cke0g"]
+size = Vector3(1.5, 0.5, 1.5)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_olua7"]
 size = Vector3(1.9978027, 10.000964, 1.4730225)
@@ -37,16 +43,40 @@ albedo_color = Color(0.35568413, 0.25040293, 0.12555617, 1)
 [sub_resource type="BoxMesh" id="BoxMesh_0mhgw"]
 material = SubResource("StandardMaterial3D_53xxl")
 
-[sub_resource type="SphereShape3D" id="SphereShape3D_pixx7"]
-radius = 0.15
+[sub_resource type="BoxMesh" id="BoxMesh_85ej6"]
+size = Vector3(3.75, 2, 0.25)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pixx7"]
-albedo_color = Color(0.8909359, 0.77169997, 0.46933347, 1)
+[sub_resource type="BoxMesh" id="BoxMesh_6m8wx"]
+size = Vector3(2.5, 2, 0.25)
 
-[sub_resource type="SphereMesh" id="SphereMesh_53xxl"]
-material = SubResource("StandardMaterial3D_pixx7")
-radius = 0.15
-height = 0.3
+[sub_resource type="BoxMesh" id="BoxMesh_b1gmb"]
+size = Vector3(3.75, 0.5, 3.75)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_85ej6"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(0, 0, 0, 0.9843137)
+
+[sub_resource type="BoxMesh" id="BoxMesh_n4lbt"]
+size = Vector3(3.5, 2, 3.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_n4lbt"]
+size = Vector3(3.3652344, 1.9165039, 3.5439453)
+
+[sub_resource type="BoxMesh" id="BoxMesh_pp020"]
+size = Vector3(0.25, 0.25, 3.75)
+
+[sub_resource type="BoxMesh" id="BoxMesh_5a66x"]
+size = Vector3(0.25, 0.25, 2.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_cke0g"]
+size = Vector3(0.25, 2.02063, 3.75)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_t0n67"]
+size = Vector3(2.3363037, 1.7237549, 0.25)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_bfpv7"]
+size = Vector3(3.75, 0.5, 3.75)
 
 [sub_resource type="Environment" id="Environment_psu67"]
 background_mode = 1
@@ -67,12 +97,13 @@ dof_blur_near_distance = 15.0
 [node name="Room" type="Node3D" parent="." unique_id=2009917397]
 
 [node name="Floor" type="MeshInstance3D" parent="Room" unique_id=1079620529]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5.4837327, 0)
 mesh = SubResource("BoxMesh_psu67")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Room/Floor" unique_id=75546092]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Room/Floor/StaticBody3D" unique_id=965405153]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.004562378, 0)
 shape = SubResource("BoxShape3D_psu67")
 
 [node name="Tower" type="MeshInstance3D" parent="Room" unique_id=1899134265]
@@ -84,6 +115,36 @@ mesh = SubResource("BoxMesh_6r0gs")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Room/Tower/StaticBody3D" unique_id=492765319]
 shape = SubResource("BoxShape3D_8imd4")
 
+[node name="BtnPlatform" type="Node3D" parent="Room" unique_id=1182466085 node_paths=PackedStringArray("anim_body", "timer", "start", "end")]
+script = ExtResource("1_8imd4")
+anim_body = NodePath("AnimatableBody3D")
+timer = NodePath("MoveTimer")
+start = NodePath("Start")
+end = NodePath("End")
+
+[node name="AnimatableBody3D" type="AnimatableBody3D" parent="Room/BtnPlatform" unique_id=1635248109]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.246721, -0.75210404, -2.9666152)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Room/BtnPlatform/AnimatableBody3D" unique_id=2009532892]
+shape = SubResource("BoxShape3D_6m8wx")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Room/BtnPlatform/AnimatableBody3D" unique_id=2076032012]
+mesh = SubResource("BoxMesh_cke0g")
+
+[node name="Button" parent="Room/BtnPlatform/AnimatableBody3D" unique_id=1634196747 instance=ExtResource("2_olua7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.025836945, 0.25682652, 0.014701366)
+btn_text = ""
+
+[node name="MoveTimer" type="Timer" parent="Room/BtnPlatform" unique_id=1446767790]
+wait_time = 0.25
+one_shot = true
+
+[node name="Start" type="Node3D" parent="Room/BtnPlatform" unique_id=1526792841]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.835, -0.752, -2.967)
+
+[node name="End" type="Node3D" parent="Room/BtnPlatform" unique_id=103378315]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.246721, -0.75210404, -2.9666152)
+
 [node name="Elevator" type="Node3D" parent="Room" unique_id=1227369563 node_paths=PackedStringArray("anim_body", "timer", "start", "end")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.151418, -0.6194351, -3.411935)
 script = ExtResource("1_8imd4")
@@ -93,21 +154,17 @@ start = NodePath("Start")
 end = NodePath("End")
 
 [node name="Start" type="Node3D" parent="Room/Elevator" unique_id=945016410]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.4444437)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2236319, 0, 0.4444437)
 
 [node name="End" type="Node3D" parent="Room/Elevator" unique_id=1627687309]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.1009254, 0.4444437)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2236319, 6.1009254, 0.4444437)
 
 [node name="MoveTimer" type="Timer" parent="Room/Elevator" unique_id=2033339299]
 wait_time = 1.5
 one_shot = true
 
-[node name="Button" parent="Room/Elevator" unique_id=1634196747 instance=ExtResource("2_olua7")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2677093, 0.12415755, 0.24674702)
-btn_text = ""
-
 [node name="AnimatableBody3D" type="AnimatableBody3D" parent="Room/Elevator" unique_id=1522184476]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.23761225, 0, 0.46897483)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9860196, 0, 0.46897483)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Room/Elevator/AnimatableBody3D" unique_id=534542928]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00036621094, -4.934614, 0.012878418)
@@ -147,76 +204,113 @@ mesh = SubResource("BoxMesh_0mhgw")
 [node name="Crystal" parent="Room/Pushables/Crystals" unique_id=787438295 instance=ExtResource("4_qieby")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.1731844, -0.34944797, 0)
 
-[node name="Crystal2" type="RigidBody3D" parent="Room/Pushables/Crystals" unique_id=1501748824]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.456684, -0.3395567, 0)
-continuous_cd = true
+[node name="Crystal2" parent="Room/Pushables/Crystals" unique_id=1373781194 instance=ExtResource("4_qieby")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.477173, -0.34944987, 0.045765877)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Room/Pushables/Crystals/Crystal2" unique_id=1564688406]
-shape = SubResource("SphereShape3D_pixx7")
+[node name="Crystal3" parent="Room/Pushables/Crystals" unique_id=1300084975 instance=ExtResource("4_qieby")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2034993, -0.34944797, 1.5113897)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Room/Pushables/Crystals/Crystal2" unique_id=919955206]
-mesh = SubResource("SphereMesh_53xxl")
+[node name="Crystal4" parent="Room/Pushables/Crystals" unique_id=2098756739 instance=ExtResource("4_qieby")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.507488, -0.34944987, 1.5571556)
 
-[node name="Throwable" parent="Room/Pushables/Crystals/Crystal2" unique_id=869088631 node_paths=PackedStringArray("rigidbody") instance=ExtResource("3_53xxl")]
-rigidbody = NodePath("..")
+[node name="Crystal7" parent="Room/Pushables/Crystals" unique_id=1888205647 instance=ExtResource("4_qieby")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.1705341, -0.34944797, -4.0950003)
 
-[node name="Crystal3" type="RigidBody3D" parent="Room/Pushables/Crystals" unique_id=1530882621]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.456684, -0.3395567, 1.275548)
-continuous_cd = true
+[node name="Crystal8" parent="Room/Pushables/Crystals" unique_id=805711825 instance=ExtResource("4_qieby")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.0664582, -0.349447, -3.4555292)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Room/Pushables/Crystals/Crystal3" unique_id=144819191]
-shape = SubResource("SphereShape3D_pixx7")
+[node name="Crystal9" parent="Room/Pushables/Crystals" unique_id=723568183 instance=ExtResource("4_qieby")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.773092, -0.3494475, -4.9656887)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Room/Pushables/Crystals/Crystal3" unique_id=824519762]
-mesh = SubResource("SphereMesh_53xxl")
-
-[node name="Throwable" parent="Room/Pushables/Crystals/Crystal3" unique_id=1576654953 node_paths=PackedStringArray("rigidbody") instance=ExtResource("3_53xxl")]
-rigidbody = NodePath("..")
-
-[node name="Crystal4" type="RigidBody3D" parent="Room/Pushables/Crystals" unique_id=1464223639]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.774914, -0.3395567, 1.275548)
-continuous_cd = true
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Room/Pushables/Crystals/Crystal4" unique_id=581201146]
-shape = SubResource("SphereShape3D_pixx7")
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Room/Pushables/Crystals/Crystal4" unique_id=1524267167]
-mesh = SubResource("SphereMesh_53xxl")
-
-[node name="Throwable" parent="Room/Pushables/Crystals/Crystal4" unique_id=393418657 node_paths=PackedStringArray("rigidbody") instance=ExtResource("3_53xxl")]
-rigidbody = NodePath("..")
-
-[node name="Crystal5" type="RigidBody3D" parent="Room/Pushables/Crystals" unique_id=546034510]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.953908, -0.3395567, 2.786069)
-continuous_cd = true
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Room/Pushables/Crystals/Crystal5" unique_id=485080641]
-shape = SubResource("SphereShape3D_pixx7")
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Room/Pushables/Crystals/Crystal5" unique_id=703270423]
-mesh = SubResource("SphereMesh_53xxl")
-
-[node name="Throwable" parent="Room/Pushables/Crystals/Crystal5" unique_id=1380447243 node_paths=PackedStringArray("rigidbody") instance=ExtResource("3_53xxl")]
-rigidbody = NodePath("..")
-
-[node name="Crystal6" type="RigidBody3D" parent="Room/Pushables/Crystals" unique_id=1083222011]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.826622, -0.3395567, 2.786069)
-continuous_cd = true
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Room/Pushables/Crystals/Crystal6" unique_id=405476415]
-shape = SubResource("SphereShape3D_pixx7")
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Room/Pushables/Crystals/Crystal6" unique_id=1197837901]
-mesh = SubResource("SphereMesh_53xxl")
-
-[node name="Throwable" parent="Room/Pushables/Crystals/Crystal6" unique_id=1433906225 node_paths=PackedStringArray("rigidbody") instance=ExtResource("3_53xxl")]
-rigidbody = NodePath("..")
+[node name="Crystal10" parent="Room/Pushables/Crystals" unique_id=913908224 instance=ExtResource("4_qieby")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.6545691, -0.3494475, -4.390477)
 
 [node name="Ocularia3" parent="Room" unique_id=1457854968 instance=ExtResource("6_gywi2")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.289152, 5.987189, -6.2529974)
 type = "water"
 
 [node name="TestRoom" type="Node3D" parent="Room" unique_id=407738826]
+transform = Transform3D(0.81240934, 0, -0.58308756, 0, 1, 0, 0.58308756, 0, 0.81240934, 3.854496, 0, -4.4588156)
+
+[node name="Hidables" type="Node3D" parent="Room/TestRoom" unique_id=1503880499]
+visible = false
+
+[node name="FullWall1" type="MeshInstance3D" parent="Room/TestRoom/Hidables" unique_id=1083394670]
+transform = Transform3D(-2.9802322e-08, 0, 1, 0, 1, 0, -1, 0, -2.9802322e-08, 1.7500002, 0.5334579, 0)
+mesh = SubResource("BoxMesh_85ej6")
+
+[node name="FullWall2" type="MeshInstance3D" parent="Room/TestRoom/Hidables" unique_id=1322939047]
+transform = Transform3D(-2.9802322e-08, 0, 1, 0, 1, 0, -1, 0, -2.9802322e-08, -1.75, 0.5334579, -4.7683716e-07)
+mesh = SubResource("BoxMesh_85ej6")
+
+[node name="FullWall3" type="MeshInstance3D" parent="Room/TestRoom/Hidables" unique_id=435189165]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.3841858e-07, 0.5334579, -1.75)
+mesh = SubResource("BoxMesh_85ej6")
+
+[node name="FullWall4" type="MeshInstance3D" parent="Room/TestRoom/Hidables" unique_id=1700742553]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.61, 0.533, 1.75)
+mesh = SubResource("BoxMesh_6m8wx")
+
+[node name="Ceiling" type="MeshInstance3D" parent="Room/TestRoom/Hidables" unique_id=599293314]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4931686, 0)
+mesh = SubResource("BoxMesh_b1gmb")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Room/TestRoom/Hidables" unique_id=425369041]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.44748378, 0)
+material_override = SubResource("StandardMaterial3D_85ej6")
+mesh = SubResource("BoxMesh_n4lbt")
+
+[node name="Area3D" type="Area3D" parent="Room/TestRoom" unique_id=203547002 node_paths=PackedStringArray("hidables")]
+script = ExtResource("7_6m8wx")
+hidables = [NodePath("../Hidables")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Room/TestRoom/Area3D" unique_id=1975203338]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45825195, 0)
+shape = SubResource("BoxShape3D_n4lbt")
+
+[node name="NonHidables" type="Node3D" parent="Room/TestRoom" unique_id=1240167170]
+
+[node name="BaseWall1" type="MeshInstance3D" parent="Room/TestRoom/NonHidables" unique_id=334159451]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.75, -0.38153225, 0)
+mesh = SubResource("BoxMesh_pp020")
+
+[node name="BaseWall2" type="MeshInstance3D" parent="Room/TestRoom/NonHidables" unique_id=960440991]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.75, -0.38153225, 0)
+mesh = SubResource("BoxMesh_pp020")
+
+[node name="BaseWall3" type="MeshInstance3D" parent="Room/TestRoom/NonHidables" unique_id=1128678188]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.61356556, -0.38153225, 1.75)
+mesh = SubResource("BoxMesh_5a66x")
+
+[node name="BaseWall4" type="MeshInstance3D" parent="Room/TestRoom/NonHidables" unique_id=126245493]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, -0.38153225, -1.75)
+mesh = SubResource("BoxMesh_pp020")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Room/TestRoom/NonHidables" unique_id=1942268520]
+
+[node name="WallCollision1" type="CollisionShape3D" parent="Room/TestRoom/NonHidables/StaticBody3D" unique_id=987859798]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.750001, 0.5242952, 0)
+shape = SubResource("BoxShape3D_cke0g")
+
+[node name="WallCollision2" type="CollisionShape3D" parent="Room/TestRoom/NonHidables/StaticBody3D" unique_id=1292856727]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.75, 0.524, 0)
+shape = SubResource("BoxShape3D_cke0g")
+
+[node name="WallCollision3" type="CollisionShape3D" parent="Room/TestRoom/NonHidables/StaticBody3D" unique_id=1477454824]
+transform = Transform3D(-2.9802322e-08, 0, 1, 0, 1, 0, -1, 0, -2.9802322e-08, 0, 0.524, -1.75)
+shape = SubResource("BoxShape3D_cke0g")
+
+[node name="WallCollision4" type="CollisionShape3D" parent="Room/TestRoom/NonHidables/StaticBody3D" unique_id=304102398]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5315553, 0.3758577, 1.75)
+shape = SubResource("BoxShape3D_t0n67")
+
+[node name="CeilingCollision" type="CollisionShape3D" parent="Room/TestRoom/NonHidables/StaticBody3D" unique_id=273287265]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4938734, 0)
+shape = SubResource("BoxShape3D_bfpv7")
+
+[node name="Button" parent="Room/TestRoom" unique_id=1951370978 instance=ExtResource("2_olua7")]
+transform = Transform3D(0.99999696, 0, -0.0024609566, 0, 1, 0, 0.0024609566, 0, 0.99999696, -0.92687917, -0.4375, -0.86148167)
+btn_text = ""
 
 [node name="Player" parent="." unique_id=1973180575 instance=ExtResource("1_6r0gs")]
 
@@ -252,5 +346,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5.12866, 0)
 
 [node name="SpawnParent" parent="." unique_id=1259096296 instance=ExtResource("9_qieby")]
 
+[connection signal="btn_pressed" from="Room/BtnPlatform/AnimatableBody3D/Button" to="Room/Elevator" method="_on_button_btn_pressed"]
+[connection signal="timeout" from="Room/BtnPlatform/MoveTimer" to="Room/BtnPlatform" method="_on_move_timer_timeout"]
 [connection signal="timeout" from="Room/Elevator/MoveTimer" to="Room/Elevator" method="_on_move_timer_timeout"]
-[connection signal="btn_pressed" from="Room/Elevator/Button" to="Room/Elevator" method="_on_button_btn_pressed"]
+[connection signal="body_entered" from="Room/TestRoom/Area3D" to="Room/TestRoom/Area3D" method="_on_body_entered"]
+[connection signal="body_exited" from="Room/TestRoom/Area3D" to="Room/TestRoom/Area3D" method="_on_body_exited"]
+[connection signal="btn_pressed" from="Room/TestRoom/Button" to="Room/BtnPlatform" method="_on_button_btn_pressed"]

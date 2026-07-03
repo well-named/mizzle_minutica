@@ -47,7 +47,6 @@ func _turn_on_interaction():
 	$InteractPoint.is_targeted = false
 	$InteractPoint.add_to_group("Interactions")
 	
-
 func _on_interact_point_interracted() -> void:
 	if can_be_held:
 		_pick_up()
