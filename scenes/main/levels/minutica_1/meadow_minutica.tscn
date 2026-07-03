@@ -123,7 +123,7 @@ start = NodePath("Start")
 end = NodePath("End")
 
 [node name="AnimatableBody3D" type="AnimatableBody3D" parent="Room/BtnPlatform" unique_id=1635248109]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.246721, -0.75210404, -2.9666152)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.7264, -0.75210404, -2.9666152)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Room/BtnPlatform/AnimatableBody3D" unique_id=2009532892]
 shape = SubResource("BoxShape3D_6m8wx")
@@ -136,14 +136,14 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.025836945, 0.25682652, 0.01
 btn_text = ""
 
 [node name="MoveTimer" type="Timer" parent="Room/BtnPlatform" unique_id=1446767790]
-wait_time = 0.25
+wait_time = 0.5
 one_shot = true
 
 [node name="Start" type="Node3D" parent="Room/BtnPlatform" unique_id=1526792841]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.835, -0.752, -2.967)
 
 [node name="End" type="Node3D" parent="Room/BtnPlatform" unique_id=103378315]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.246721, -0.75210404, -2.9666152)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.7264, -0.75210404, -2.9666152)
 
 [node name="Elevator" type="Node3D" parent="Room" unique_id=1227369563 node_paths=PackedStringArray("anim_body", "timer", "start", "end")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.151418, -0.6194351, -3.411935)
@@ -154,17 +154,17 @@ start = NodePath("Start")
 end = NodePath("End")
 
 [node name="Start" type="Node3D" parent="Room/Elevator" unique_id=945016410]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2236319, 0, 0.4444437)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25262403, 0, 0.4444437)
 
 [node name="End" type="Node3D" parent="Room/Elevator" unique_id=1627687309]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2236319, 6.1009254, 0.4444437)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25262403, 6.1009254, 0.4444437)
 
 [node name="MoveTimer" type="Timer" parent="Room/Elevator" unique_id=2033339299]
 wait_time = 1.5
 one_shot = true
 
 [node name="AnimatableBody3D" type="AnimatableBody3D" parent="Room/Elevator" unique_id=1522184476]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9860196, 0, 0.46897483)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4902358, 0, 0.46897483)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Room/Elevator/AnimatableBody3D" unique_id=534542928]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00036621094, -4.934614, 0.012878418)

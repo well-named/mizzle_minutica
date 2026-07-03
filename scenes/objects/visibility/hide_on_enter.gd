@@ -4,6 +4,9 @@ extends Area3D
 
 @export var hidables: Array[Node3D]
 
+func _ready() -> void:
+	_update()
+
 func _on_body_entered(body: Node3D) -> void:
 	if body.is_in_group("Player"):
 		hidden = false
