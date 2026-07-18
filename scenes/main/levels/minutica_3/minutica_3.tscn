@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://slr61rgoqms4"]
 
+[ext_resource type="Shader" uid="uid://cqbnb0x0ettik" path="res://scenes/main/levels/minutica_3/lava.gdshader" id="4_1jx28"]
 [ext_resource type="Script" uid="uid://dklgk18w8n2pb" path="res://scenes/main/levels/minutica_3/room_timer.gd" id="5_u26ri"]
 [ext_resource type="PackedScene" uid="uid://bljltb2yrs6f8" path="res://scenes/main/player/player.tscn" id="7_swxry"]
 [ext_resource type="Script" uid="uid://dooy860mbr0iv" path="res://scenes/main/camera_pivot.gd" id="8_r5x8b"]
@@ -34,6 +35,19 @@ dof_blur_far_distance = 22.0
 dof_blur_near_enabled = true
 dof_blur_near_distance = 15.0
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_footf"]
+render_priority = 0
+shader = ExtResource("4_1jx28")
+shader_parameter/dark_lava_color = Color(0.3925071, 0.037581876, 0, 1)
+shader_parameter/light_lava_color = Color(0.8476065, 0.42898253, 0, 1)
+shader_parameter/speed = 0.2000000095
+shader_parameter/scale = 30.00000142174012
+shader_parameter/sharpness = 20.0000009025
+shader_parameter/emission_intensity = 1.200000057
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_bpmjx"]
+size = Vector2(200, 200)
+
 [node name="Minutica3" type="Node3D" unique_id=1502548075]
 
 [node name="Room" type="Node3D" parent="." unique_id=2009917397]
@@ -50,6 +64,21 @@ shape = SubResource("BoxShape3D_psu67")
 [node name="TextMesh" type="MeshInstance3D" parent="Room" unique_id=1693224850]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.935415, 3.8466253)
 mesh = SubResource("TextMesh_u26ri")
+
+[node name="TestLevel" type="CSGCombiner3D" parent="Room" unique_id=501824386]
+use_collision = true
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Room/TestLevel" unique_id=1052696187]
+transform = Transform3D(0.9107702, -0.41291368, 0, 0.41291368, 0.9107702, 0, 0, 0, 1, 2.6327367, -1.8186855, 5.4911013)
+size = Vector3(6.6933594, 5.8793945, 3.8779297)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="Room/TestLevel" unique_id=1458382833]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.9850893, 0.8550339, 5.2635417)
+size = Vector3(2.985077, 2.7100677, 4.4831543)
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="Room/TestLevel" unique_id=1889634451]
+transform = Transform3D(0.8563933, 0.5163241, 0, -0.5163241, 0.8563933, 0, 0, 0, 1, -3.3951042, -0.9682513, -5.628974)
+size = Vector3(4.435547, 3.2612305, 3.1690674)
 
 [node name="Player" parent="." unique_id=1973180575 instance=ExtResource("7_swxry")]
 
@@ -68,7 +97,7 @@ environment = SubResource("Environment_psu67")
 camera_attributes = SubResource("CameraAttributesPractical_ed6pt")
 
 [node name="MainLight" type="DirectionalLight3D" parent="WorldEnvironment" unique_id=433504368]
-transform = Transform3D(0.89312816, -0.10543933, 0.43726957, 0, 0.9721372, 0.2344126, -0.4498023, -0.2093605, 0.8682431, 0, 0, 0)
+transform = Transform3D(1, 0, 0, 0, -0.00027923187, -1, 0, 0.9999998, -0.00027923187, 0, 0, 0)
 light_energy = 0.5
 light_indirect_energy = 2.0
 
@@ -82,6 +111,10 @@ shadow_blur = 4.25
 
 [node name="DeathBox" parent="." unique_id=1323649205 instance=ExtResource("9_0k3kl")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5.12866, 0)
+
+[node name="Lava" type="MeshInstance3D" parent="DeathBox" unique_id=1922577903]
+material_override = SubResource("ShaderMaterial_footf")
+mesh = SubResource("PlaneMesh_bpmjx")
 
 [node name="SpawnParent" parent="." unique_id=1259096296 instance=ExtResource("10_5irhe")]
 
