@@ -1,4 +1,5 @@
 extends Node3D
+class_name ThrowableInput
 
 @export var accept_type: String
 

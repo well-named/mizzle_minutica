@@ -3,23 +3,14 @@ extends Node3D
 @export var ocularia_spawn_pos: Vector3
 @export var ocularia_spawn_radius: float
 
+@export var ocularia_input_1: ThrowableInput
+@export var ocularia_input_2: ThrowableInput
+
 var minutica_dict: Dictionary = {
 	["calm","plant"]: "meadow",
 	["calm","water"]: "lvl2",
 	["plant","water"]: "lvl3",
 }
-
-func _on_button_btn_pressed() -> void:
-	if $ThrowableInput.held_node == null: return
-	if $ThrowableInput2.held_node == null: return
-	
-	var ocularia_types_in: Array[String] = [$ThrowableInput.held_node.type, $ThrowableInput2.held_node.type]
-	ocularia_types_in.sort()
-	
-	if !minutica_dict.has(ocularia_types_in):
-		DebugConsole._print("No Minutica w/ ocularia types: %s and %s" % [ocularia_types_in[0], ocularia_types_in[1]], ["err"])
-	
-	SceneChanger._change_to_scene(minutica_dict[ocularia_types_in])
 
 func _ready() -> void:
 	var num_to_spawn: int = 0
@@ -48,3 +39,17 @@ func get_circle_points(count: int) -> Array[Vector3]:
 		point.z = ocularia_spawn_pos.z + sin(angle) * ocularia_spawn_radius
 		points.append(point)
 	return points
+
+func _on_portal_trigger_body_entered(body):
+	if !body.is_in_group("Player"):
+		return
+	if ocularia_input_1.held_node == null: return
+	if ocularia_input_2.held_node == null: return
+	
+	var ocularia_types_in: Array[String] = [ocularia_input_1.held_node.type, ocularia_input_2.held_node.type]
+	ocularia_types_in.sort()
+	
+	if !minutica_dict.has(ocularia_types_in):
+		DebugConsole._print("No Minutica w/ ocularia types: %s and %s" % [ocularia_types_in[0], ocularia_types_in[1]], ["err"])
+	
+	SceneChanger._change_to_scene(minutica_dict[ocularia_types_in])

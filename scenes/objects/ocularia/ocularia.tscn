@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://d2ms7equn2jgo"]
 
 [ext_resource type="Script" uid="uid://dhln0sv3wr4u" path="res://scenes/objects/ocularia/ocularia.gd" id="1_ojhah"]
-[ext_resource type="Shader" uid="uid://cchkktcslt4wl" path="res://scenes/objects/ocularia/glass_orb.gdshader" id="1_weoyn"]
+[ext_resource type="Shader" uid="uid://cchkktcslt4wl" path="res://assets/mesh/shaders/glass_orb.gdshader" id="1_weoyn"]
 [ext_resource type="PackedScene" uid="uid://p3bacda0mxu8" path="res://scenes/objects/throwable/throwable.tscn" id="2_ojhah"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_qn21r"]

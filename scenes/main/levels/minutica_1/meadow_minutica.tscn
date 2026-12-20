@@ -262,6 +262,7 @@ mesh = SubResource("BoxMesh_n4lbt")
 
 [node name="Area3D" type="Area3D" parent="Room/TestRoom" unique_id=203547002 node_paths=PackedStringArray("hidables")]
 script = ExtResource("7_6m8wx")
+hidden = false
 hidables = [NodePath("../Hidables")]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Room/TestRoom/Area3D" unique_id=1975203338]

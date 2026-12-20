@@ -39,6 +39,12 @@ ObjectSpawner="*uid://cwpghslx80cdc"
 
 settings/addon_root_folder="res://addons/debug_draw_3d"
 
+[display]
+
+window/size/viewport_width=2304
+window/size/viewport_height=1296
+window/stretch/mode="viewport"
+
 [file_customization]
 
 folder_colors={
