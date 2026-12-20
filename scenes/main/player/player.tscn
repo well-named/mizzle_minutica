@@ -77,7 +77,7 @@ character_body = NodePath("../../..")
 [node name="Walk" type="Node" parent="StateMachine" unique_id=285247729 node_paths=PackedStringArray("actor")]
 script = ExtResource("5_p47bc")
 actor = NodePath("../..")
-move_speed = 100.0
+move_speed = 150.0
 metadata/_custom_type_script = "uid://cklyusthstby6"
 
 [node name="Gravity" parent="StateMachine/Walk" unique_id=908536617 node_paths=PackedStringArray("character_body") instance=ExtResource("4_p47bc")]

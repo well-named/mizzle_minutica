@@ -29,12 +29,6 @@ size = Vector3(1.5, 0.5, 1.5)
 [sub_resource type="BoxMesh" id="BoxMesh_cke0g"]
 size = Vector3(1.5, 0.5, 1.5)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_olua7"]
-size = Vector3(1.9978027, 10.000964, 1.4730225)
-
-[sub_resource type="BoxMesh" id="BoxMesh_8imd4"]
-size = Vector3(2, 10, 1.5)
-
 [sub_resource type="BoxShape3D" id="BoxShape3D_pixx7"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_53xxl"]
@@ -144,35 +138,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.835, -0.752, -2.967)
 
 [node name="End" type="Node3D" parent="Room/BtnPlatform" unique_id=103378315]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.7264, -0.75210404, -2.9666152)
-
-[node name="Elevator" type="Node3D" parent="Room" unique_id=1227369563 node_paths=PackedStringArray("anim_body", "timer", "start", "end")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.151418, -0.6194351, -3.411935)
-script = ExtResource("1_8imd4")
-anim_body = NodePath("AnimatableBody3D")
-timer = NodePath("MoveTimer")
-start = NodePath("Start")
-end = NodePath("End")
-
-[node name="Start" type="Node3D" parent="Room/Elevator" unique_id=945016410]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25262403, 0, 0.4444437)
-
-[node name="End" type="Node3D" parent="Room/Elevator" unique_id=1627687309]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25262403, 6.1009254, 0.4444437)
-
-[node name="MoveTimer" type="Timer" parent="Room/Elevator" unique_id=2033339299]
-wait_time = 1.5
-one_shot = true
-
-[node name="AnimatableBody3D" type="AnimatableBody3D" parent="Room/Elevator" unique_id=1522184476]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4902358, 0, 0.46897483)
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Room/Elevator/AnimatableBody3D" unique_id=534542928]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00036621094, -4.934614, 0.012878418)
-shape = SubResource("BoxShape3D_olua7")
-
-[node name="Platform" type="MeshInstance3D" parent="Room/Elevator/AnimatableBody3D" unique_id=1576722394]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -4.934491, 0)
-mesh = SubResource("BoxMesh_8imd4")
 
 [node name="Pushables" type="Node3D" parent="Room" unique_id=795646105]
 
@@ -347,9 +312,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5.12866, 0)
 
 [node name="SpawnParent" parent="." unique_id=1259096296 instance=ExtResource("9_qieby")]
 
-[connection signal="btn_pressed" from="Room/BtnPlatform/AnimatableBody3D/Button" to="Room/Elevator" method="_on_button_btn_pressed"]
 [connection signal="timeout" from="Room/BtnPlatform/MoveTimer" to="Room/BtnPlatform" method="_on_move_timer_timeout"]
-[connection signal="timeout" from="Room/Elevator/MoveTimer" to="Room/Elevator" method="_on_move_timer_timeout"]
 [connection signal="body_entered" from="Room/TestRoom/Area3D" to="Room/TestRoom/Area3D" method="_on_body_entered"]
 [connection signal="body_exited" from="Room/TestRoom/Area3D" to="Room/TestRoom/Area3D" method="_on_body_exited"]
 [connection signal="btn_pressed" from="Room/TestRoom/Button" to="Room/BtnPlatform" method="_on_button_btn_pressed"]

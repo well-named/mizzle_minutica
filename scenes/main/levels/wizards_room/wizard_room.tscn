@@ -3,12 +3,14 @@
 [ext_resource type="Script" uid="uid://b7tm6uy5muxq0" path="res://scenes/objects/visibility/hide_on_enter.gd" id="1_a7ucd"]
 [ext_resource type="Script" uid="uid://dmh1ywaf6yk7" path="res://scenes/main/levels/wizards_room/ocularium.gd" id="1_lpgu7"]
 [ext_resource type="PackedScene" uid="uid://bljltb2yrs6f8" path="res://scenes/main/player/player.tscn" id="1_psu67"]
+[ext_resource type="Script" uid="uid://bry0l3mhr4cdx" path="res://scenes/objects/elevator/elevator.gd" id="2_pj1n0"]
 [ext_resource type="PackedScene" uid="uid://dtx2vc1ud0ere" path="res://scenes/main/levels/wizards_room/throwable_input.tscn" id="3_aaw51"]
+[ext_resource type="PackedScene" uid="uid://pw56trqog2d0" path="res://scenes/objects/button/button.tscn" id="3_t1yfy"]
+[ext_resource type="Script" uid="uid://b6vcgulwfcaw4" path="res://scenes/main/levels/wizards_room/elevator_manager.gd" id="4_jho1g"]
 [ext_resource type="PackedScene" uid="uid://b3a3upd0wmnko" path="res://assets/mesh/ocularium.glb" id="4_m5lj5"]
 [ext_resource type="PackedScene" uid="uid://cxit0ch5yapxd" path="res://scenes/objects/spawnable_objects/spawn_parent.tscn" id="5_ll4jc"]
 [ext_resource type="Material" uid="uid://dwq7ce02kaxst" path="res://assets/mesh/shaders/glass_shader_material.tres" id="5_uror0"]
 [ext_resource type="Script" uid="uid://d2fkjaibcii5o" path="res://scenes/main/levels/wizards_room/color_light.gd" id="6_a7ucd"]
-[ext_resource type="Texture2D" uid="uid://7jqct0wkqrfe" path="res://assets/icons/wizard_icon_upscaled.png" id="7_givg3"]
 [ext_resource type="Script" uid="uid://dcmqtawc6q7u0" path="res://scenes/main/levels/wizards_room/camera_pivot_occularium.gd" id="7_uror0"]
 
 [sub_resource type="Gradient" id="Gradient_uror0"]
@@ -47,7 +49,7 @@ plane = Plane(0, 0, 1, 0)
 plane = Plane(0, 0, -1, 0)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_f0cqd"]
-size = Vector3(25, 16.11394, 25)
+size = Vector3(25, 12.86361, 25)
 
 [sub_resource type="BoxMesh" id="BoxMesh_a7ucd"]
 size = Vector3(25, 0.25, 2.5)
@@ -60,6 +62,23 @@ size = Vector3(2.5, 0.25, 25)
 
 [sub_resource type="BoxMesh" id="BoxMesh_t1yfy"]
 size = Vector3(2.5, 0.25, 25)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pj1n0"]
+size = Vector3(25, 0.25, 2.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_t1yfy"]
+size = Vector3(25, 0.25, 2.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_jho1g"]
+size = Vector3(2.5, 0.25, 25)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_rbno5"]
+size = Vector3(10, 1, 10)
+
+[sub_resource type="BoxMesh" id="BoxMesh_1r5mr"]
+size = Vector3(10, 1, 10)
+
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_pj1n0"]
 
 [sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_uror0"]
 data = PackedVector3Array(-3.6002, 0, -1.4951, -3.6002, 1.7863, 1.495, -3.6002, 1.7863, -1.4951, -3.6002, 0, -1.4951, -3.6002, 0, 1.495, -3.6002, 1.7863, 1.495, -4.7032, 0, 1.495, -3.6002, 0, -1.4951, -4.7019, 0, -1.4951, -4.7032, 0, 1.495, -3.6002, 0, 1.495, -3.6002, 0, -1.4951, -8.5374, 0, -2.9961998, -4.7032, 0, 1.495, -4.7019, 0, -1.4951, -8.5374, 0, -2.9961998, -9.4699, 0, 2.8279, -4.7032, 0, 1.495, -4.7032, 0, 1.495, -9.4699, 0, 2.8279, -8.5374, 0, 2.9961, -9.4699, 0, 2.8279, -8.5374, 0, -2.9961998, -9.4699, 0, -2.8279998, -4.7032, 1.7863, 0.96169996, -4.1594, 1.7863, 1.495, -4.7032, 1.4368, 1.495, -4.7029, 1.4369, -1.4951, -4.1594, 1.7863, -1.4951, -4.7032, 1.7863, -0.9618, -8.5374, 0, 2.9961, -4.7032, 1.7863, 0.96169996, -4.7032, 1.4368, 1.495, -8.5374, 0, 2.9961, -9.4699, 0, 2.8279, -4.7032, 1.7863, 0.96169996, -4.7029, 1.4369, -1.4951, -9.4699, 0, -2.8279998, -8.5374, 0, -2.9961998, -4.7029, 1.4369, -1.4951, -4.7032, 1.7863, -0.9618, -9.4699, 0, -2.8279998, -9.4699, 0, 2.8279, -4.7032, 1.7863, -0.9618, -4.7032, 1.7863, 0.96169996, -9.4699, 0, 2.8279, -9.4699, 0, -2.8279998, -4.7032, 1.7863, -0.9618, -4.7032, 0, 1.495, -8.5374, 0, 2.9961, -4.7032, 1.4368, 1.495, -3.6002, 1.7863, 1.495, -4.1594, 1.7863, -1.4951, -3.6002, 1.7863, -1.4951, -4.1594, 1.7863, -1.4951, -3.6002, 1.7863, 1.495, -4.7032, 1.7863, 0.96169996, -4.7032, 1.7863, 0.96169996, -3.6002, 1.7863, 1.495, -4.1594, 1.7863, 1.495, -4.1594, 1.7863, -1.4951, -4.7032, 1.7863, 0.96169996, -4.7032, 1.7863, -0.9618, -4.7032, 0, 1.495, -3.6002, 1.7863, 1.495, -3.6002, 0, 1.495, -3.6002, 1.7863, 1.495, -4.7032, 0, 1.495, -4.7032, 1.4368, 1.495, -3.6002, 1.7863, 1.495, -4.7032, 1.4368, 1.495, -4.1594, 1.7863, 1.495, -8.5374, 0, -2.9961998, -4.7019, 0, -1.4951, -4.7029, 1.4369, -1.4951, -3.6002, 0, -1.4951, -4.7029, 1.4369, -1.4951, -4.7019, 0, -1.4951, -4.7029, 1.4369, -1.4951, -3.6002, 0, -1.4951, -3.6002, 1.7863, -1.4951, -4.7029, 1.4369, -1.4951, -3.6002, 1.7863, -1.4951, -4.1594, 1.7863, -1.4951)
@@ -140,11 +159,11 @@ script = ExtResource("1_a7ucd")
 hidables = [NodePath("../Hidden2ndFloor")]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Room/2ndFloorUnhideArea" unique_id=976100831]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10.116746, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 11.741911, 0)
 shape = SubResource("BoxShape3D_f0cqd")
 
 [node name="Hidden2ndFloor" type="Node3D" parent="Room" unique_id=2082219647]
-visible = false
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.3809729, 0)
 
 [node name="FloorWest" type="MeshInstance3D" parent="Room/Hidden2ndFloor" unique_id=800175042]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.5, 11.25)
@@ -161,6 +180,64 @@ mesh = SubResource("BoxMesh_pj1n0")
 [node name="FloorEast3" type="MeshInstance3D" parent="Room/Hidden2ndFloor" unique_id=397454422]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.25, 7.5, 0)
 mesh = SubResource("BoxMesh_t1yfy")
+
+[node name="UpperButton" parent="Room/Hidden2ndFloor" unique_id=1270748838 instance=ExtResource("3_t1yfy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.729117, 7.6491985, 2.9800506)
+btn_text = ""
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Room/Hidden2ndFloor" unique_id=321243472]
+
+[node name="EastCollisionShape" type="CollisionShape3D" parent="Room/Hidden2ndFloor/StaticBody3D" unique_id=816039531]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.5, -11.25)
+shape = SubResource("BoxShape3D_pj1n0")
+
+[node name="WestCollisionShape" type="CollisionShape3D" parent="Room/Hidden2ndFloor/StaticBody3D" unique_id=1302879723]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.5, 11.25)
+shape = SubResource("BoxShape3D_t1yfy")
+
+[node name="SouthCollisionShape" type="CollisionShape3D" parent="Room/Hidden2ndFloor/StaticBody3D" unique_id=256178424]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.25, 7.5, 0)
+shape = SubResource("BoxShape3D_jho1g")
+
+[node name="NorthCollisionShape2" type="CollisionShape3D" parent="Room/Hidden2ndFloor/StaticBody3D" unique_id=1842035389]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.25, 7.5, 0)
+shape = SubResource("BoxShape3D_jho1g")
+
+[node name="Elevator" type="Node3D" parent="Room" unique_id=642485044 node_paths=PackedStringArray("moving_body", "stop_points")]
+script = ExtResource("2_pj1n0")
+moving_body = NodePath("AnimatableBody3D")
+move_time = 2.0
+time_is_speed = false
+stop_points = [NodePath("ElevatorPositions/End")]
+
+[node name="FloorButton" parent="Room/Elevator" unique_id=1634196747 instance=ExtResource("3_t1yfy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.729117, 0.5625, 2.9800506)
+btn_text = ""
+
+[node name="AnimatableBody3D" type="AnimatableBody3D" parent="Room/Elevator" unique_id=510869798]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.073, 0, 8.6656275)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Room/Elevator/AnimatableBody3D" unique_id=301007731]
+shape = SubResource("BoxShape3D_rbno5")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Room/Elevator/AnimatableBody3D" unique_id=1975253053]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.11386728, 0)
+mesh = SubResource("BoxMesh_1r5mr")
+
+[node name="ElevatorManager" type="Node" parent="Room/Elevator" unique_id=1879797003 node_paths=PackedStringArray("elevator")]
+script = ExtResource("4_jho1g")
+elevator = NodePath("..")
+
+[node name="ElevatorPositions" type="Node3D" parent="Room/Elevator" unique_id=386898912]
+
+[node name="End" type="Node3D" parent="Room/Elevator/ElevatorPositions" unique_id=1851987967]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.073, 5.242463, 8.6656275)
+
+[node name="Area3D" type="Area3D" parent="Room/Elevator" unique_id=917327809]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.026942, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Room/Elevator/Area3D" unique_id=83820539]
+shape = SubResource("WorldBoundaryShape3D_pj1n0")
 
 [node name="Ocularium" type="Node3D" parent="." unique_id=870944134 node_paths=PackedStringArray("ocularia_input_1", "ocularia_input_2")]
 script = ExtResource("1_lpgu7")
@@ -262,13 +339,12 @@ shadow_blur = 4.25
 
 [node name="SpawnParent" parent="." unique_id=1259096296 instance=ExtResource("5_ll4jc")]
 
-[node name="Sprite3D" type="Sprite3D" parent="." unique_id=1693779058]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2012523, 2.3671315)
-billboard = 2
-texture = ExtResource("7_givg3")
-
 [connection signal="body_entered" from="Room/2ndFloorUnhideArea" to="Room/2ndFloorUnhideArea" method="_on_body_entered"]
 [connection signal="body_exited" from="Room/2ndFloorUnhideArea" to="Room/2ndFloorUnhideArea" method="_on_body_exited"]
+[connection signal="btn_pressed" from="Room/Hidden2ndFloor/UpperButton" to="Room/Elevator/ElevatorManager" method="_on_button_btn_pressed"]
+[connection signal="btn_pressed" from="Room/Elevator/FloorButton" to="Room/Elevator/ElevatorManager" method="_on_button_btn_pressed"]
+[connection signal="body_entered" from="Room/Elevator/Area3D" to="Room/Elevator/ElevatorManager" method="_on_area_3d_body_entered"]
+[connection signal="body_exited" from="Room/Elevator/Area3D" to="Room/Elevator/ElevatorManager" method="_on_area_3d_body_exited"]
 [connection signal="body_entered" from="Ocularium/PortalTrigger" to="Ocularium" method="_on_portal_trigger_body_entered"]
 
 [editable path="Ocularium/ocularium"]
