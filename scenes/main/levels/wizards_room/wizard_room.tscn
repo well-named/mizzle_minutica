@@ -11,7 +11,12 @@
 [ext_resource type="PackedScene" uid="uid://cxit0ch5yapxd" path="res://scenes/objects/spawnable_objects/spawn_parent.tscn" id="5_ll4jc"]
 [ext_resource type="Material" uid="uid://dwq7ce02kaxst" path="res://assets/mesh/shaders/glass_shader_material.tres" id="5_uror0"]
 [ext_resource type="Script" uid="uid://d2fkjaibcii5o" path="res://scenes/main/levels/wizards_room/color_light.gd" id="6_a7ucd"]
+[ext_resource type="Texture2D" uid="uid://ckb1pevnj6cd" path="res://assets/mesh/base.png" id="7_eoec6"]
 [ext_resource type="Script" uid="uid://dcmqtawc6q7u0" path="res://scenes/main/levels/wizards_room/camera_pivot_occularium.gd" id="7_uror0"]
+[ext_resource type="Texture2D" uid="uid://dtle4jsh25b54" path="res://assets/mesh/ocularium_ring.png" id="8_438us"]
+[ext_resource type="Texture2D" uid="uid://loe5e2krrg52" path="res://assets/mesh/extra_mat.png" id="10_igf5s"]
+[ext_resource type="Texture2D" uid="uid://8bhq2pdw61we" path="res://assets/mesh/ocularium_ramp.png" id="11_rfaqm"]
+[ext_resource type="Texture2D" uid="uid://bo2lyn3ci0oyn" path="res://assets/mesh/ramp.png" id="12_mxsxm"]
 
 [sub_resource type="Gradient" id="Gradient_uror0"]
 colors = PackedColorArray(0.03057181, 0.029494867, 0.026688974, 1, 0.25073975, 0.24609694, 0.2173394, 1)
@@ -79,6 +84,51 @@ size = Vector3(10, 1, 10)
 size = Vector3(10, 1, 10)
 
 [sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_pj1n0"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_08fh1"]
+albedo_texture = ExtResource("7_eoec6")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6yce2"]
+albedo_texture = ExtResource("8_438us")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_07tvr"]
+albedo_texture = ExtResource("10_igf5s")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_y4aen"]
+albedo_texture = ExtResource("10_igf5s")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6vdd3"]
+albedo_texture = ExtResource("11_rfaqm")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jxue8"]
+albedo_texture = ExtResource("8_438us")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_btntu"]
+albedo_texture = ExtResource("8_438us")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vgjgg"]
+albedo_texture = ExtResource("10_igf5s")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lsn55"]
+albedo_texture = ExtResource("8_438us")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_h7yg5"]
+albedo_texture = ExtResource("12_mxsxm")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wwfrm"]
+albedo_texture = ExtResource("8_438us")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_y4xbc"]
+albedo_texture = ExtResource("8_438us")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yaa7d"]
+albedo_texture = ExtResource("10_igf5s")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7t3tm"]
+albedo_texture = ExtResource("8_438us")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_v2fcy"]
+albedo_texture = ExtResource("12_mxsxm")
 
 [sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_uror0"]
 data = PackedVector3Array(-3.6002, 0, -1.4951, -3.6002, 1.7863, 1.495, -3.6002, 1.7863, -1.4951, -3.6002, 0, -1.4951, -3.6002, 0, 1.495, -3.6002, 1.7863, 1.495, -4.7032, 0, 1.495, -3.6002, 0, -1.4951, -4.7019, 0, -1.4951, -4.7032, 0, 1.495, -3.6002, 0, 1.495, -3.6002, 0, -1.4951, -8.5374, 0, -2.9961998, -4.7032, 0, 1.495, -4.7019, 0, -1.4951, -8.5374, 0, -2.9961998, -9.4699, 0, 2.8279, -4.7032, 0, 1.495, -4.7032, 0, 1.495, -9.4699, 0, 2.8279, -8.5374, 0, 2.9961, -9.4699, 0, 2.8279, -8.5374, 0, -2.9961998, -9.4699, 0, -2.8279998, -4.7032, 1.7863, 0.96169996, -4.1594, 1.7863, 1.495, -4.7032, 1.4368, 1.495, -4.7029, 1.4369, -1.4951, -4.1594, 1.7863, -1.4951, -4.7032, 1.7863, -0.9618, -8.5374, 0, 2.9961, -4.7032, 1.7863, 0.96169996, -4.7032, 1.4368, 1.495, -8.5374, 0, 2.9961, -9.4699, 0, 2.8279, -4.7032, 1.7863, 0.96169996, -4.7029, 1.4369, -1.4951, -9.4699, 0, -2.8279998, -8.5374, 0, -2.9961998, -4.7029, 1.4369, -1.4951, -4.7032, 1.7863, -0.9618, -9.4699, 0, -2.8279998, -9.4699, 0, 2.8279, -4.7032, 1.7863, -0.9618, -4.7032, 1.7863, 0.96169996, -9.4699, 0, 2.8279, -9.4699, 0, -2.8279998, -4.7032, 1.7863, -0.9618, -4.7032, 0, 1.495, -8.5374, 0, 2.9961, -4.7032, 1.4368, 1.495, -3.6002, 1.7863, 1.495, -4.1594, 1.7863, -1.4951, -3.6002, 1.7863, -1.4951, -4.1594, 1.7863, -1.4951, -3.6002, 1.7863, 1.495, -4.7032, 1.7863, 0.96169996, -4.7032, 1.7863, 0.96169996, -3.6002, 1.7863, 1.495, -4.1594, 1.7863, 1.495, -4.1594, 1.7863, -1.4951, -4.7032, 1.7863, 0.96169996, -4.7032, 1.7863, -0.9618, -4.7032, 0, 1.495, -3.6002, 1.7863, 1.495, -3.6002, 0, 1.495, -3.6002, 1.7863, 1.495, -4.7032, 0, 1.495, -4.7032, 1.4368, 1.495, -3.6002, 1.7863, 1.495, -4.7032, 1.4368, 1.495, -4.1594, 1.7863, 1.495, -8.5374, 0, -2.9961998, -4.7019, 0, -1.4951, -4.7029, 1.4369, -1.4951, -3.6002, 0, -1.4951, -4.7029, 1.4369, -1.4951, -4.7019, 0, -1.4951, -4.7029, 1.4369, -1.4951, -3.6002, 0, -1.4951, -3.6002, 1.7863, -1.4951, -4.7029, 1.4369, -1.4951, -3.6002, 1.7863, -1.4951, -4.1594, 1.7863, -1.4951)
@@ -249,13 +299,58 @@ ocularia_input_2 = NodePath("ocularium/Ring2/LongArm2/Joint2/ShortArm2/Holder2/T
 [node name="ocularium" parent="Ocularium" unique_id=406634010 instance=ExtResource("4_m5lj5")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.422, 0)
 
+[node name="Base" parent="Ocularium/ocularium" index="0" unique_id=1630515615]
+material_override = SubResource("StandardMaterial3D_08fh1")
+
+[node name="Gate" parent="Ocularium/ocularium" index="1" unique_id=1281935904]
+material_override = SubResource("StandardMaterial3D_6yce2")
+
 [node name="Main Orb" parent="Ocularium/ocularium" index="2" unique_id=209527526]
 material_override = ExtResource("5_uror0")
 
-[node name="ThrowableInput" parent="Ocularium/ocularium/Ring1/LongArm1/Joint1/ShortArm1/Holder1" parent_id_path=PackedInt32Array(406634010, 1510525638) index="0" unique_id=418363981 instance=ExtResource("3_aaw51")]
+[node name="Odd Pipe" parent="Ocularium/ocularium/PipeBase" parent_id_path=PackedInt32Array(406634010, 1337929947) index="0" unique_id=1478647486]
+material_override = SubResource("StandardMaterial3D_07tvr")
+
+[node name="Pipe" parent="Ocularium/ocularium/PipeBase" parent_id_path=PackedInt32Array(406634010, 1337929947) index="1" unique_id=1275977951]
+material_override = SubResource("StandardMaterial3D_y4aen")
+
+[node name="Ramp" parent="Ocularium/ocularium" index="4" unique_id=169675126]
+material_override = SubResource("StandardMaterial3D_6vdd3")
+
+[node name="Ring1" parent="Ocularium/ocularium" index="5" unique_id=1495601661]
+material_override = SubResource("StandardMaterial3D_jxue8")
+
+[node name="LongArm1" parent="Ocularium/ocularium/Ring1" index="0" unique_id=166380565]
+material_override = SubResource("StandardMaterial3D_btntu")
+
+[node name="Joint1" parent="Ocularium/ocularium/Ring1/LongArm1" index="0" unique_id=109580574]
+material_override = SubResource("StandardMaterial3D_vgjgg")
+
+[node name="ShortArm1" parent="Ocularium/ocularium/Ring1/LongArm1/Joint1" index="0" unique_id=954758634]
+material_override = SubResource("StandardMaterial3D_lsn55")
+
+[node name="Holder1" parent="Ocularium/ocularium/Ring1/LongArm1/Joint1/ShortArm1" index="0" unique_id=1510525638]
+material_override = SubResource("StandardMaterial3D_h7yg5")
+
+[node name="ThrowableInput" parent="Ocularium/ocularium/Ring1/LongArm1/Joint1/ShortArm1/Holder1" index="0" unique_id=418363981 instance=ExtResource("3_aaw51")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.44332856, 6.0069795, 8.639957)
 
-[node name="ThrowableInput2" parent="Ocularium/ocularium/Ring2/LongArm2/Joint2/ShortArm2/Holder2" parent_id_path=PackedInt32Array(406634010, 1389350114) index="0" unique_id=1181506792 instance=ExtResource("3_aaw51")]
+[node name="Ring2" parent="Ocularium/ocularium" index="6" unique_id=1404039219]
+material_override = SubResource("StandardMaterial3D_wwfrm")
+
+[node name="LongArm2" parent="Ocularium/ocularium/Ring2" index="0" unique_id=901396474]
+material_override = SubResource("StandardMaterial3D_y4xbc")
+
+[node name="Joint2" parent="Ocularium/ocularium/Ring2/LongArm2" index="0" unique_id=477153479]
+material_override = SubResource("StandardMaterial3D_yaa7d")
+
+[node name="ShortArm2" parent="Ocularium/ocularium/Ring2/LongArm2/Joint2" index="0" unique_id=982986293]
+material_override = SubResource("StandardMaterial3D_7t3tm")
+
+[node name="Holder2" parent="Ocularium/ocularium/Ring2/LongArm2/Joint2/ShortArm2" index="0" unique_id=1389350114]
+material_override = SubResource("StandardMaterial3D_v2fcy")
+
+[node name="ThrowableInput2" parent="Ocularium/ocularium/Ring2/LongArm2/Joint2/ShortArm2/Holder2" index="0" unique_id=1181506792 instance=ExtResource("3_aaw51")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.1168327, 3.9749336, -8.395561)
 
 [node name="OcculariumStaticColliders" type="StaticBody3D" parent="Ocularium/ocularium" unique_id=1254532513]
