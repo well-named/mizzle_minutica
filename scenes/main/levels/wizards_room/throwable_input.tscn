@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://ckm2w02gup433" path="res://scenes/main/levels/wizards_room/throwable_input.gd" id="1_sc01m"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_37q81"]
-radius = 0.9130461
+radius = 2.0535572
 
 [node name="ThrowableInput" type="Node3D" unique_id=418363981 node_paths=PackedStringArray("hold_pos")]
 script = ExtResource("1_sc01m")
