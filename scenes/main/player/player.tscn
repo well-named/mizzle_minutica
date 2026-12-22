@@ -37,7 +37,7 @@ height = 0.15
 
 [node name="Interactor" type="Node3D" parent="." unique_id=209451291]
 script = ExtResource("1_75vfm")
-interact_dist = 1.2
+interact_dist = 1.5
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1641776709]
 shape = SubResource("CapsuleShape3D_x7p2l")

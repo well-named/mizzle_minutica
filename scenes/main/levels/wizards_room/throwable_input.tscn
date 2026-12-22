@@ -13,12 +13,10 @@ throw_dir = Vector3(0, 1, -0.5)
 throw_speed = 5.0
 
 [node name="Area3D" type="Area3D" parent="." unique_id=2051782534]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.74866146, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1978585785]
 shape = SubResource("SphereShape3D_37q81")
 
 [node name="HoldPos" type="Node3D" parent="." unique_id=505826663]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0255309, 0)
 
 [connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]

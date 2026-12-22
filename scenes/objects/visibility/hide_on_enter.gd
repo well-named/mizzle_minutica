@@ -11,7 +11,6 @@ func _ready() -> void:
 
 func _on_body_entered(body: Node3D) -> void:
 	if body.is_in_group("Player"):
-		print("Bitch")
 		hidden = inverted
 		_update()
 

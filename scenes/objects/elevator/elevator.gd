@@ -26,6 +26,7 @@ var target_index: int = 0
 var target_point: Vector3 = Vector3.ZERO
 var last_point: Vector3 = Vector3.ZERO
 var time_elapsed: float = 0.0
+var is_moving: bool = false
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
@@ -48,6 +49,7 @@ func _process(delta):
 		#Where move time is M/S
 		if moving_body.global_position.distance_to(target_point) <= move_time * delta:
 			moving_body.global_position = target_point
+			is_moving = false
 		else:
 			moving_body.global_position += moving_body.global_position.direction_to(target_point) * move_time * delta
 	else:
@@ -55,25 +57,34 @@ func _process(delta):
 		time_elapsed += delta
 		if time_elapsed >= move_time:
 			moving_body.global_position = target_point
+			is_moving = false
 		else:
 			moving_body.global_position = lerp(last_point, target_point, time_elapsed / move_time)
 
 func _goto_point(point_index: int):
+	if !time_is_speed and is_moving:
+		return
 	if point_index == -1:
 		point_index = get_next_point_index()
+	is_moving = true
 	time_elapsed = 0
 	last_point = target_point
 	target_index = point_index
 	target_point = stop_positions[point_index]
 
 func _goto_next_point():
+	if !time_is_speed and is_moving:
+		return
 	if !cycle_points: return
-	
+	is_moving = true
 	time_elapsed = 0
 	last_point = target_point
 	target_point = stop_positions[get_next_point_index()]
 	
 func _goto_rest_point():
+	if !time_is_speed and is_moving:
+		return
+	is_moving = true
 	time_elapsed = 0
 	last_point = target_point
 	target_index = 1

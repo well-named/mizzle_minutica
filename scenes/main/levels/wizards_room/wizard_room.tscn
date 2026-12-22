@@ -54,28 +54,28 @@ plane = Plane(0, 0, 1, 0)
 plane = Plane(0, 0, -1, 0)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_f0cqd"]
-size = Vector3(25, 12.86361, 25)
+size = Vector3(25, 8.137655, 25)
 
 [sub_resource type="BoxMesh" id="BoxMesh_a7ucd"]
-size = Vector3(25, 0.25, 2.5)
+size = Vector3(25, 0.25, 5)
 
 [sub_resource type="BoxMesh" id="BoxMesh_f0cqd"]
-size = Vector3(25, 0.25, 2.5)
+size = Vector3(25, 0.25, 5)
 
 [sub_resource type="BoxMesh" id="BoxMesh_pj1n0"]
-size = Vector3(2.5, 0.25, 25)
+size = Vector3(5, 0.25, 25)
 
 [sub_resource type="BoxMesh" id="BoxMesh_t1yfy"]
-size = Vector3(2.5, 0.25, 25)
+size = Vector3(5, 0.25, 25)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_pj1n0"]
-size = Vector3(25, 0.25, 2.5)
+size = Vector3(25, 0.25, 5)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_t1yfy"]
-size = Vector3(25, 0.25, 2.5)
+size = Vector3(25, 0.25, 5)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_jho1g"]
-size = Vector3(2.5, 0.25, 25)
+size = Vector3(5, 0.25, 25)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_rbno5"]
 size = Vector3(10, 1, 10)
@@ -212,26 +212,26 @@ script = ExtResource("1_a7ucd")
 hidables = [NodePath("../Hidden2ndFloor")]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Room/2ndFloorUnhideArea" unique_id=976100831]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 11.741911, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.8971643, 0)
 shape = SubResource("BoxShape3D_f0cqd")
 
 [node name="Hidden2ndFloor" type="Node3D" parent="Room" unique_id=2082219647]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.3809729, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -4.558312, 0)
 
 [node name="FloorWest" type="MeshInstance3D" parent="Room/Hidden2ndFloor" unique_id=800175042]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.5, 11.25)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.5, 10)
 mesh = SubResource("BoxMesh_a7ucd")
 
 [node name="FloorEast" type="MeshInstance3D" parent="Room/Hidden2ndFloor" unique_id=693997918]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.5, -11.25)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.5, -10.029058)
 mesh = SubResource("BoxMesh_f0cqd")
 
 [node name="FloorNorth" type="MeshInstance3D" parent="Room/Hidden2ndFloor" unique_id=1811768499]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.25, 7.5, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 7.5, 0)
 mesh = SubResource("BoxMesh_pj1n0")
 
-[node name="FloorEast3" type="MeshInstance3D" parent="Room/Hidden2ndFloor" unique_id=397454422]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.25, 7.5, 0)
+[node name="FloorSouth" type="MeshInstance3D" parent="Room/Hidden2ndFloor" unique_id=397454422]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 7.5, 0)
 mesh = SubResource("BoxMesh_t1yfy")
 
 [node name="UpperButton" parent="Room/Hidden2ndFloor" unique_id=1270748838 instance=ExtResource("3_t1yfy")]
@@ -241,19 +241,19 @@ btn_text = ""
 [node name="StaticBody3D" type="StaticBody3D" parent="Room/Hidden2ndFloor" unique_id=321243472]
 
 [node name="EastCollisionShape" type="CollisionShape3D" parent="Room/Hidden2ndFloor/StaticBody3D" unique_id=816039531]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.5, -11.25)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.5, -10.01178)
 shape = SubResource("BoxShape3D_pj1n0")
 
 [node name="WestCollisionShape" type="CollisionShape3D" parent="Room/Hidden2ndFloor/StaticBody3D" unique_id=1302879723]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.5, 11.25)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.5, 10)
 shape = SubResource("BoxShape3D_t1yfy")
 
 [node name="SouthCollisionShape" type="CollisionShape3D" parent="Room/Hidden2ndFloor/StaticBody3D" unique_id=256178424]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.25, 7.5, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.003418, 7.5, 0)
 shape = SubResource("BoxShape3D_jho1g")
 
 [node name="NorthCollisionShape2" type="CollisionShape3D" parent="Room/Hidden2ndFloor/StaticBody3D" unique_id=1842035389]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.25, 7.5, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 7.5, 0)
 shape = SubResource("BoxShape3D_jho1g")
 
 [node name="Elevator" type="Node3D" parent="Room" unique_id=642485044 node_paths=PackedStringArray("moving_body", "stop_points")]
@@ -336,7 +336,7 @@ material_override = SubResource("StandardMaterial3D_lsn55")
 material_override = SubResource("StandardMaterial3D_h7yg5")
 
 [node name="ThrowableInput" parent="Ocularium/ocularium/Ring1/LongArm1/Joint1/ShortArm1/Holder1" index="0" unique_id=418363981 instance=ExtResource("3_aaw51")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4433286, 5.980096, 8.639957)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4433286, 6.3282857, 8.639957)
 
 [node name="Ring2" parent="Ocularium/ocularium" index="6" unique_id=1583509205]
 material_override = SubResource("StandardMaterial3D_wwfrm")
@@ -354,7 +354,7 @@ material_override = SubResource("StandardMaterial3D_7t3tm")
 material_override = SubResource("StandardMaterial3D_v2fcy")
 
 [node name="ThrowableInput2" parent="Ocularium/ocularium/Ring2/LongArm2/Joint2/ShortArm2/Holder2" index="0" unique_id=1181506792 instance=ExtResource("3_aaw51")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.1168327, 3.8675392, -8.395561)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.1168327, 4.2234983, -8.395561)
 
 [node name="OcculariumStaticColliders" type="StaticBody3D" parent="Ocularium/ocularium" unique_id=1254532513]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.422, 0)
