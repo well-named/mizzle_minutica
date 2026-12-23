@@ -105,6 +105,11 @@ metallic = 1.0
 metallic_specular = 1.0
 roughness = 0.5
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wwfrm"]
+albedo_texture = ExtResource("8_438us")
+metallic = 1.0
+roughness = 0.5
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_07tvr"]
 albedo_texture = ExtResource("10_igf5s")
 metallic = 1.0
@@ -153,11 +158,6 @@ roughness = 0.5
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_h7yg5"]
 albedo_texture = ExtResource("12_mxsxm")
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wwfrm"]
-albedo_texture = ExtResource("8_438us")
-metallic = 1.0
-roughness = 0.5
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_y4xbc"]
 albedo_texture = ExtResource("8_438us")
@@ -361,10 +361,13 @@ material_override = SubResource("StandardMaterial3D_6yce2")
 material_override = ExtResource("5_uror0")
 cast_shadow = 0
 
-[node name="Odd Pipe" parent="Ocularium/ocularium/PipeBase" parent_id_path=PackedInt32Array(1942964038, 1973538698) index="0" unique_id=1178801466]
+[node name="PipeBase" parent="Ocularium/ocularium" index="3" unique_id=1973538698]
+material_override = SubResource("StandardMaterial3D_wwfrm")
+
+[node name="Odd Pipe" parent="Ocularium/ocularium/PipeBase" index="0" unique_id=1178801466]
 material_override = SubResource("StandardMaterial3D_07tvr")
 
-[node name="Pipe" parent="Ocularium/ocularium/PipeBase" parent_id_path=PackedInt32Array(1942964038, 1973538698) index="1" unique_id=370604732]
+[node name="Pipe" parent="Ocularium/ocularium/PipeBase" index="1" unique_id=370604732]
 material_override = SubResource("StandardMaterial3D_y4aen")
 
 [node name="Ramp" parent="Ocularium/ocularium" index="4" unique_id=1366395689]
