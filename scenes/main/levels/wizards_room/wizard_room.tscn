@@ -303,55 +303,55 @@ ocularia_input_2 = NodePath("ocularium/Ring2/LongArm2/Joint2/ShortArm2/Holder2/T
 [node name="ocularium" parent="Ocularium" unique_id=1942964038 instance=ExtResource("4_m5lj5")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4843974, 0)
 
-[node name="Base" parent="Ocularium/ocularium" index="0" unique_id=237301490]
+[node name="Base" parent="Ocularium/ocularium" index="0" unique_id=1180375517]
 material_override = SubResource("StandardMaterial3D_08fh1")
 
-[node name="Gate" parent="Ocularium/ocularium" index="1" unique_id=990251732]
+[node name="Gate" parent="Ocularium/ocularium" index="1" unique_id=1485135268]
 material_override = SubResource("StandardMaterial3D_6yce2")
 
-[node name="Main Orb" parent="Ocularium/ocularium" index="2" unique_id=365748468]
+[node name="Main Orb" parent="Ocularium/ocularium" index="2" unique_id=270406870]
 material_override = ExtResource("5_uror0")
 
-[node name="Odd Pipe" parent="Ocularium/ocularium/PipeBase" parent_id_path=PackedInt32Array(1942964038, 327504716) index="0" unique_id=516628334]
+[node name="Odd Pipe" parent="Ocularium/ocularium/PipeBase" parent_id_path=PackedInt32Array(1942964038, 1973538698) index="0" unique_id=1178801466]
 material_override = SubResource("StandardMaterial3D_07tvr")
 
-[node name="Pipe" parent="Ocularium/ocularium/PipeBase" parent_id_path=PackedInt32Array(1942964038, 327504716) index="1" unique_id=441753433]
+[node name="Pipe" parent="Ocularium/ocularium/PipeBase" parent_id_path=PackedInt32Array(1942964038, 1973538698) index="1" unique_id=370604732]
 material_override = SubResource("StandardMaterial3D_y4aen")
 
-[node name="Ramp" parent="Ocularium/ocularium" index="4" unique_id=1407848323]
+[node name="Ramp" parent="Ocularium/ocularium" index="4" unique_id=1366395689]
 material_override = SubResource("StandardMaterial3D_6vdd3")
 
-[node name="Ring1" parent="Ocularium/ocularium" index="5" unique_id=1825200681]
+[node name="Ring1" parent="Ocularium/ocularium" index="5" unique_id=586234132]
 material_override = SubResource("StandardMaterial3D_jxue8")
 
-[node name="LongArm1" parent="Ocularium/ocularium/Ring1" index="0" unique_id=2106493942]
+[node name="LongArm1" parent="Ocularium/ocularium/Ring1" index="0" unique_id=632447627]
 material_override = SubResource("StandardMaterial3D_btntu")
 
-[node name="Joint1" parent="Ocularium/ocularium/Ring1/LongArm1" index="0" unique_id=366053466]
+[node name="Joint1" parent="Ocularium/ocularium/Ring1/LongArm1" index="0" unique_id=1996147943]
 material_override = SubResource("StandardMaterial3D_vgjgg")
 
-[node name="ShortArm1" parent="Ocularium/ocularium/Ring1/LongArm1/Joint1" index="0" unique_id=2103933057]
+[node name="ShortArm1" parent="Ocularium/ocularium/Ring1/LongArm1/Joint1" index="0" unique_id=2012057305]
 material_override = SubResource("StandardMaterial3D_lsn55")
 
-[node name="Holder1" parent="Ocularium/ocularium/Ring1/LongArm1/Joint1/ShortArm1" index="0" unique_id=59515365]
+[node name="Holder1" parent="Ocularium/ocularium/Ring1/LongArm1/Joint1/ShortArm1" index="0" unique_id=1043716300]
 material_override = SubResource("StandardMaterial3D_h7yg5")
 
 [node name="ThrowableInput" parent="Ocularium/ocularium/Ring1/LongArm1/Joint1/ShortArm1/Holder1" index="0" unique_id=418363981 instance=ExtResource("3_aaw51")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4433286, 6.3282857, 8.639957)
 
-[node name="Ring2" parent="Ocularium/ocularium" index="6" unique_id=485849429]
+[node name="Ring2" parent="Ocularium/ocularium" index="6" unique_id=1245520526]
 material_override = SubResource("StandardMaterial3D_wwfrm")
 
-[node name="LongArm2" parent="Ocularium/ocularium/Ring2" index="0" unique_id=547770926]
+[node name="LongArm2" parent="Ocularium/ocularium/Ring2" index="0" unique_id=272768869]
 material_override = SubResource("StandardMaterial3D_y4xbc")
 
-[node name="Joint2" parent="Ocularium/ocularium/Ring2/LongArm2" index="0" unique_id=422457000]
+[node name="Joint2" parent="Ocularium/ocularium/Ring2/LongArm2" index="0" unique_id=640526520]
 material_override = SubResource("StandardMaterial3D_yaa7d")
 
-[node name="ShortArm2" parent="Ocularium/ocularium/Ring2/LongArm2/Joint2" index="0" unique_id=1187179880]
+[node name="ShortArm2" parent="Ocularium/ocularium/Ring2/LongArm2/Joint2" index="0" unique_id=1445651368]
 material_override = SubResource("StandardMaterial3D_7t3tm")
 
-[node name="Holder2" parent="Ocularium/ocularium/Ring2/LongArm2/Joint2/ShortArm2" index="0" unique_id=1874685614]
+[node name="Holder2" parent="Ocularium/ocularium/Ring2/LongArm2/Joint2/ShortArm2" index="0" unique_id=1494032553]
 material_override = SubResource("StandardMaterial3D_v2fcy")
 
 [node name="ThrowableInput2" parent="Ocularium/ocularium/Ring2/LongArm2/Joint2/ShortArm2/Holder2" index="0" unique_id=1181506792 instance=ExtResource("3_aaw51")]
