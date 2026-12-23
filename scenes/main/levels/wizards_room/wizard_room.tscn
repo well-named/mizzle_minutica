@@ -85,47 +85,94 @@ size = Vector3(10, 10, 10)
 
 [sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_pj1n0"]
 
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_438us"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_eoec6"]
+width = 64
+height = 64
+noise = SubResource("FastNoiseLite_438us")
+as_normal_map = true
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_08fh1"]
 albedo_texture = ExtResource("7_eoec6")
+normal_enabled = true
+normal_scale = 0.3
+normal_texture = SubResource("NoiseTexture2D_eoec6")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6yce2"]
 albedo_texture = ExtResource("8_438us")
+metallic = 1.0
+metallic_specular = 1.0
+roughness = 0.5
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_07tvr"]
 albedo_texture = ExtResource("10_igf5s")
+metallic = 1.0
+metallic_specular = 0.0
+roughness = 0.45
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_y4aen"]
 albedo_texture = ExtResource("10_igf5s")
+metallic = 1.0
+metallic_specular = 0.0
+roughness = 0.45
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_eoec6"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_rfaqm"]
+width = 64
+height = 64
+noise = SubResource("FastNoiseLite_eoec6")
+as_normal_map = true
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6vdd3"]
 albedo_texture = ExtResource("11_rfaqm")
+normal_enabled = true
+normal_scale = 0.3
+normal_texture = SubResource("NoiseTexture2D_rfaqm")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jxue8"]
 albedo_texture = ExtResource("8_438us")
+metallic = 1.0
+roughness = 0.5
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_btntu"]
 albedo_texture = ExtResource("8_438us")
+metallic = 1.0
+roughness = 0.5
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vgjgg"]
 albedo_texture = ExtResource("10_igf5s")
+metallic = 1.0
+roughness = 0.5
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lsn55"]
 albedo_texture = ExtResource("8_438us")
+metallic = 1.0
+roughness = 0.5
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_h7yg5"]
 albedo_texture = ExtResource("12_mxsxm")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wwfrm"]
 albedo_texture = ExtResource("8_438us")
+metallic = 1.0
+roughness = 0.5
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_y4xbc"]
 albedo_texture = ExtResource("8_438us")
+metallic = 1.0
+roughness = 0.5
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yaa7d"]
 albedo_texture = ExtResource("10_igf5s")
+metallic = 1.0
+roughness = 0.5
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7t3tm"]
 albedo_texture = ExtResource("8_438us")
+metallic = 1.0
+roughness = 0.5
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_v2fcy"]
 albedo_texture = ExtResource("12_mxsxm")
@@ -217,6 +264,7 @@ shape = SubResource("BoxShape3D_f0cqd")
 
 [node name="Hidden2ndFloor" type="Node3D" parent="Room" unique_id=2082219647]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -4.558312, 0)
+visible = false
 
 [node name="FloorWest" type="MeshInstance3D" parent="Room/Hidden2ndFloor" unique_id=800175042]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.5, 10)
@@ -311,6 +359,7 @@ material_override = SubResource("StandardMaterial3D_6yce2")
 
 [node name="Main Orb" parent="Ocularium/ocularium" index="2" unique_id=270406870]
 material_override = ExtResource("5_uror0")
+cast_shadow = 0
 
 [node name="Odd Pipe" parent="Ocularium/ocularium/PipeBase" parent_id_path=PackedInt32Array(1942964038, 1973538698) index="0" unique_id=1178801466]
 material_override = SubResource("StandardMaterial3D_07tvr")
@@ -409,13 +458,13 @@ shape = SubResource("CylinderShape3D_igf5s")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.274595, 0.7645999, 0)
 
 [node name="CameraPivot" type="Node3D" parent="." unique_id=317860194 node_paths=PackedStringArray("target")]
-transform = Transform3D(0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, 0.70710677, 0, 0, 0)
+transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 0, 0, 0)
 script = ExtResource("7_uror0")
 target = NodePath("../Player")
 rotation_speed = 1.0
 
 [node name="Camera3D" type="Camera3D" parent="CameraPivot" unique_id=1072604342]
-transform = Transform3D(1, 0, 0, 0, 0.999495, -0.031777114, 0, 0.031777114, 0.999495, 0, 1.9636071, 19.690788)
+transform = Transform3D(1, 0, 0, 0, 0.9917787, -0.12796508, 0, 0.12796508, 0.9917787, 0, 1.491, 21.621927)
 attributes = SubResource("CameraAttributesPractical_ed6pt")
 fov = 50.0
 

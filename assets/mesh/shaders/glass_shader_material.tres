@@ -6,6 +6,6 @@
 render_priority = 0
 shader = ExtResource("1_r1y7o")
 shader_parameter/chromatic_aberration = 0.01
-shader_parameter/warping = 0.1
+shader_parameter/warping = 0.05
 shader_parameter/greyness = 0.2
-shader_parameter/rim_lightness = 0.15
+shader_parameter/rim_lightness = 0.8
