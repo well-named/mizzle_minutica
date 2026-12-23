@@ -2,8 +2,8 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://loe5e2krrg52"
-path.s3tc="res://.godot/imported/extra_mat.png-da960e977317cdcca5a690a7b8dc8071.s3tc.ctex"
+uid="uid://bo2lyn3ci0oyn"
+path.s3tc="res://.godot/imported/ramp.png-fdc4426f281e6ae809ae5e271438ae72.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://assets/mesh/extra_mat.png"
-dest_files=["res://.godot/imported/extra_mat.png-da960e977317cdcca5a690a7b8dc8071.s3tc.ctex"]
+source_file="res://assets/mesh/occularium/ramp.png"
+dest_files=["res://.godot/imported/ramp.png-fdc4426f281e6ae809ae5e271438ae72.s3tc.ctex"]
 
 [params]
 

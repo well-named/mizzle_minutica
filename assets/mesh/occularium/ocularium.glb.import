@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://b3a3upd0wmnko"
-path="res://.godot/imported/ocularium.glb-4601a35bacf812bb95fdf3cacc2e7078.scn"
+path="res://.godot/imported/ocularium.glb-7f17cbecd5fc8807f8b26d2369f02984.scn"
 
 [deps]
 
-source_file="res://assets/mesh/ocularium.glb"
-dest_files=["res://.godot/imported/ocularium.glb-4601a35bacf812bb95fdf3cacc2e7078.scn"]
+source_file="res://assets/mesh/occularium/ocularium.glb"
+dest_files=["res://.godot/imported/ocularium.glb-7f17cbecd5fc8807f8b26d2369f02984.scn"]
 
 [params]
 

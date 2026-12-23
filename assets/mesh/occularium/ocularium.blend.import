@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://ciftpi6dawbgb"
-path="res://.godot/imported/ocularium.blend-7bfadd31b30cb1d4f17396af854390bd.scn"
+path="res://.godot/imported/ocularium.blend-ad4b6154312f84b6cb5dce94db3cda4a.scn"
 
 [deps]
 
-source_file="res://assets/mesh/ocularium.blend"
-dest_files=["res://.godot/imported/ocularium.blend-7bfadd31b30cb1d4f17396af854390bd.scn"]
+source_file="res://assets/mesh/occularium/ocularium.blend"
+dest_files=["res://.godot/imported/ocularium.blend-ad4b6154312f84b6cb5dce94db3cda4a.scn"]
 
 [params]
 

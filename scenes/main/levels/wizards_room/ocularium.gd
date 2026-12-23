@@ -52,4 +52,4 @@ func _on_portal_trigger_body_entered(body):
 	if !minutica_dict.has(ocularia_types_in):
 		DebugConsole._print("No Minutica w/ ocularia types: %s and %s" % [ocularia_types_in[0], ocularia_types_in[1]], ["err"])
 	
-	SceneChanger._change_to_scene(minutica_dict[ocularia_types_in])
+	SceneChanger.call_deferred("_change_to_scene",minutica_dict[ocularia_types_in])

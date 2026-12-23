@@ -2,20 +2,20 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://8bhq2pdw61we"
-path.s3tc="res://.godot/imported/ocularium_ramp.png-da77d63b1c5f12dc7e3ab1c07bbe846f.s3tc.ctex"
+uid="uid://brmkdq0cijeds"
+path.s3tc="res://.godot/imported/ocularium_extra_mat.png-1d964f3ada367fb2833edbf419aa3b31.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
-"md5": "c53af6d979215be0e1db43f554b39df1"
+"md5": "2007ae6186bf9161a4a4db6bbeb48171"
 }
 
 [deps]
 
-source_file="res://assets/mesh/ocularium_ramp.png"
-dest_files=["res://.godot/imported/ocularium_ramp.png-da77d63b1c5f12dc7e3ab1c07bbe846f.s3tc.ctex"]
+source_file="res://assets/mesh/occularium/ocularium_extra_mat.png"
+dest_files=["res://.godot/imported/ocularium_extra_mat.png-1d964f3ada367fb2833edbf419aa3b31.s3tc.ctex"]
 
 [params]
 
